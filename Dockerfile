@@ -21,6 +21,8 @@ RUN git config --global user.email "lukasjirinovak@gmail.com"
 
 WORKDIR /home/rstudio
 RUN dir #Added
+RUN dir -s  
+RUN dir /s
 SHELL ["cmd", "/S", "/C"]    
 RUN powershell "eplacement_function.ps1"
 
