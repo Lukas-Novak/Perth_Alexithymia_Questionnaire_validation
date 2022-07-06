@@ -22,8 +22,9 @@ RUN git config --global user.email "lukasjirinovak@gmail.com"
 WORKDIR /home/rstudio
 RUN dir #Added
 RUN dir -s  
-SHELL ["powershell", "-Command", "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]
-RUN .\replacement_function.ps1
+SHELL ["cmd", "/S", "/C"]    
+CMD [ "powershell", "-c", "replacement_function.ps1" ]
+#RUN powershell replacement_function.ps1
 
 #.....Download repo inside image if needed
 # RUN apt-get install -y git
