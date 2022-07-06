@@ -1,12 +1,26 @@
 variables:
   CI_REGISTRY: docker.io
 
-  # IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG 
-  #IMAGE_NAME: eee
-  #CONTAINER_TEST_IMAGE: CI_REGISTRY_IMAGE:latest
-  #IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
-  # CI_REGISTRY_IMAGE: index.docker.io/737823971/eee
-   # CI_REGISTRY: "registry.gitlab.com"
+stages:
+  renaming
+  build
+
+image: mcr.microsoft.com/powershell:lts-7.2-nanoserver-1809
+pages:
+  stage: renaming
+  script:
+  - mkdir .public
+  # run PowerShell Script
+  - powershell -File replacement_function.ps1
+  # run PowerShell Command
+  - powershell -Command "Get-Date"
+  - cp -r * .public
+  - mv .public public
+  artifacts:
+    paths:
+    - public
+  only:
+  - master
 
 # This file is a template, and might need editing before it works on your project.
 docker-build-master:
