@@ -1,12 +1,12 @@
-variables:
-  CI_REGISTRY: docker.io
-
 stages:
   renaming
   build
 
+variables:
+  CI_REGISTRY: docker.io
+
 image: mcr.microsoft.com/powershell:lts-7.2-nanoserver-1809
-pages:
+ranaming phase:
   stage: renaming
   script:
   - mkdir .public
@@ -20,7 +20,7 @@ pages:
   - master
 
 # This file is a template, and might need editing before it works on your project.
-docker-build-master:
+Push Docker Image to DockerHub:
   # Official docker image.
   image: docker:19.03.12
   stage: build
