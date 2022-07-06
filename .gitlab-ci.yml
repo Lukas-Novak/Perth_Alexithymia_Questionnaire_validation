@@ -16,6 +16,9 @@ ranaming phase:
   - powershell -Command "Get-Date"
   - cp -r * .public
   - mv .public public
+artifacts:
+  paths:
+    - public
   only:
   - master
 
