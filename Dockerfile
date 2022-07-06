@@ -1,4 +1,4 @@
-FROM rocker/geospatial:4.0.1
+FROM rocker/tidyverse:4.2.1
 
 # before step (in gitlab)
 # - update, and set for maximum cpu use
