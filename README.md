@@ -1,4 +1,4 @@
-# **NAME OF THE STUDY**
+# **pokus2**
 
 To fully reproduce the study results (on Windows), there is need to undertake the following steps:
 
