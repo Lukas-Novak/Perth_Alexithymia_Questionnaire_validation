@@ -1,0 +1,13 @@
+[user]
+	name = 'lukas.novak'
+	email = 'lukasjirinovak@gmail.com'
+[diff]
+	tool = diffuse
+[merge]
+	tool = p4merge
+[alias]
+	lg = "!f() { git add -A && git commit -m \"$@\" && git push; }; f"
+[credential]
+	helper = wincred
+[credential "https://gitlab.com"]
+	provider = generic

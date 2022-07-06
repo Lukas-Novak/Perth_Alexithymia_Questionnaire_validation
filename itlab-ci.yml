@@ -1,0 +1,26 @@
+stages: 
+  - build
+  - push-to-docker-hub
+  
+image: docker:19.03.12
+services:
+  - docker:19.03.12-dind
+
+variables:
+  CONTAINER_TEST_IMAGE: $CI_REGISTRY_IMAGE:latest
+  DOCKER_HUB_TOKEN: $a2041435-b1f9-4ea3-8862-5583fe680864
+  CONTAINER_TEST_USER: $737823971
+  # IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+  DOCKER_CI_REGISTRY: docker.io
+  # CI_REGISTRY_IMAGE: index.docker.io/737823971/eee
+   # CI_REGISTRY: "registry.gitlab.com"
+
+
+build on gitlab:
+  stage: build
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $CONTAINER_TEST_IMAGE .
+    - docker push $CONTAINER_TEST_IMAGE
+    - docker logout
+

@@ -1,0 +1,27 @@
+variables:
+  CI_REGISTRY: docker.io
+  CI_REGISTRY_PASSWORD: a2041435-b1f9-4ea3-8862-5583fe680864
+  CI_REGISTRY_USER: 737823971
+  CI_REGISTRY_IMAGE: index.docker.io/737823971/eee
+
+  # IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG 
+  #IMAGE_NAME: eee
+  #CONTAINER_TEST_IMAGE: CI_REGISTRY_IMAGE:latest
+  #IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+  # CI_REGISTRY_IMAGE: index.docker.io/737823971/eee
+   # CI_REGISTRY: "registry.gitlab.com"
+
+# This file is a template, and might need editing before it works on your project.
+docker-build-master:
+  # Official docker image.
+  image: docker:19.03.12
+  stage: build
+  services:
+    - docker:19.03.12-dind
+  before_script:
+    - echo -n $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
+  script:
+    - docker build --pull -t "$CI_REGISTRY_IMAGE" .
+    - docker push "$CI_REGISTRY_IMAGE"
+  only:
+    - master

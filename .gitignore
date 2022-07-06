@@ -1,0 +1,7 @@
+.cache
+.Rproj.user
+.config
+.rstudio
+.local
+.profile
+.bashrc
