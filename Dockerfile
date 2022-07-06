@@ -23,7 +23,7 @@ WORKDIR /home/rstudio
 RUN dir #Added
 RUN dir -s  
 SHELL ["cmd", "/S", "/C"]    
-RUN powershell "eplacement_function.ps1"
+RUN powershell "replacement_function.ps1"
 
 #.....Download repo inside image if needed
 # RUN apt-get install -y git
