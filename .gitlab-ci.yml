@@ -1,6 +1,6 @@
 stages:
-  renaming
-  build
+  - renaming
+  - build
 
 variables:
   CI_REGISTRY: docker.io
