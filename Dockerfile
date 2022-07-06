@@ -12,15 +12,16 @@ COPY . /home/rstudio
 #COPY . /Home/
 #....................
 
-#WORKDIR /home/rstudio
+
 
 RUN apt-get install -y git
 
 RUN git config --global user.name "lukas.novak"
 RUN git config --global user.email "lukasjirinovak@gmail.com"
 
+WORKDIR /home/rstudio
 SHELL ["cmd", "/S", "/C"]    
-RUN powershell -noexit "eplacement_function.ps1"
+RUN powershell eplacement_function.ps1
 
 #.....Download repo inside image if needed
 # RUN apt-get install -y git
