@@ -16,12 +16,13 @@ ranaming phase:
   - powershell -Command "Get-Date"
   - cp -r * .public
   - mv .public public
-    artifacts:
-      name: "my-build"
-      expire_in: 1 week
-      paths:
-      - my-build/
-      - my-build-premium/
+  artifacts: 
+    name: "my-build"
+    paths:
+    - public
+  only:
+  - master
+
 
 # This file is a template, and might need editing before it works on your project.
 Push Docker Image to DockerHub:
