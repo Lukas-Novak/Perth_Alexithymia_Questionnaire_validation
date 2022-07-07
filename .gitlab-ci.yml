@@ -1,27 +1,27 @@
 stages:
-  - renaming
+#  - renaming
   - build
 
 variables:
   CI_REGISTRY: docker.io
 
-image: philippheuer/docker-gitlab-powershell
-ranaming phase:
-  stage: renaming
-  script:
-  - mkdir .public
-  # run PowerShell Script
-  - powershell -File replacement_function.ps1
-  # run PowerShell Command
-  - powershell -Command "Get-Date"
-  - cp -r * .public
-  - mv .public public
-  artifacts: 
-    name: "my-build"
-    paths:
-    - public
-  only:
-  - master
+#image: philippheuer/docker-gitlab-powershell
+#ranaming phase:
+#  stage: renaming
+#  script:
+#  - mkdir .public
+#  # run PowerShell Script
+#  - powershell -File replacement_function.ps1
+#  # run PowerShell Command
+#  - powershell -Command "Get-Date"
+#  - cp -r * .public
+#  - mv .public public
+#  artifacts: 
+#    name: "my-build"
+#    paths:
+#    - public
+#  only:
+#  - master
 
 
 # This file is a template, and might need editing before it works on your project.
