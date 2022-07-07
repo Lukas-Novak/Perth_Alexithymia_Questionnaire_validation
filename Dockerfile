@@ -23,7 +23,7 @@ WORKDIR /home/rstudio
 RUN dir #Added
 RUN dir -s  
 
-FROM mcr.microsoft.com/windows/servercore:ltsc2019
+FROM mcr.microsoft.com/windows/nanoserver:1803-amd64
 SHELL ["powershell"]
 RUN powershell replacement_function.ps1
 
