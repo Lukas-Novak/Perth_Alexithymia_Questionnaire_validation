@@ -1,7 +1,7 @@
 # Old project
 $docker_user_old = "737823971"
 $docker_project_old = "eee"
-$docker_project_and_user_old = "737823971/eee"
+$docker_project_and_user_old = "737823971/eee:latest"
 $full_project_name_old = "pokus2"
 
 # New project
@@ -15,7 +15,7 @@ $full_project_name_new = "Validation of the Perth Alexithymia Questionnaire in t
 # https://stackoverflow.com/questions/2837785/powershell-script-to-find-and-replace-for-all-files-with-a-specific-extension
 
 Write-Host "Replacing in PowerShell files"
-$configFiles = Get-ChildItem . *.ps1 -rec
+$configFiles = Get-ChildItem . *project_start.ps1 -rec
 foreach ($file in $configFiles)
 {
     (Get-Content $file.PSPath) |
