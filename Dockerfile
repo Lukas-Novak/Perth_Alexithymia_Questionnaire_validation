@@ -23,18 +23,14 @@ WORKDIR /home/rstudio
 RUN dir #Added
 RUN dir -s  
 
-#FROM mcr.microsoft.com/powershell:7.1.3-ubuntu-20.04
+FROM mcr.microsoft.com/powershell:7.1.3-ubuntu-20.04
+ADD replacement_function.ps1 .
 RUN pwsh -File ./replacement_function.ps1
 
-#ADD replacement_function.ps1 /build/replacement_function.ps1
-#RUN pwsh -File ‘/build/replacement_function.ps1’ && rm -rf /build
-
-#SHELL ["powershell", "-Command", "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]
-#RUN .\replacement_function.ps1
 
 #.....Download repo inside image if needed
 # RUN apt-get install -y git
-# RUN git clone https://oauth2:glpat-9AxiZCutuwyt5sxf3VRX@gitlab.com/lukas.novak/pokus2.git
+# RUN git clone https://oauth2:xxxxxxxxxxxxxxX@gitlab.com/lukas.novak/pokus2.git (xxxxxxxxxxxxxx = access token)
 #..........................................
 #RUN echo "setwd(\"/home/pokus2/\")" > ~/../home/rstudio/.Rprofile #set up working diretory
 #COPY .Rprofile /home/rstudio/
