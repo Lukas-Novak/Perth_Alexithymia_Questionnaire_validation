@@ -22,7 +22,9 @@ RUN git config --global user.email "lukasjirinovak@gmail.com"
 WORKDIR /home/rstudio
 RUN dir #Added
 RUN dir -s  
-SHELL ["cmd", "/S", "/C"] 
+
+FROM mcr.microsoft.com/windows/servercore:20H2 AS PS
+SHELL ["powershell"]
 RUN powershell "replacement_function.ps1"
 
 #.....Download repo inside image if needed
