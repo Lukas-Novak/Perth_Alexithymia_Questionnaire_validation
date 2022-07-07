@@ -34,7 +34,7 @@ Push Docker Image to DockerHub:
   before_script:
     - echo -n $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
   script:
-    - docker build --pull -t "$CI_REGISTRY_IMAGE" -m $CI_COMMIT_MESSAGE .
+    - docker build --pull -m "$CI_COMMIT_MESSAGE" -t "$CI_REGISTRY_IMAGE" .
     - docker push "$CI_REGISTRY_IMAGE"
   only:
     - master
