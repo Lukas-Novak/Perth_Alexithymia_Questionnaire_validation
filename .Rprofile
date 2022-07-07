@@ -6,9 +6,7 @@ setHook("rstudio.sessionInit", function(newSession) {
 }, action = "append")
 
 # if you want to add credentials very time when push or pull type this command:
-system("git remote set-url origin https://gitlab.com/lukas.novak/pokus2.git")
-
+system("git rebase")
+system("git remote set-url origin https://gitlab.com/lukas.novak/perth_alexithymia_questionnaire_validation.git")
 system("git config --global user.email \"lukasjirinovak@gmail.com\"")
 system("git config --global user.name \"lukas.novak\"")
-
-#
