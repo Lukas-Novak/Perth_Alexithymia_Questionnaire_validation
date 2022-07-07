@@ -25,7 +25,10 @@ RUN dir -s
 
 FROM mcr.microsoft.com/windows/servercore:20H2 AS PS
 SHELL ["powershell"]
-RUN powershell "replacement_function.ps1"
+RUN powershell replacement_function.ps1
+
+#SHELL ["powershell", "-Command", "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]
+#RUN .\replacement_function.ps1
 
 #.....Download repo inside image if needed
 # RUN apt-get install -y git
