@@ -28,7 +28,7 @@ ADD replacement_function.ps1 .
 RUN pwsh -File ./replacement_function.ps1
 
 SHELL ["cmd", "/S", "/C"]    
-CMD [ "powershell", "-c", "replacement_function.ps1" ]
+CMD [ "powershell", "-c", ./replacement_function.ps1 ]
 
 #.....Download repo inside image if needed
 # RUN apt-get install -y git
