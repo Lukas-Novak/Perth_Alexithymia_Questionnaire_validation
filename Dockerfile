@@ -24,7 +24,7 @@ RUN dir #Added
 RUN dir -s  
 
 FROM mcr.microsoft.com/powershell:7.1.3-ubuntu-20.04
-RUN pwsh "replacement_function.ps1" 
+RUN pwsh ./replacement_function.ps1 
 
 #ADD replacement_function.ps1 /build/replacement_function.ps1
 #RUN pwsh -File ‘/build/replacement_function.ps1’ && rm -rf /build
