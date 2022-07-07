@@ -1,4 +1,4 @@
-﻿# Old project
+# Old project
 $docker_user_old = "737823971"
 $docker_project_old = "eee"
 $docker_project_and_user_old = "737823971/eee"
@@ -59,4 +59,6 @@ foreach ($file in $configFiles)
     Set-Content $file.PSPath
 }
 
-Write-Host "Replacinf of old names finished succesfully"
+Write-Host "Replacinf of old names finished succesfully, you can close PowerShell window now"
+
+PowerShell -NoExit 
