@@ -12,27 +12,16 @@ COPY . /home/rstudio
 #COPY . /Home/
 #....................
 
-
+#WORKDIR /home/rstudio
 
 RUN apt-get install -y git
 
 RUN git config --global user.name "lukas.novak"
 RUN git config --global user.email "lukasjirinovak@gmail.com"
 
-WORKDIR /home/rstudio
-RUN dir #Added
-RUN dir -s  
-
-FROM mcr.microsoft.com/powershell:7.1.3-ubuntu-20.04
-ADD replacement_function.ps1 .
-RUN pwsh -File ./replacement_function.ps1
-
-SHELL ["cmd", "/S", "/C"]    
-CMD [ "powershell", "-c", ./replacement_function.ps1 ]
-
 #.....Download repo inside image if needed
 # RUN apt-get install -y git
-# RUN git clone https://oauth2:xxxxxxxxxxxxxxX@gitlab.com/lukas.novak/pokus2.git (xxxxxxxxxxxxxx = access token)
+# RUN git clone https://oauth2:glpat-9AxiZCutuwyt5sxf3VRX@gitlab.com/lukas.novak/pokus2.git
 #..........................................
 #RUN echo "setwd(\"/home/pokus2/\")" > ~/../home/rstudio/.Rprofile #set up working diretory
 #COPY .Rprofile /home/rstudio/
