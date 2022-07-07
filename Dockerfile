@@ -1,6 +1,6 @@
 FROM rocker/tidyverse:4.2.1
 
-MAINTERINER pokus a pokuss <lukasjirinovak@gmail.com>
+MAINTERINER Lukas Novak <lukasjirinovak@gmail.com>
 
 # before step (in gitlab)
 # - update, and set for maximum cpu use
