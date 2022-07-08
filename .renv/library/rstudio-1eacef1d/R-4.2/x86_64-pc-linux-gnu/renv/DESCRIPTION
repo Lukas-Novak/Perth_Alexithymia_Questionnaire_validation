@@ -1,0 +1,39 @@
+Package: renv
+Type: Package
+Title: Project Environments
+Version: 0.15.5-38
+Authors@R: c(
+    person("Kevin", "Ushey", role = c("aut", "cre"), email = "kevin@rstudio.com"),
+    person("RStudio, PBC", role = c("cph"))
+    )
+Description: A dependency management toolkit for R. Using 'renv', you can create
+    and manage project-local R libraries, save the state of these libraries to
+    a 'lockfile', and later restore your library as required. Together, these
+    tools can help make your projects more isolated, portable, and reproducible.
+License: MIT + file LICENSE
+URL: https://rstudio.github.io/renv/
+BugReports: https://github.com/rstudio/renv/issues
+Imports: utils
+Suggests: BiocManager, cli, covr, devtools, knitr, miniUI, packrat,
+        pak, R6, remotes, reticulate, rmarkdown, rstudioapi, shiny,
+        testthat, uuid, yaml
+Encoding: UTF-8
+RoxygenNote: 7.2.0
+Roxygen: list(markdown = TRUE)
+VignetteBuilder: knitr
+RemoteType: github
+RemoteHost: api.github.com
+RemoteRepo: renv
+RemoteUsername: rstudio
+RemoteRef: HEAD
+RemoteSha: 12d3e888bb76293abeed96cdafb80eaaa558db38
+GithubRepo: renv
+GithubUsername: rstudio
+GithubRef: HEAD
+GithubSHA1: 12d3e888bb76293abeed96cdafb80eaaa558db38
+NeedsCompilation: no
+Packaged: 2022-07-08 20:41:34 UTC; rstudio
+Author: Kevin Ushey [aut, cre],
+  RStudio, PBC [cph]
+Maintainer: Kevin Ushey <kevin@rstudio.com>
+Built: R 4.2.1; ; 2022-07-08 20:41:35 UTC; unix
