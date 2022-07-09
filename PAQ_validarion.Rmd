@@ -90,6 +90,14 @@ if (any(Miss.Pack == FALSE)) {
 }
 library(MissMech)
 
+# instal MissMach currently not on the CRAN
+psychtoolbox.url= "psychtoolbox"
+Miss.Pack=any(rownames(installed.packages()) == "psychtoolbox")
+if (any(Miss.Pack == FALSE)) {
+  remotes::install_local("Packages/psychtoolbox-master.zip",upgrade = "always")
+}
+library(psychtoolbox)
+
 # Install packages not yet installed
 installed_packages <- packages %in% rownames(installed.packages())
 if (any(installed_packages == FALSE)) {
@@ -325,7 +333,7 @@ Normality can be rejected
 random=rchisq(nrow(data.PAQ), 5) # generate random data
 fake_regres=lm(random~., data= data.PAQ %>% select(starts_with("PAQ_"))) # run fake regression
 # run diagnostics plots 
-plot(fake_regres) 
+#plot(fake_regres) 
 # testing homogenity of variances
 bp.t.1 = car::ncvTest(fake_regres) # homogeneity of variances can be rejected
 # bp.t.1=lmtest::bptest(fake_regres) 
@@ -344,7 +352,7 @@ Homoscedasticity is met
 ### Perth Alexithymia Questionnaire (PAQ) 
 ```{r PAQ rel, include=FALSE}
 # PAQ  
-PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000)
+PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
 
 # fa.output=fa(select(starts_with(c("PAQ_")), .data = data.PAQ), cor = "poly")
 # 
@@ -363,32 +371,38 @@ PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), di
 # meas.invar.oasis.cfa %>% summary(fit.measures = T)
 ```
 
-  Internal consistency of the PAQ was excellent: Cronbach's $\alpha$ = `r round(PAQ.rel$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(PAQ.rel$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(PAQ.rel$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(PAQ.rel$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(PAQ.rel$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`].
+  Internal consistency of the PAQ was excellent: Cronbach's $\alpha$ = `r round(PAQ.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(PAQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(PAQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel$output$omega.psych, digits=2 )`.
 
 ```{r TEQ rel, include=FALSE}
 # TEQ  
-TEQ.rel=ufs::scaleStructure(select(c("TEQ_CON_2","TEQ_3","TEQ_CON_14","TEQ_16","TEQ_1","TEQ_CON_4","TEQ_5"), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000)
+TEQ.rel=ufs::scaleStructure(select(c("TEQ_CON_2","TEQ_3","TEQ_CON_14","TEQ_16","TEQ_1","TEQ_CON_4","TEQ_5"), .data = filter(data.PAQ, !is.na(TEQ))), digits = 2, poly = TRUE, samples = 5000,ci = T)
 ```
 
 ### Toronto Empathy Questionnaire (TEQ)
-  Internal consistency of the TEQ was excellent: Cronbach's $\alpha$ = `r round(TEQ.rel$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(TEQ.rel$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(TEQ.rel$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(TEQ.rel$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(TEQ.rel$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(TEQ.rel$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. 
+  Internal consistency of the TEQ was excellent: Cronbach's $\alpha$ = `r round(TEQ.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(TEQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(TEQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(TEQ.rel$output$omega.psych, digits=2 )`.
   
 ```{r BFI_N rel, include=FALSE}
 # BFI_N  
-BFI_N.rel=ufs::scaleStructure(select(starts_with(c("BFI_N_")), .data = data), digits = 2, poly = TRUE, samples = 5000)
+BFI_N.rel=ufs::scaleStructure(select(starts_with(c("BFI_N_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
 ```
 
 ### Big Five Inventory - Neuroticism subscale (BFI_N)
 
-  Internal consistency of the BFI_N was good: Cronbach's $\alpha$ = `r round(BFI_N.rel$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(BFI_N.rel$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(BFI_N.rel$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(BFI_N.rel$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(BFI_N.rel$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(BFI_N.rel$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. 
+  Internal consistency of the BFI_N was good: Cronbach's $\alpha$ = `r round(BFI_N.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(BFI_N.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(BFI_N.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(BFI_N.rel$output$omega.psych, digits=2 )`. 
+  
+```{r SPSQ rel, include=FALSE}
+# SPSQ  
+SPSQ.total.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPSQ_4_S", "SPSQ_5_S", 
+"SPSQ_6_S", "SPSQ_7_S", "SPSQ_8_S","SPSQ_1_E", "SPSQ_2_E", "SPSQ_3_E", "SPSQ_4_E", "SPSQ_5_E", 
+"SPSQ_6_E", "SPSQ_7_E", "SPSQ_8_E"), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
 
-```{r BFI_E rel, include=FALSE}
-# BFI_E  
-BFI_E.rel=ufs::scaleStructure(select(starts_with(c("BFI_E_")), .data = data), digits = 2, poly = TRUE, samples = 5000)
+# SPSQ_S
+SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPSQ_4_S", "SPSQ_5_S", 
+"SPSQ_6_S", "SPSQ_7_S", "SPSQ_8_S"), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
 ```
-### Big Five Inventory - Extraversion subscale (BFI_E)
+### Sensory Processing Senzitivity Questionnaire (SPSQ)
 
-  Internal consistency of the BFI_E was good: Cronbach's $\alpha$ = `r round(BFI_E.rel$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(BFI_E.rel$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(BFI_E.rel$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(BFI_E.rel$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(BFI_E.rel$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(BFI_E.rel$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. 
+  Internal consistency of the SPSQ total was good: Cronbach's $\alpha$ = `r round(SPSQ.total.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.total.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.total.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.total.rel$output$omega.psych, digits=2 )`. Similarly, sensory subscale of the SPSQ yielded high internal consistency: Cronbach's $\alpha$ = `r round(SPSQ.S.re$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.S.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.S.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.S.rel$output$omega.psych, digits=2 )`.
 
 ## Data analysis
   Inspection of histograms and results of the Martia test of multivariate skewness and kurtouses indicated that normality assumption is violated in the UWES items. Moreover, examination of residual plots and result of the Breusch-Pagan test ($\chi^2$ = `r round(bp.t.1$ChiSquare,digits=2)`, *df* = `r bp.t.1$Df`, `r format_p(bp.t.1$p)`) suggested heteroscedasticity. Thus, methods not requiring parametric assumptions were used. The Little MCAR test provided an evidence that missing values are missing on random. Thus, as there was not a large number of missing values (*n* = `r nrow(filter(data, is.na(UWES_9)))`), incomplete cases were deleted listwise.
@@ -405,756 +419,7 @@ BFI_E.rel=ufs::scaleStructure(select(starts_with(c("BFI_E_")), .data = data), di
 
 Results of the Kruskal-Wallis test followed by the Games-Howell and the Dunn test revealed that there are significant differences in socio-demographic groups in the UWES total and subscale scores: professional workers had significantly higher score in the UWES total and Vigor, Absorption and Dedication subscales scores as compared with workers. Similarly, chief workers reported higher UWES total score and also Dedication and Vigor subscale scores compared with workers (see Table 1). In terms of education, people with higher vocational school or university had significantly higher total and Absorption subscale score as compared with people with non graduation high school or lower education (Table 1). There were not other significant differences between socio-demographic groups. For means and standard deviations of the UWES total and subscale score see online Supplementary table 1.
 
-```{r socio-demographic group comparison and descriptives, include=FALSE}
-# UWES
-# Gender
-car::leveneTest(as.numeric(data$UWES) ~ data$Gender, data = data, center = mean) 
-# Education
-car::leveneTest(as.numeric(data$UWES) ~ data$Education, data = data, center = mean) # heteroscedasticity
-# Religiosity
-car::leveneTest(as.numeric(data$UWES) ~ data$Religiosity, data = data, center = mean) 
-# Family status
-car::leveneTest(as.numeric(data$UWES) ~ data$Family_status, data = data, center = mean) 
-# Work_position
-car::leveneTest(as.numeric(data$UWES) ~ data$Work_position, data = data, center = mean) # heteroscedasticity
-#....................................................................................................................
-# UWES
-# Gender
-car::leveneTest(as.numeric(data$UWES_D) ~ data$Gender, data = data, center = mean) # heteroscedasticity
-# Education
-car::leveneTest(as.numeric(data$UWES_D) ~ data$Education, data = data, center = mean)
-# Religiosity
-car::leveneTest(as.numeric(data$UWES_D) ~ data$Religiosity, data = data, center = mean) 
-# Family status
-car::leveneTest(as.numeric(data$UWES_D) ~ data$Family_status, data = data, center = mean) 
-# Work_position
-car::leveneTest(as.numeric(data$UWES_D) ~ data$Work_position, data = data, center = mean) # heteroscedasticity
-#....................................................................................................................
-# UWES
-# Gender
-car::leveneTest(as.numeric(data$UWES_A) ~ data$Gender, data = data, center = mean) # heteroscedasticity
-# Education
-car::leveneTest(as.numeric(data$UWES_A) ~ data$Education, data = data, center = mean) # heteroscedasticity
-# Religiosity
-car::leveneTest(as.numeric(data$UWES_A) ~ data$Religiosity, data = data, center = mean) 
-# Family status
-car::leveneTest(as.numeric(data$UWES_A) ~ data$Family_status, data = data, center = mean) 
-# Work_position
-car::leveneTest(as.numeric(data$UWES_A) ~ data$Work_position, data = data, center = mean) # heteroscedasticity
-#....................................................................................................................
-# UWES
-# Gender
-car::leveneTest(as.numeric(data$UWES_V) ~ data$Gender, data = data, center = mean) 
-# Education
-car::leveneTest(as.numeric(data$UWES_V) ~ data$Education, data = data, center = mean) # heteroscedasticity
-# Religiosity
-car::leveneTest(as.numeric(data$UWES_V) ~ data$Religiosity, data = data, center = mean) 
-# Family status
-car::leveneTest(as.numeric(data$UWES_V) ~ data$Family_status, data = data, center = mean) 
-# Work_position
-car::leveneTest(as.numeric(data$UWES_V) ~ data$Work_position, data = data, center = mean) # heteroscedasticity
-
-
-# differences between genders
-# total score
-wilcox.test(UWES ~ Gender, data = data)
-
-# Vigor subscale
-wilcox.test(UWES_V ~ Gender, data = data)
-
-# Dedication subscale
-wilcox.test(UWES_D ~ Gender, data = data)
-t.test(UWES_D ~ Gender, data = data) # Welsh t-test
-
-
-# Absorption subscale
-wilcox.test(UWES_A ~ Gender, data = data)
-t.test(UWES_A ~ Gender, data = data) # Welsh t-test
-```
-
-```{r table one - first part from UWES total score, include=FALSE}
-desc.table = data %>%
-    pivot_longer(c("Gender","Education", "Family_status", "Religiosity","Work_position"),
-                 names_to = "key", values_to = "value") %>%
-    group_by(key,value) %>%
-    summarise (mean = round(mean(UWES, na.rm = T),digits = 2),
-               sd = round(sd(UWES, na.rm = T),digits = 2),
-               n = n()) %>%
-  mutate(percent = n / sum(n)*100)
-
-
-data.to.exper = data %>%
-    pivot_longer(c("Gender","Education","Family_status","Religiosity","Work_position"),
-                 names_to = "key", values_to = "value") %>%
-    group_by(key,value) %>%
-    summarise (mean = round(mean(UWES, na.rm = T),digits = 2),
-               sd = round(sd(UWES, na.rm = T),digits = 2),
-               UWES = UWES,
-               n = n()) %>% 
-  mutate(percent = n / sum(n)*100) 
-
-#..............................................................................................
-# By the command below, there is need to explore, where are significnat differences between socio-demographic groups
-#..............................................................................................
- stat.tab.1=
-     data.to.exper %>%
-     group_by(key) %>% 
-     do(., kruskal.test(.$UWES~.$value) %>% tidy) %>% 
-     mutate(UWES = "UWES") %>%
-     mutate(firstrowforvar=T) %>% 
-     select(key, UWES, statistic, parameter, p.value, firstrowforvar) 
-
- table1.categorical.both <- desc.table %>%
-   group_by(key) %>%
-   # we join on firstrowforvar to make sure we don't duplicate the tests
-   mutate(firstrowforvar=row_number()==1) %>%
-   left_join(., stat.tab.1, by=c("key", "firstrowforvar")) %>%
-   # this is gross, but we don't want to repeat the variable names in our table
-   ungroup() %>%
-   mutate(Variables = ifelse(firstrowforvar==T, as.character(key), NA)) %>%
-   select(Variables, value, n, percent,mean,sd, statistic, parameter, p.value)
-#..............................................................................................
-# there are significat differences in: Education, Family status and work_position 
-#..............................................................................................
-# removing results of Kruscal-Wallis test
-table1.categorical.both = table1.categorical.both %>% 
-  select(Variables,value,n, percent,mean,sd) %>% 
-  mutate(mean = str_replace(mean, "NaN", NA_character_)) %>% 
-  janitor::remove_empty(which = c("rows")) %>% 
-  filter(!is.na(value) & !is.na(mean)) # removing missing values
-#.............................................................................
-#.............................................................................
-# post hoc testing
-#.............................................................................
-#.............................................................................
-# Games-Howell for Education 
-oa.edu=rstatix::games_howell_test(UWES ~ Education, data = data, detailed = T) 
-# Dunn test 
-dunn.test(data$UWES, data$Education, list = T, altp = T, method = "bonferroni", kw=T, label = T, table = T)
-# selecting significnat results from Games-Howell
-edu.join=oa.edu %>% filter(p.adj < 0.05) %>%
-  select(group1,group2,df,statistic,p.adj) %>%
-  rename(value=group1)
-#  Merging into table 1  
-table.continuous =
-  full_join(table1.categorical.both, edu.join)
-# merging ES into table 1 
-# extracting significant comparistons from the Post-hoc test
-edu.es.g=oa.edu %>%
-  filter(p.adj < 0.05) %>% 
-  select(group1,group2)
-# extracting ES from VDA
-ES.edu=multiVDA(x = data$UWES, g = data$Education, statistic = "VDA", digits = 2) %>%
-  as.data.frame() %>%
-  separate(col = pairs.Comparison, sep = " - ", into = c("group1","group2")) %>% 
-  filter(group1 == edu.es.g$group1 & group2 == edu.es.g$group2) %>%  
-  select(group1,group2,pairs.VDA) %>% 
-  rename(value = group1)
-#  Merging into table 1  
-table.continuous =
-  full_join(table.continuous, ES.edu)
-#................................................
-# Family status 
-#................................................
-# Games-Howell for Family status 
-uwes.fs=rstatix::games_howell_test(UWES ~ Family_status, data = data, detailed = T) 
-# Dunn test 
-# du=FSA::dunnTest(UWES~ Family_status,data = data, method="bonferroni")
-# du=du$res %>% as_tibble()
-# after post hoc testing, the resutls were not significant
-#................................................
-# Work_position
-#................................................
-# Dunn test 
-dunn.test(data$UWES, data$Work_position, list = T, altp = T, method = "bonferroni", kw=T, label = T, table = T)
-# Games-Howell for Work_position 
-uwes.wp=rstatix::games_howell_test(UWES ~ Work_position, data = data, detailed = T) 
-# selecting significnat results from Games-Howell
-uwes.join=uwes.wp %>% filter(p.adj < 0.05) %>%
-  select(group1,group2,df,statistic,p.adj) %>%
-  rename(value=group1)
-#  Merging into table 1  
-table.continuous.2 =
-  full_join(table1.categorical.both, uwes.join)
-# merging ES into table 1 
-# extracting significant comparistons from the Post-hoc test
-wp.es.g=uwes.wp %>%
-  filter(p.adj < 0.05) %>% 
-  select(group1,group2)
-# extracting ES from VDA
-ES.wp=multiVDA(x = data$UWES, g = data$Work_position, statistic = "VDA", digits = 2) %>%
-  as.data.frame() %>%
-  separate(col = pairs.Comparison, sep = " - ", into = c("group1","group2")) %>% 
-  filter(group1 == wp.es.g$group1 & group2 == wp.es.g$group2) %>%  
-  select(group1,group2,pairs.VDA) %>% 
-  rename(value = group1)
-#  Merging into table 1  
-table.continuous.2 =
-  full_join(table.continuous.2, ES.wp)
-
-# removing empty rows and NaNs 
-two.var.tab=full_join(table.continuous, table.continuous.2) %>%
-    mutate(mean = str_replace(mean, "NaN", NA_character_)) %>% 
-  janitor::remove_empty(which = c("rows"))
-
-# removing duplicites
-two.var.tab = two.var.tab %>%
-  group_by(Variables, value) %>% 
-  mutate(duplicate = n()) %>% # count number of duplicite cases
-  mutate(to.rm = ifelse(duplicate > 1 & is.na(group2),TRUE,FALSE)) %>%  
-  filter(to.rm == FALSE) %>% 
-  ungroup() %>% 
-  select(!c("to.rm","duplicate"))
-
-# sorting working status - extracting positions from original data frame
-  sort.bypos = data$Work_position %>% levels()  # selecting order based on which we want to sort variable
-  
-# arranging
-  two.var.tab = two.var.tab %>% 
-  arrange(factor(value, levels = sort.bypos)) %>%  
-# removing duplicate variable names
-  mutate(to.rm2 = ifelse(duplicated(Variables) & !is.na(Variables),TRUE,FALSE)) %>% 
-  mutate(Variables = ifelse(to.rm2 == TRUE,NA_character_, Variables)) %>% 
-  select(!c("to.rm2"))
-#................................
-# formatting table
-#...............................
-two.var.tab = two.var.tab %>% 
-  mutate("UWES_T: M(SD)" = paste0("",mean," (",sd,")"),
-         "n(%)" = paste0("",n," ","(",round(percent,digits = 0),"%)"),
-         Gr.dif.UWES.total = paste0("",group2,": ","x2(",round(df,digits = 0),")","=",round(statistic,digits = 2),
-                                    "", format_p(p.adj,stars_only = T),", A=",pairs.VDA), # there are stars only to save space
-         Gr.dif.UWES.total = str_replace(Gr.dif.UWES.total, pattern = "(?<=^NA:)( .*)", replacement = ""),
-         Gr.dif.UWES.total = str_replace(Gr.dif.UWES.total, pattern = "^NA:", replacement = "")) %>% 
-  select(Variables,value,"n(%)","UWES_T: M(SD)",Gr.dif.UWES.total) 
-```
-
-```{r table one - second part from UWES Dedication subscale score, include=FALSE}
-desc.table.ded = data %>%
-    pivot_longer(c("Gender","Education", "Family_status", "Religiosity","Work_position"),
-                 names_to = "key", values_to = "value") %>%
-    group_by(key,value) %>%
-    summarise (mean = round(mean(UWES_D, na.rm = T),digits = 2),
-               sd = round(sd(UWES_D, na.rm = T),digits = 2),
-               n = n()) %>%
-  mutate(percent = n / sum(n)*100)
-
-
-data.to.exper.ded = data %>%
-    pivot_longer(c("Gender","Education","Family_status","Religiosity","Work_position"),
-                 names_to = "key", values_to = "value") %>%
-    group_by(key,value) %>%
-    summarise (mean = round(mean(UWES_D, na.rm = T),digits = 2),
-               sd = round(sd(UWES_D, na.rm = T),digits = 2),
-               UWES_D = as.numeric(UWES_D),
-               n = n()) %>% 
-  mutate(percent = n / sum(n)*100) 
-
-#..............................................................................................
-# By the command below, there is need to explore, where are significnat differences between socio-demographic groups
-#..............................................................................................
- stat.tab.ded=
-     data.to.exper.ded %>%
-     group_by(key) %>% 
-     do(., kruskal.test(.$UWES_D~.$value) %>% tidy) %>% 
-     mutate(UWES_D = "UWES_D") %>%
-     mutate(firstrowforvar=T) %>% 
-     select(key, UWES_D, statistic, parameter, p.value, firstrowforvar) 
-
- table1.categorical.both.ded <- desc.table.ded %>%
-   group_by(key) %>%
-   # we join on firstrowforvar to make sure we don't duplicate the tests
-   mutate(firstrowforvar=row_number()==1) %>%
-   left_join(., stat.tab.ded, by=c("key", "firstrowforvar")) %>%
-   # this is gross, but we don't want to repeat the variable names in our table
-   ungroup() %>%
-   mutate(Variables = ifelse(firstrowforvar==T, as.character(key), NA)) %>%
-   select(Variables, value, n, percent,mean,sd, statistic, parameter, p.value)
-#..............................................................................................
-# there are significat differences in: Education, Family status and work_position 
-#..............................................................................................
-# removing results of Kruscal-Wallis test
-table1.categorical.both.ded = table1.categorical.both.ded %>% 
-  select(Variables,value,n, percent,mean,sd) %>% 
-  mutate(mean = str_replace(mean, "NaN", NA_character_)) %>% 
-  janitor::remove_empty(which = c("rows")) %>% 
-  filter(!is.na(value) & !is.na(mean)) # removing missing values
-#.............................................................................
-#.............................................................................
-# post hoc testing
-#.............................................................................
-#.............................................................................
-# Games-Howell for Education 
-oa.edu.ded=rstatix::games_howell_test(UWES_D ~ Education, data = data, detailed = T) # all ns 
-# Dunn test 
-dunn.test(data$UWES_D, data$Education, list = T, altp = T, method = "bonferroni", kw=T, label = T, table = T)
-# selecting significnat results from Games-Howell
-edu.join.ded=oa.edu.ded %>% filter(p.adj < 0.05) %>%
-  select(group1,group2,df,statistic,p.adj) %>%
-  rename(value=group1)
-#  Merging into table 1  
-table.continuous.ded =
-  full_join(table1.categorical.both.ded, edu.join.ded)
-# merging ES into table 1 
-# extracting significant comparistons from the Post-hoc test
-edu.es.g.ded=oa.edu.ded %>%
-  filter(p.adj < 0.05) %>% 
-  select(group1,group2)
-# ..........................this code is not run because when result is not significnat code can not be runned
-# extracting ES from VDA  
-# ES.edu.ded=multiVDA(x = data$UWES_D, g = data$Education, statistic = "VDA", digits = 2) %>% 
-#   as.data.frame() %>%
-#   separate(col = pairs.Comparison, sep = " - ", into = c("group1","group2")) %>% 
-#   filter(group1 == edu.es.g.ded$group1 & group2 == edu.es.g.ded$group2) %>%  
-#   select(group1,group2,pairs.VDA) %>% 
-#   rename(value = group1)
-#  Merging into table 1  
-# table.continuous =
-#   full_join(table.continuous, ES.edu.ded)
-#.........................
-#................................................
-# Family status 
-#................................................
-# Work_position
-#................................................
-# Dunn test 
-dunn.test(data$UWES_D, data$Work_position, list = T, altp = T, method = "bonferroni", kw=T, label = T, table = T)
-# Games-Howell for Work_position 
-UWES_D.wp=rstatix::games_howell_test(UWES_D ~ Work_position, data = data, detailed = T) 
-# selecting significnat results from Games-Howell
-UWES_D.join=UWES_D.wp %>% filter(p.adj < 0.05) %>%
-  select(group1,group2,df,statistic,p.adj) %>%
-  rename(value=group1)
-#  Merging into table 1  
-table.continuous.2.ded =
-  full_join(table1.categorical.both.ded, UWES_D.join)
-# merging ES into table 1 
-# extracting significant comparistons from the Post-hoc test
-wp.es.g.ded=UWES_D.wp %>%
-  filter(p.adj < 0.05) %>% 
-  select(group1,group2)
-# extracting ES from VDA
-ES.wp.ded=multiVDA(x = data$UWES_D, g = data$Work_position, statistic = "VDA", digits = 2) %>%
-  as.data.frame() %>%
-  separate(col = pairs.Comparison, sep = " - ", into = c("group1","group2")) %>% 
-  filter(group1 == wp.es.g.ded$group1 & group2 == wp.es.g.ded$group2) %>%  
-  select(group1,group2,pairs.VDA) %>% 
-  rename(value = group1)
-#  Merging into table 1  
-table.continuous.2.ded =
-  full_join(table.continuous.2.ded, ES.wp.ded) 
-
-# removing empty rows and NaNs 
-two.var.tab.ded=full_join(table.continuous.ded, table.continuous.2.ded) %>%
-    mutate(mean = str_replace(mean, "NaN", NA_character_)) %>% 
-  janitor::remove_empty(which = c("rows"))
-
-# removing duplicites
-two.var.tab.ded = two.var.tab.ded %>%
-  group_by(Variables, value) %>% 
-  mutate(duplicate = n()) %>% # count number of duplicite cases
-  mutate(to.rm = ifelse(duplicate > 1 & is.na(group2),TRUE,FALSE)) %>%  
-  filter(to.rm == FALSE) %>% 
-  ungroup() %>% 
-  select(!c("to.rm","duplicate"))
-
-# sorting working status - extracting positions from original data frame
-  sort.bypos = data$Work_position %>% levels()  # selecting order based on which we want to sort variable
-  
-# arranging
-  two.var.tab.ded = two.var.tab.ded %>% 
-  arrange(factor(value, levels = sort.bypos)) %>%  
-# removing duplicate variable names
-  mutate(to.rm2 = ifelse(duplicated(Variables) & !is.na(Variables),TRUE,FALSE)) %>% 
-  mutate(Variables = ifelse(to.rm2 == TRUE,NA_character_, Variables)) %>% 
-  select(!c("to.rm2"))
-#................................
-# formatting table
-#...............................
-two.var.tab.ded = two.var.tab.ded %>% 
-  mutate("UWES_D: M(SD)" = paste0("",mean," (",sd,")"),
-         "n(%)" = paste0("",n," ","(",round(percent,digits = 0),"%)"),
-         Gr.dif.UWES_D.total = paste0("",group2,": ","x2(",round(df,digits = 0),")","=",round(statistic,digits = 2),
-                                    "", format_p(p.adj,stars_only = T),", A=",pairs.VDA), # there are stars only to save space
-         Gr.dif.UWES_D.total = str_replace(Gr.dif.UWES_D.total, pattern = "(?<=^NA:)( .*)", replacement = ""),
-         Gr.dif.UWES_D.total = str_replace(Gr.dif.UWES_D.total, pattern = "^NA:", replacement = "")) %>% 
-  select(Variables,value,"n(%)","UWES_D: M(SD)",Gr.dif.UWES_D.total) 
-```
-
-```{r table one - third part from UWES Vigor subscale score, include=FALSE}
-desc.table.vig = data %>%
-    pivot_longer(c("Gender","Education", "Family_status", "Religiosity","Work_position"),
-                 names_to = "key", values_to = "value") %>%
-    group_by(key,value) %>%
-    summarise (mean = round(mean(UWES_V, na.rm = T),digits = 2),
-               sd = round(sd(UWES_V, na.rm = T),digits = 2),
-               n = n()) %>%
-  mutate(percent = n / sum(n)*100)
-
-
-data.to.exper.vig = data %>%
-    pivot_longer(c("Gender","Education","Family_status","Religiosity","Work_position"),
-                 names_to = "key", values_to = "value") %>%
-    group_by(key,value) %>%
-    summarise (mean = round(mean(UWES_V, na.rm = T),digits = 2),
-               sd = round(sd(UWES_V, na.rm = T),digits = 2),
-               UWES_V = as.numeric(UWES_V),
-               n = n()) %>% 
-  mutate(percent = n / sum(n)*100) 
-
-#..............................................................................................
-# By the command below, there is need to explore, where are significnat differences between socio-demographic groups
-#..............................................................................................
- stat.tab.vig=
-     data.to.exper.vig %>%
-     group_by(key) %>% 
-     do(., kruskal.test(.$UWES_V~.$value) %>% tidy) %>% 
-     mutate(UWES_V = "UWES_V") %>%
-     mutate(firstrowforvar=T) %>% 
-     select(key, UWES_V, statistic, parameter, p.value, firstrowforvar) 
-
- table1.categorical.both.vig <- desc.table.vig %>%
-   group_by(key) %>%
-   # we join on firstrowforvar to make sure we don't duplicate the tests
-   mutate(firstrowforvar=row_number()==1) %>%
-   left_join(., stat.tab.vig, by=c("key", "firstrowforvar")) %>%
-   # this is gross, but we don't want to repeat the variable names in our table
-   ungroup() %>%
-   mutate(Variables = ifelse(firstrowforvar==T, as.character(key), NA)) %>%
-   select(Variables, value, n, percent,mean,sd, statistic, parameter, p.value)
-#..............................................................................................
-# there are significat differences in: Education, Family status and work_position 
-#..............................................................................................
-# removing results of Kruscal-Wallis test
-table1.categorical.both.vig = table1.categorical.both.vig %>% 
-  select(Variables,value,n, percent,mean,sd) %>% 
-  mutate(mean = str_replace(mean, "NaN", NA_character_)) %>% 
-  janitor::remove_empty(which = c("rows")) %>% 
-  filter(!is.na(value) & !is.na(mean)) # removing missing values
-#.............................................................................
-#.............................................................................
-# post hoc testing
-#.............................................................................
-#.............................................................................
-# Games-Howell for Education 
-oa.edu.vig=rstatix::games_howell_test(UWES_V ~ Education, data = data, detailed = T) # all ns 
-# Dunn test 
-dunn.test(data$UWES_V, data$Education, list = T, altp = T, method = "bonferroni", kw=T, label = T, table = T)
-# selecting significnat results from Games-Howell
-edu.join.vig=oa.edu.vig %>% filter(p.adj < 0.05) %>%
-  select(group1,group2,df,statistic,p.adj) %>%
-  rename(value=group1)
-#  Merging into table 1  
-table.continuous.vig =
-  full_join(table1.categorical.both.vig, edu.join.vig)
-# merging ES into table 1 
-# extracting significant comparistons from the Post-hoc test
-edu.es.g.vig=oa.edu.vig %>%
-  filter(p.adj < 0.05) %>% 
-  select(group1,group2)
-# ..........................this code is not run because when result is not significnat code can not be runned
-# extracting ES from VDA  
-# ES.edu.vig=multiVDA(x = data$UWES_V, g = data$Education, statistic = "VDA", digits = 2) %>% 
-#   as.data.frame() %>%
-#   separate(col = pairs.Comparison, sep = " - ", into = c("group1","group2")) %>% 
-#   filter(group1 == edu.es.g.vig$group1 & group2 == edu.es.g.vig$group2) %>%  
-#   select(group1,group2,pairs.VDA) %>% 
-#   rename(value = group1)
-#  Merging into table 1  
-# table.continuous =
-#   full_join(table.continuous, ES.edu.vig)
-#.........................
-#................................................
-# Family status 
-#................................................
-# Work_position
-#................................................
-# Dunn test 
-dunn.test(data$UWES_V, data$Work_position, list = T, altp = T, method = "bonferroni", kw=T, label = T, table = T)
-# Games-Howell for Work_position 
-UWES_V.wp=rstatix::games_howell_test(UWES_V ~ Work_position, data = data, detailed = T) 
-# selecting significnat results from Games-Howell
-UWES_V.join=UWES_V.wp %>% filter(p.adj < 0.05) %>%
-  select(group1,group2,df,statistic,p.adj) %>%
-  rename(value=group1)
-#  Merging into table 1  
-table.continuous.2.vig =
-  full_join(table1.categorical.both.vig, UWES_V.join)
-# merging ES into table 1 
-# extracting significant comparistons from the Post-hoc test
-wp.es.g.vig=UWES_V.wp %>%
-  filter(p.adj < 0.05) %>% 
-  select(group1,group2)
-# extracting ES from VDA
-ES.wp.vig=multiVDA(x = data$UWES_V, g = data$Work_position, statistic = "VDA", digits = 2) %>%
-  as.data.frame() %>%
-  separate(col = pairs.Comparison, sep = " - ", into = c("group1","group2")) %>% 
-  filter(group1 == wp.es.g.vig$group1 & group2 == wp.es.g.vig$group2) %>%  
-  select(group1,group2,pairs.VDA) %>% 
-  rename(value = group1)
-#  Merging into table 1  
-table.continuous.2.vig =
-  full_join(table.continuous.2.vig, ES.wp.vig) 
-
-# removing empty rows and NaNs 
-two.var.tab.vig=full_join(table.continuous.vig, table.continuous.2.vig) %>%
-    mutate(mean = str_replace(mean, "NaN", NA_character_)) %>% 
-  janitor::remove_empty(which = c("rows"))
-
-# removing duplicites
-two.var.tab.vig = two.var.tab.vig %>%
-  group_by(Variables, value) %>% 
-  mutate(duplicate = n()) %>% # count number of duplicite cases
-  mutate(to.rm = ifelse(duplicate > 1 & is.na(group2),TRUE,FALSE)) %>%  
-  filter(to.rm == FALSE) %>% 
-  ungroup() %>% 
-  select(!c("to.rm","duplicate"))
-
-# sorting working status - extracting positions from original data frame
-  sort.bypos = data$Work_position %>% levels()  # selecting order based on which we want to sort variable
-  
-# arranging
-  two.var.tab.vig = two.var.tab.vig %>% 
-  arrange(factor(value, levels = sort.bypos)) %>%  
-# removing duplicate variable names
-  mutate(to.rm2 = ifelse(duplicated(Variables) & !is.na(Variables),TRUE,FALSE)) %>% 
-  mutate(Variables = ifelse(to.rm2 == TRUE,NA_character_, Variables)) %>% 
-  select(!c("to.rm2"))
-#................................
-# formatting table
-#...............................
-two.var.tab.vig = two.var.tab.vig %>% 
-  mutate("UWES_V: M(SD)" = paste0("",mean," (",sd,")"),
-         "n(%)" = paste0("",n," ","(",round(percent,digits = 0),"%)"),
-         Gr.dif.UWES_V.total = paste0("",group2,": ","x2(",round(df,digits = 0),")","=",round(statistic,digits = 2),
-                                    "", format_p(p.adj,stars_only = T),", A=",pairs.VDA), # there are stars only to save space
-         Gr.dif.UWES_V.total = str_replace(Gr.dif.UWES_V.total, pattern = "(?<=^NA:)( .*)", replacement = ""),
-         Gr.dif.UWES_V.total = str_replace(Gr.dif.UWES_V.total, pattern = "^NA:", replacement = "")) %>% 
-  select(Variables,value,"n(%)","UWES_V: M(SD)",Gr.dif.UWES_V.total) 
-```
-
-```{r table one - third part from UWES ABSORBTION subscale score, include=FALSE}
-desc.table.abs = data %>%
-    pivot_longer(c("Gender","Education", "Family_status", "Religiosity","Work_position"),
-                 names_to = "key", values_to = "value") %>%
-    group_by(key,value) %>%
-    summarise (mean = round(mean(UWES_A, na.rm = T),digits = 2),
-               sd = round(sd(UWES_A, na.rm = T),digits = 2),
-               n = n()) %>%
-  mutate(percent = n / sum(n)*100)
-
-
-data.to.exper.abs = data %>%
-    pivot_longer(c("Gender","Education","Family_status","Religiosity","Work_position"),
-                 names_to = "key", values_to = "value") %>%
-    group_by(key,value) %>%
-    summarise (mean = round(mean(UWES_A, na.rm = T),digits = 2),
-               sd = round(sd(UWES_A, na.rm = T),digits = 2),
-               UWES_A = as.numeric(UWES_A),
-               n = n()) %>% 
-  mutate(percent = n / sum(n)*100) 
-
-#..............................................................................................
-# By the command below, there is need to explore, where are significnat differences between socio-demographic groups
-#..............................................................................................
- stat.tab.abs=
-     data.to.exper.abs %>%
-     group_by(key) %>% 
-     do(., kruskal.test(.$UWES_A~.$value) %>% tidy) %>% 
-     mutate(UWES_A = "UWES_A") %>%
-     mutate(firstrowforvar=T) %>% 
-     select(key, UWES_A, statistic, parameter, p.value, firstrowforvar) 
-
- table1.categorical.both.abs <- desc.table.abs %>%
-   group_by(key) %>%
-   # we join on firstrowforvar to make sure we don't duplicate the tests
-   mutate(firstrowforvar=row_number()==1) %>%
-   left_join(., stat.tab.abs, by=c("key", "firstrowforvar")) %>%
-   # this is gross, but we don't want to repeat the variable names in our table
-   ungroup() %>%
-   mutate(Variables = ifelse(firstrowforvar==T, as.character(key), NA)) %>%
-   select(Variables, value, n, percent,mean,sd, statistic, parameter, p.value)
-#..............................................................................................
-# there are significat differences in: Education, Family status and work_position 
-#..............................................................................................
-# removing results of Kruscal-Wallis test
-table1.categorical.both.abs = table1.categorical.both.abs %>% 
-  select(Variables,value,n, percent,mean,sd) %>% 
-  mutate(mean = str_replace(mean, "NaN", NA_character_)) %>% 
-  janitor::remove_empty(which = c("rows")) %>% 
-  filter(!is.na(value) & !is.na(mean)) # removing missing values
-#.............................................................................
-#.............................................................................
-# post hoc testing
-#.............................................................................
-#.............................................................................
-# Games-Howell for Education 
-oa.edu.abs=rstatix::games_howell_test(UWES_A ~ Education, data = data, detailed = T) # all ns 
-# Dunn test 
-dunn.test(data$UWES_A, data$Education, list = T, altp = T, method = "bonferroni", kw=T, label = T, table = T)
-# selecting significnat results from Games-Howell
-edu.join.abs=oa.edu.abs %>% filter(p.adj < 0.01) %>% # THERE IS NEED TO BE EXTRA CARAFUL! - DUE TO THE DIFFERENCES BETWEEN DUNN AND GAMES HOWEL TEST, ONLY RESULTS BELO P # < 0.01 ARE SELECTED BECAUSE THIS SELECTS RESULTS WHICH WERE SIGNIFICANT IN BOTH GAMES-HOWEL AND DUNN TEST 
-  select(group1,group2,df,statistic,p.adj) %>%
-  rename(value=group1)
-#  Merging into table 1  
-table.continuous.abs =
-  full_join(table1.categorical.both.abs, edu.join.abs)
-# merging ES into table 1 
-# extracting significant comparistons from the Post-hoc test
-edu.es.g.abs=oa.edu.abs %>%
-  filter(p.adj < 0.01) %>% # THERE IS NEED TO BE EXTRA CARAFUL! - DUE TO THE DIFFERENCES BETWEEN DUNN AND GAMES HOWEL TEST, ONLY 
-  select(group1,group2)
-# extracting ES from VDA  
-ES.edu.abs=multiVDA(x = data$UWES_A, g = data$Education, statistic = "VDA", digits = 2) %>%
-  as.data.frame() %>%
-  separate(col = pairs.Comparison, sep = " - ", into = c("group1","group2")) %>%
-  filter(group1 == edu.es.g.abs$group1 & group2 == edu.es.g.abs$group2) %>%
-  select(group1,group2,pairs.VDA) %>%
-  rename(value = group1)
-# Merging into table 1
-table.continuous.abs =
-  full_join(table.continuous.abs, ES.edu.abs)
-#................................................
-# Family status 
-#................................................
-# Work_position
-#................................................
-# Dunn test 
-dunn.test(data$UWES_A, data$Work_position, list = T, altp = T, method = "bonferroni", kw=T, label = T, table = T)
-# Games-Howell for Work_position 
-UWES_A.wp=rstatix::games_howell_test(UWES_A ~ Work_position, data = data, detailed = T) 
-# selecting significnat results from Games-Howell
-UWES_A.join=UWES_A.wp %>% filter(p.adj < 0.05) %>%
-  select(group1,group2,df,statistic,p.adj) %>%
-  rename(value=group1)
-#  Merging into table 1  
-table.continuous.2.abs =
-  full_join(table1.categorical.both.abs, UWES_A.join)
-# merging ES into table 1 
-# extracting significant comparistons from the Post-hoc test
-wp.es.g.abs=UWES_A.wp %>%
-  filter(p.adj < 0.05) %>% 
-  select(group1,group2)
-# extracting ES from VDA
-ES.wp.abs=multiVDA(x = data$UWES_A, g = data$Work_position, statistic = "VDA", digits = 2) %>%
-  as.data.frame() %>%
-  separate(col = pairs.Comparison, sep = " - ", into = c("group1","group2")) %>% 
-  filter(group1 == wp.es.g.abs$group1 & group2 == wp.es.g.abs$group2) %>%  
-  select(group1,group2,pairs.VDA) %>% 
-  rename(value = group1)
-#  Merging into table 1  
-table.continuous.2.abs =
-  full_join(table.continuous.2.abs, ES.wp.abs) 
-
-# removing empty rows and NaNs 
-two.var.tab.abs=full_join(table.continuous.abs, table.continuous.2.abs) %>%
-    mutate(mean = str_replace(mean, "NaN", NA_character_)) %>% 
-  janitor::remove_empty(which = c("rows"))
-
-# removing duplicites
-two.var.tab.abs = two.var.tab.abs %>%
-  group_by(Variables, value) %>% 
-  mutate(duplicate = n()) %>% # count number of duplicite cases
-  mutate(to.rm = ifelse(duplicate > 1 & is.na(group2),TRUE,FALSE)) %>%  
-  filter(to.rm == FALSE) %>% 
-  ungroup() %>% 
-  select(!c("to.rm","duplicate"))
-
-# sorting working status - extracting positions from original data frame
-  sort.bypos = data$Work_position %>% levels()  # selecting order based on which we want to sort variable
-  
-# arranging
-  two.var.tab.abs = two.var.tab.abs %>% 
-  arrange(factor(value, levels = sort.bypos)) %>%  
-# removing duplicate variable names
-  mutate(to.rm2 = ifelse(duplicated(Variables) & !is.na(Variables),TRUE,FALSE)) %>% 
-  mutate(Variables = ifelse(to.rm2 == TRUE,NA_character_, Variables)) %>% 
-  select(!c("to.rm2"))
-#................................
-# formatting table
-#...............................
-two.var.tab.abs = two.var.tab.abs %>% 
-  mutate("UWES_A: M(SD)" = paste0("",mean," (",sd,")"),
-         "n(%)" = paste0("",n," ","(",round(percent,digits = 0),"%)"),
-         Gr.dif.UWES_A.total = paste0("",group2,": ","x2(",round(df,digits = 0),")","=",round(statistic,digits = 2),
-                                    "", format_p(p.adj,stars_only = T),", A=",pairs.VDA), # there are stars only to save space
-         Gr.dif.UWES_A.total = str_replace(Gr.dif.UWES_A.total, pattern = "(?<=^NA:)( .*)", replacement = ""),
-         Gr.dif.UWES_A.total = str_replace(Gr.dif.UWES_A.total, pattern = "^NA:", replacement = "")) %>% 
-  select(Variables,value,"n(%)","UWES_A: M(SD)",Gr.dif.UWES_A.total) 
-```
-
-```{r, echo=FALSE}
-# merging tables togather
-two.var.tab.merg = two.var.tab %>% 
-  select(starts_with(c("Variables","value","n(%)","Gr.dif.")))
-
-two.var.tab.ded.merg = two.var.tab.ded %>% 
-  select(starts_with(c("Variables","value","n(%)","Gr.dif.")))
-
-two.var.tab.abs.merg = two.var.tab.abs %>% 
-  select(starts_with(c("Variables","value","n(%)","Gr.dif.")))
-
-two.var.tab.vig.merg = two.var.tab.vig %>% 
-  select(starts_with(c("Variables","value","n(%)","Gr.dif.")))
-
-soc.dem.tb=full_join(two.var.tab.merg,
-          two.var.tab.ded.merg) 
-soc.dem.tb= full_join(soc.dem.tb, two.var.tab.abs.merg, by = c("Variables", "value", "n(%)"))
-soc.dem.tb = full_join(soc.dem.tb, two.var.tab.vig.merg, by = c("Variables", "value", "n(%)"))
-
-# renaming
-soc.dem.tb = soc.dem.tb %>% 
-  rename("UWES_T" ="Gr.dif.UWES.total",
-         "UWES_D" = "Gr.dif.UWES_D.total",
-         "UWES_A" = "Gr.dif.UWES_A.total",
-         "UWES_V" = "Gr.dif.UWES_V.total")
-
-soc.dem.tb %>%  
-  as_tibble() %>% 
-  mutate_all(~(replace(., is.na(.), ""))) %>%
-  as_huxtable(add_colnames = F) %>% 
-  set_bottom_border(row = 1, value = 1) %>%  # the 1 here indicates the rownumber 
-  set_font("times") %>% 
-  set_font_size(10) %>% 
-  apa_table(caption = "Socio-demographic results of the three samples", span_text_columns = F)
-```
-
 \newpage
-
-```{r table with means and SD of the UWES, echo=FALSE}
-# merging MEANS AND SD TOGETHER
-m.sd.tab=full_join(two.var.tab,
-          two.var.tab.abs) 
-m.sd.tab= full_join(m.sd.tab, two.var.tab.ded)
-m.sd.tab = full_join(m.sd.tab, two.var.tab.vig)
-
-# selecting means and SDs 
-m.sd.tab = m.sd.tab %>% 
-  select(ends_with(c("Variables","value","M(SD)")))
-
-# removing duplicates
- m.sd.tab = m.sd.tab %>%  
-  mutate(to.rm = ifelse(duplicated(`UWES_T: M(SD)`) | is.na(`UWES_T: M(SD)`) &
-                        duplicated(`UWES_D: M(SD)`) | is.na(`UWES_D: M(SD)`) &
-                        duplicated(`UWES_A: M(SD)`) | is.na(`UWES_A: M(SD)`) &
-                        duplicated(`UWES_V: M(SD)`) | is.na(`UWES_V: M(SD)`) |
-                          duplicated(value),TRUE,FALSE)) %>% 
-  filter(to.rm == FALSE) %>% 
-  select(!c("to.rm"))
-```
-
-```{r echo=FALSE}
- # print table
- m.sd.tab %>%  
-  as_tibble() %>% 
-  mutate_all(~(replace(., is.na(.), ""))) %>%
-  as_huxtable(add_colnames = F) %>% 
-  set_bottom_border(row = 1, value = 1) %>%  # the 1 here indicates the rownumber 
-  set_font("times") %>% 
-  set_font_size(10) %>% 
-  apa_table(caption = "Means and standard deviations of the UWES total and subscale scores", span_text_columns = F,
-            note = "SD = standard deviation, M = mean, UWES_T = Utrecht Work Engagement Scale - Total score, UWES_A = Utrecht Work Engagement Scale - Absorption subscale, UWES_D = Utrecht Work Engagement Scale - Dedication subscale, UWES_V = Utrecht Work Engagement Scale - Vigor subscale")
-```
 
 ```{r Bartlett test and KMO, include=FALSE}
 # POLYCHORIC CORELATION MATRIX
@@ -1378,7 +643,7 @@ UWES.items.des = UWES.items.des %>%
   select(!c("M","SD"))
 ```
 
-  Internal consistency of the UWES total score was excellent: Cronbach's $\alpha$ = `r round(UWES.rel.tot$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(UWES.rel.tot$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(UWES.rel.tot$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(UWES.rel.tot$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(UWES.rel.tot$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(UWES.rel.tot$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. When assessing the internal consistency of the UWES subcales, the highest values yielded Dedication subscale: Cronbach's $\alpha$ = `r round(UWES.rel.ded$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(UWES.rel.ded$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(UWES.rel.ded$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(UWES.rel.ded$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(UWES.rel.ded$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(UWES.rel.ded$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`] followed by the Vigor subscale: Cronbach's $\alpha$ = `r round(UWES.rel.vig$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(UWES.rel.vig$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(UWES.rel.vig$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(UWES.rel.vig$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(UWES.rel.vig$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(UWES.rel.vig$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. The lowest internal consistency was observed in the Absorption factor: Cronbach's $\alpha$ = `r round(UWES.rel.abs$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(UWES.rel.abs$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(UWES.rel.abs$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(UWES.rel.abs$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(UWES.rel.abs$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(UWES.rel.abs$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. The Table 3 illustrates statistics of UWES items. In general, correlations between these items and item-total correlations were high. The lowest item-total correlation had item 9.    
+  Internal consistency of the UWES total score was excellent: Cronbach's $\alpha$ = `r round(UWES.rel.tot$output$cronbach.alpha,digits=2)` 95% CI[`r round(UWES.rel.tot$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(UWES.rel.tot$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(UWES.rel.tot$output$omega.psych, digits=2 )` 95% CI[`r round(UWES.rel.tot$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(UWES.rel.tot$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. When assessing the internal consistency of the UWES subcales, the highest values yielded Dedication subscale: Cronbach's $\alpha$ = `r round(UWES.rel.ded$output$cronbach.alpha,digits=2)` 95% CI[`r round(UWES.rel.ded$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(UWES.rel.ded$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(UWES.rel.ded$output$omega.psych, digits=2 )` 95% CI[`r round(UWES.rel.ded$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(UWES.rel.ded$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`] followed by the Vigor subscale: Cronbach's $\alpha$ = `r round(UWES.rel.vig$output$cronbach.alpha,digits=2)` 95% CI[`r round(UWES.rel.vig$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(UWES.rel.vig$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(UWES.rel.vig$output$omega.psych, digits=2 )` 95% CI[`r round(UWES.rel.vig$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(UWES.rel.vig$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. The lowest internal consistency was observed in the Absorption factor: Cronbach's $\alpha$ = `r round(UWES.rel.abs$output$cronbach.alpha,digits=2)` 95% CI[`r round(UWES.rel.abs$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(UWES.rel.abs$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(UWES.rel.abs$output$omega.psych, digits=2 )` 95% CI[`r round(UWES.rel.abs$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(UWES.rel.abs$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. The Table 3 illustrates statistics of UWES items. In general, correlations between these items and item-total correlations were high. The lowest item-total correlation had item 9.    
 
 ```{r echo=FALSE}
 # creating table 
