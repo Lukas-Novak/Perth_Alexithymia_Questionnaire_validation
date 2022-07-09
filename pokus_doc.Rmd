@@ -80,7 +80,7 @@ editor_options:
 ---
 
 ```{r setup, include = FALSE}
-packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs")
+packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs","GPArotation","gt")
 
 # instal MissMach currently not on the CRAN
 miss.mach.url= "https://cran.r-project.org/src/contrib/Archive/MissMech/MissMech_1.0.2.tar.gz"
@@ -346,33 +346,32 @@ Homoscedasticity is met
 # PAQ  
 PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000)
 
-fa.output=fa(select(starts_with(c("PAQ_")), .data = data.PAQ), cor = "poly")
-
-tables <- fa_table(fa.output)
-tables$ind_table
-
-tables$f_table
-
-
-meas.invar.oasis="Alexithymia =~ PAQ_1 +  PAQ_2 +  PAQ_3 +  PAQ_4 +  PAQ_5 +  PAQ_6 +  PAQ_7 +  PAQ_8 +  PAQ_9 +  PAQ_10 + PAQ_11 + PAQ_12 + PAQ_13 + PAQ_14 + PAQ_15 + PAQ_16 + PAQ_17 + PAQ_18 + PAQ_19 + PAQ_20 + PAQ_21 + PAQ_22 + PAQ_23 + PAQ_24"
-
-meas.invar.oasis.cfa=cfa(meas.invar.oasis, data = data.PAQ, ordered = T,std.lv=T,
-                         meanstructure = T) # crucial in invariance testing
-
-
-meas.invar.oasis.cfa %>% summary(fit.measures = T)
+# fa.output=fa(select(starts_with(c("PAQ_")), .data = data.PAQ), cor = "poly")
+# 
+# tables <- fa_table(fa.output)
+# tables$ind_table
+# 
+# tables$f_table
+# 
+# 
+# meas.invar.oasis="Alexithymia =~ PAQ_1 +  PAQ_2 +  PAQ_3 +  PAQ_4 +  PAQ_5 +  PAQ_6 +  PAQ_7 +  PAQ_8 +  PAQ_9 +  PAQ_10 + PAQ_11 + PAQ_12 + PAQ_13 + PAQ_14 + PAQ_15 + PAQ_16 + PAQ_17 + PAQ_18 + PAQ_19 + PAQ_20 + PAQ_21 + PAQ_22 + PAQ_23 + PAQ_24"
+# 
+# meas.invar.oasis.cfa=cfa(meas.invar.oasis, data = data.PAQ, ordered = T,std.lv=T,
+#                          meanstructure = T) # crucial in invariance testing
+# 
+# 
+# meas.invar.oasis.cfa %>% summary(fit.measures = T)
 ```
 
-### Daily Spiritual Experience Scale (PAQ)
   Internal consistency of the PAQ was excellent: Cronbach's $\alpha$ = `r round(PAQ.rel$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(PAQ.rel$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(PAQ.rel$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(PAQ.rel$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(PAQ.rel$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`].
 
-```{r GSES rel, include=FALSE}
-# GSES  
-GSES.rel=ufs::scaleStructure(select(starts_with(c("GSES_")), .data = data), digits = 2, poly = TRUE, samples = 5000)
+```{r TEQ rel, include=FALSE}
+# TEQ  
+TEQ.rel=ufs::scaleStructure(select(c("TEQ_CON_2","TEQ_3","TEQ_CON_14","TEQ_16","TEQ_1","TEQ_CON_4","TEQ_5"), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000)
 ```
 
-### General Self Efficacy Scale (GSES)
-  Internal consistency of the GSES was excellent: Cronbach's $\alpha$ = `r round(GSES.rel$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(GSES.rel$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(GSES.rel$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(GSES.rel$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(GSES.rel$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(GSES.rel$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. 
+### Toronto Empathy Questionnaire (TEQ)
+  Internal consistency of the TEQ was excellent: Cronbach's $\alpha$ = `r round(TEQ.rel$intermediate$alpha.ordinal.ci$est,digits=2)` 95% CI[`r round(TEQ.rel$intermediate$alpha.ordinal.ci$ci.lower,digits=2)` - `r round(TEQ.rel$intermediate$alpha.ordinal.ci$ci.upper,digits=2)`] and McDonald's $\omega_t$ = `r round(TEQ.rel$intermediate$omega.ordinal$est, digits=2 )` 95% CI[`r round(TEQ.rel$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(TEQ.rel$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. 
   
 ```{r BFI_N rel, include=FALSE}
 # BFI_N  
