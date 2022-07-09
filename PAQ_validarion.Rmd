@@ -94,7 +94,7 @@ library(MissMech)
 psychtoolbox.url= "psychtoolbox"
 Miss.Pack=any(rownames(installed.packages()) == "psychtoolbox")
 if (any(Miss.Pack == FALSE)) {
-  remotes::install_local("Packages/psychtoolbox-master.zip",upgrade = "always")
+  remotes::install_local("Packages/psychtoolbox-devel.tar.gz",upgrade = "always")
 }
 library(psychtoolbox)
 
@@ -416,6 +416,12 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 # Results
 
 ## Socio-demographic results
+
+
+```{r}
+source(Packages/mult.g.comp.R)
+```
+
 
 Results of the Kruskal-Wallis test followed by the Games-Howell and the Dunn test revealed that there are significant differences in socio-demographic groups in the UWES total and subscale scores: professional workers had significantly higher score in the UWES total and Vigor, Absorption and Dedication subscales scores as compared with workers. Similarly, chief workers reported higher UWES total score and also Dedication and Vigor subscale scores compared with workers (see Table 1). In terms of education, people with higher vocational school or university had significantly higher total and Absorption subscale score as compared with people with non graduation high school or lower education (Table 1). There were not other significant differences between socio-demographic groups. For means and standard deviations of the UWES total and subscale score see online Supplementary table 1.
 
