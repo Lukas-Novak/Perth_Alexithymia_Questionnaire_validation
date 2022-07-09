@@ -1,4 +1,4 @@
-FROM rocker/tidyverse:4.2.1
+FROM rocker/r-ver:4.1.3
 
 MAINTAINER Lukas Novak <lukasjirinovak@gmail.com>
 
