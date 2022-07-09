@@ -14,7 +14,7 @@ system("git config --global user.name \"lukas.novak\"")
 
 
 
-source("renv/activate.R")
+#source("renv/activate.R")
  
 # renv::install(paste0(getwd(),"/Packages/papaja-devel.zip")) # there is need to not inclde papaja in renv file
 # renv::install(paste0(getwd(),"/Packages/tinylabels_0.2.3.tgz")) # there is need to not inclde papaja in renv file
@@ -27,19 +27,19 @@ source("renv/activate.R")
 #renv::install("https://cran.r-project.org/src/contrib/Archive/tinytex/tinytex_0.38.tar.gz")
 #renv::install("https://cran.r-project.org/src/contrib/Archive/rmarkdown/rmarkdown_2.0.tar.gz")
 
-packages=c("psych","lavaan","base","foreign","Routliers","MVN",
-           "parameters","devtools",
-           "corx","effectsize","qwraps2","ggstatsplot","devtools",
-           "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
-           "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
-           "flextable","janitor","FSA","xfun","tinytex",
-           "qgraph",
-           "bootnet",
-           "mgm",
-           "igraph",
-           "data.table","later",
-           "dplyr",
-           "stringr","docxtractr")
+#packages=c("psych","lavaan","base","foreign","Routliers","MVN",
+           # "parameters","devtools",
+           # "corx","effectsize","qwraps2","ggstatsplot","devtools",
+           # "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
+           # "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
+           # "flextable","janitor","FSA","xfun","tinytex",
+           # "qgraph",
+           # "bootnet",
+           # "mgm",
+           # "igraph",
+           # "data.table","later",
+           # "dplyr",
+           # "stringr","docxtractr")
 
 # semPlot
 
