@@ -2,7 +2,7 @@
 
 To fully reproduce the study results (on Windows), there is need to undertake the following steps:
 
-### 1. Download all files from the project from [Gitlab](https://gitlab.com/lukas.novak/Validation of the Perth Alexithymia Questionnaire in the Czech environment/-/archive/master/Validation of the Perth Alexithymia Questionnaire in the Czech environment-master.zip)
+### 1. Download all files from the project from [Gitlab](https://gitlab.com/lukas.novak/perth_alexithymia_questionnaire_validation/-/archive/master/perth_alexithymia_questionnaire_validation-master.zip)
 
 ### 2. Unzip/exctract downloaded zip file 
 <img src="/README_files/How-to-extract-a-ZIP-File-on-Windows-10.jpg" width="600" height="400"/>
