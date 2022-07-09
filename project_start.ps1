@@ -161,7 +161,7 @@ Start-Sleep -Seconds 20
 # -WindowStyle Minimized
 
 Write-Host "Pulling the last published image"
-docker pull 737823971/eee:latest  -Wait
+docker pull lukasjirinovak/paqvalidation:latest  -Wait
 
 Write-Host "Local server"
 Start-Process http://localhost:8787
@@ -177,7 +177,7 @@ Start-Process http://localhost:8787
 #}
 
 Write-Host "Starting local server"
-docker run --rm -it -e DISABLE_AUTH=true -p 8787:8787 737823971/eee:latest
+docker run --rm -it -e DISABLE_AUTH=true -p 8787:8787 lukasjirinovak/paqvalidation:latest
 
 
 
