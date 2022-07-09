@@ -27,8 +27,8 @@ source("renv/activate.R")
 # renv::install(paste0(getwd(),"/Packages/psychtoolbox-master.zip")) # there is need to not inclde papaja in renv file
 # renv::install(paste0(getwd(),"/Packages/bslib_0.3.1.tgz")) # there is need to not inclde papaja in renv file
 
-
-
+renv::install(paste0(getwd(),"/Packages/papaja-devel.zip")) # there is need to not inclde papaja in renv file
+renv::install(paste0(getwd(),"/Packages/tinylabels_0.2.3.tgz")) # there is need to not inclde papaja in renv file
 
 # packages=c("psych","lavaan","base","foreign","Routliers","MVN",
 #            "parameters","semPlot","devtools",
