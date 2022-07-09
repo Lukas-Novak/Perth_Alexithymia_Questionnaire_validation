@@ -80,11 +80,23 @@ editor_options:
 ---
 
 ```{r setup, include = FALSE}
-library(papaja)
+packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers")
+
+# instal MissMach currently not on the CRAN
+miss.mach.url= "https://cran.r-project.org/src/contrib/Archive/MissMech/MissMech_1.0.2.tar.gz"
+Miss.Pack=any(rownames(installed.packages()) == "MissMech")
+if (any(Miss.Pack == FALSE)) {
+  install.packages(miss.mach.url, repos=NULL, type="source")
+}
+library(MissMech)
+
+# Install packages not yet installed
+installed_packages <- packages %in% rownames(installed.packages())
+if (any(installed_packages == FALSE)) {
+  install.packages(packages[!installed_packages], repos = "https://cran.r-project.org/")
+}
 
 lapply(packages, library, character.only = TRUE)
-
-if(any(base::grepl("Win",sessionInfo()$running))) {r_refs("r-references.bib")} 
 
 # Seed for random number generation
 set.seed(15761246)
@@ -240,6 +252,7 @@ data.PAQ.good.age = data.PAQ.HQ %>%
 ```
 
 ```{r outliers screening Sample 1, inconsistent responding detection, include=FALSE}
+
 # calculating MAD 
 out_MAD.1.dat.PAQ=outliers_mad(data.PAQ.good.age$PAQ, b = 1.4826,threshold = 2.5, na.rm = T)
 
@@ -259,13 +272,13 @@ out_MAD.1.dat.BFI_N=outliers_mad(data.PAQ.good.age$BFI_N, b = 1.4826,threshold =
 #   select(starts_with(c("PAQ","Age","Code","TEQ",
 #                        "BFI_N_"))) %>% View()
 
-out_MAD.1.dat.SPSQ=outliers_mad(data.PAQ.good.age$SPSQ, b = 1.4826,threshold = 2.5, na.rm = T) 
+#out_MAD.1.dat.SPSQ=outliers_mad(data.PAQ.good.age$SPSQ, b = 1.4826,threshold = 2.5, na.rm = T) 
 
 # data.PAQ.good.age %>% dplyr::filter(SPSQ %in% out_MAD.1.dat.SPSQ$outliers) %>%
 #   select(starts_with(c("PAQ","Age","Code","TEQ",
 #                        "SPSQ_"))) %>% View()
 
-# out_MAD.1.dat.SPSQ_S=outliers_mad(data.PAQ.good.age$SPSQ_S, b = 1.4826,threshold = 2.5, na.rm = T) 
+ out_MAD.1.dat.SPSQ_S=outliers_mad(data.PAQ.good.age$SPSQ_S, b = 1.4826,threshold = 2.5, na.rm = T) 
 
 # data.PAQ.good.age %>% dplyr::filter(SPSQ_S %in% out_MAD.1.dat.SPSQ_S$outliers) %>%
   # select(starts_with(c("PAQ","Age","Code","TEQ",
@@ -274,7 +287,7 @@ out_MAD.1.dat.SPSQ=outliers_mad(data.PAQ.good.age$SPSQ, b = 1.4826,threshold = 2
 data.PAQ = data.PAQ.good.age
 ```
 
-In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we removed participants who responded incongruently to control questions (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjrects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values there was not indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in a dataset. Finally, partricipants with age lower than 18 were also removed from the dataset (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.good.age)`. This resulted in final number of participants `r nrow(data.PAQ)`.
+In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we removed participants who responded incongruently to control questions or who answered surevey items in a fast way (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjrects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values there was not indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in a dataset. Finally, partricipants with age lower than 18 were also removed from the dataset (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.good.age)`. This resulted in final number of participants `r nrow(data.PAQ)`.
  
 ```{r missing data analysis, include=FALSE}
 MCAR.t=MissMech::TestMCARNormality(data = select(.data = data.PAQ, starts_with(c("TEQ_1", "TEQ_3", "TEQ_5", "TEQ_16", "TEQ_CON_2", "TEQ_CON_4", 
@@ -290,6 +303,8 @@ MCAR.t=MissMech::TestMCARNormality(data = select(.data = data.PAQ, starts_with(c
 MCAR test indicated that values as missing completely on random.
 
 ```{r multivariate normality, include=FALSE}
+# for a some reason MVN package could not be intelled in R studio server, thus it was runned manually in a R studio dektop and code was added here
+
 # MULTIVARIATE NORMALITY 
 # PAQ
 mvn(data = select(.data = data.PAQ, starts_with(c("PAQ_","TEQ_","BFI_","SPSQ_"))),
@@ -321,7 +336,7 @@ bp.t.1 = car::ncvTest(fake_regres) # homogeneity of variances can be rejected
 Homoscedasticity is met
 
 ## Participants  
-  From initial sample (*n* = `r nrow(data.PAQ)`), we excluded participants who answered questionnaire answered in inconsistent way. In more detail, we excluded study subjects who answered inconsistently questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. After removal of these inconsistent participants, the study sample yielded `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).     
+  From initial sample (*n* = `r nrow(data.PAQ)`), we excluded participants who answered questionnaire answered in inconsistent way. In more detail, we excluded study subjects who answered inconsistently questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. After removal of these inconsistent participants, the study sample yielded `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).     
   
 ## Measures
 

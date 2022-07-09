@@ -12,7 +12,11 @@ system("git remote set-url origin https://gitlab.com/lukas.novak/perth_alexithym
 system("git config --global user.email \"lukasjirinovak@gmail.com\"")
 system("git config --global user.name \"lukas.novak\"")
 
-
+if(!file.exists("Packages")) {
+  .libPaths(new = "Packages")
+} else {
+  print("Package file exists")
+}
 
 #source("renv/activate.R")
  
@@ -27,20 +31,21 @@ system("git config --global user.name \"lukas.novak\"")
 #renv::install("https://cran.r-project.org/src/contrib/Archive/tinytex/tinytex_0.38.tar.gz")
 #renv::install("https://cran.r-project.org/src/contrib/Archive/rmarkdown/rmarkdown_2.0.tar.gz")
 
-#packages=c("psych","lavaan","base","foreign","Routliers","MVN",
-           # "parameters","devtools",
-           # "corx","effectsize","qwraps2","ggstatsplot","devtools",
-           # "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
-           # "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
-           # "flextable","janitor","FSA","xfun","tinytex",
-           # "qgraph",
-           # "bootnet",
-           # "mgm",
-           # "igraph",
-           # "data.table","later",
-           # "dplyr",
-           # "stringr","docxtractr")
+packages=c("psych","lavaan","base","foreign","Routliers",
+"parameters","devtools",
+"corx","effectsize","qwraps2","ggstatsplot","devtools",
+"rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
+"huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
+"flextable","janitor","FSA","xfun","tinytex",
+"qgraph",
+"bootnet",
+"mgm",
+"igraph",
+"data.table","later",
+"dplyr",
+"stringr","docxtractr")
 
+#"MVN",
 
 # renv::install(packages)
 # 
