@@ -1,4 +1,4 @@
-FROM rocker/4.1.3-cuda10.1
+FROM rocker/tidyverse:4.1.3
 
 MAINTAINER Lukas Novak <lukasjirinovak@gmail.com>
 
