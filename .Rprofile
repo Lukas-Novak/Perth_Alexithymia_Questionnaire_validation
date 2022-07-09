@@ -41,7 +41,6 @@ system("git config --global user.name \"lukas.novak\"")
            # "dplyr",
            # "stringr","docxtractr")
 
-# semPlot
 
 # renv::install(packages)
 # 
