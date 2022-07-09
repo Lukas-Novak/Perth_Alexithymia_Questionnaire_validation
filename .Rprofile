@@ -16,33 +16,32 @@ system("git config --global user.name \"lukas.novak\"")
 
 source("renv/activate.R")
  
-# due to problems with installation, this package has to be instal by this way
-# renv::install(paste0(getwd(),"/Packages/stringi_1.7.6.tgz")) # there is need to not inclde papaja in renv file
-# renv::install(paste0(getwd(),"/Packages/knitr_1.39.tgz")) # there is need to not inclde papaja in renv file
-# renv::install(paste0(getwd(),"/Packages/rmarkdown_2.14.tgz")) # there is need to not inclde papaja in renv file
-# renv::install(paste0(getwd(),"/Packages/reshape2_1.4.4.tgz")) # there is need to not inclde papaja in renv file
-# renv::install(paste0(getwd(),"/Packages/openxlsx_4.2.5.tgz")) # there is need to not inclde papaja in renv file
-# renv::install(paste0(getwd(),"/Packages/car_3.1.0.tgz")) # there is need to not inclde papaja in renv file
-# renv::install(paste0(getwd(),"/Packages/xfun_0.31.tgz")) # there is need to not inclde papaja in renv file
-# renv::install(paste0(getwd(),"/Packages/psychtoolbox-master.zip")) # there is need to not inclde papaja in renv file
-# renv::install(paste0(getwd(),"/Packages/bslib_0.3.1.tgz")) # there is need to not inclde papaja in renv file
-
 # renv::install(paste0(getwd(),"/Packages/papaja-devel.zip")) # there is need to not inclde papaja in renv file
 # renv::install(paste0(getwd(),"/Packages/tinylabels_0.2.3.tgz")) # there is need to not inclde papaja in renv file
+# renv::install("https://cran.r-project.org/src/contrib/Archive/rlang/rlang_0.4.10.tar.gz", repos = NULL, type="source")
+# renv::install("crsh/rmdfiltr")
+# renv::install(paste0(getwd(),"/Packages/broom_1.0.0.tgz")) # there is need to not inclde papaja in renv file
+# renv::install("https://cran.r-project.org/src/contrib/Archive/MissMech/MissMech_1.0.2.tar.gz")
+#install.packages("https://cran.r-project.org/bin/macosx/big-sur-arm64/contrib/4.2/foreign_0.8-82.tgz")
+#renv::install(paste0(getwd(),"/Packages/xfun_0.31.tgz")) # there is need to not inclde papaja in renv file
+#renv::install("https://cran.r-project.org/src/contrib/Archive/tinytex/tinytex_0.38.tar.gz")
+#renv::install("https://cran.r-project.org/src/contrib/Archive/rmarkdown/rmarkdown_2.0.tar.gz")
 
-# packages=c("psych","lavaan","base","foreign","Routliers","MVN",
-#            "parameters","semPlot","devtools",
-#            "corx","effectsize","qwraps2","ggstatsplot","devtools",
-#            "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
-#            "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
-#            "flextable","janitor","FSA","xfun","tinytex","worcs",
-#            "qgraph",
-#            "bootnet",
-#            "mgm",
-#            "igraph",
-#            "data.table","later",
-#            "dplyr",
-#            "stringr","docxtractr")
+packages=c("psych","lavaan","base","foreign","Routliers","MVN",
+           "parameters","devtools",
+           "corx","effectsize","qwraps2","ggstatsplot","devtools",
+           "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
+           "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
+           "flextable","janitor","FSA","xfun","tinytex",
+           "qgraph",
+           "bootnet",
+           "mgm",
+           "igraph",
+           "data.table","later",
+           "dplyr",
+           "stringr","docxtractr")
+
+# semPlot
 
 # renv::install(packages)
 # 
