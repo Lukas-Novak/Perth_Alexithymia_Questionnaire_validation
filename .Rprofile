@@ -30,21 +30,21 @@ source("renv/activate.R")
 
 
 
-packages=c("psych","lavaan","base","foreign","Routliers","MVN",
-           "parameters","semPlot","devtools",
-           "corx","effectsize","qwraps2","ggstatsplot","devtools",
-           "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
-           "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
-           "flextable","janitor","FSA","xfun","tinytex","worcs",
-           "qgraph",
-           "bootnet",
-           "mgm",
-           "igraph",
-           "data.table","later",
-           "dplyr",
-           "stringr","docxtractr")
-# 
-# renv::install(packages)
+# packages=c("psych","lavaan","base","foreign","Routliers","MVN",
+#            "parameters","semPlot","devtools",
+#            "corx","effectsize","qwraps2","ggstatsplot","devtools",
+#            "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
+#            "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
+#            "flextable","janitor","FSA","xfun","tinytex","worcs",
+#            "qgraph",
+#            "bootnet",
+#            "mgm",
+#            "igraph",
+#            "data.table","later",
+#            "dplyr",
+#            "stringr","docxtractr")
+
+renv::install(packages)
 # 
 # renv::activate()
 # Sys.setenv(R_REMOTES_STANDALONE="true")
