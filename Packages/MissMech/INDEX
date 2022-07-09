@@ -1,0 +1,20 @@
+AndersonDarling         K-Sample Anderson Darling Test
+Ddf                     Hessian of the observed datat Multivariate
+                        Normal Log-Likelihood with Incomplete Data
+DelLessData             Removes groups with identical missing data
+                        patterns having at most a given number of cases
+Hawkins                 Test Statistic for the Hawkins Homoscedasticity
+                        Test
+Impute                  Parametric and Non-Parameric Imputation
+LegNorm                 Evaluating Legendre's Polynomials of Degree 1,
+                        2, 3, or 4
+MissMech-package        Testing Homoscedasticity, Multivariate
+                        Normality, and Missing Completely at Random
+Mls                     ML Estimates of Mean and Covariance Based on
+                        Incomplete Data
+OrderMissing            Order Missing Data Pattern
+TestMCARNormality       Testing Homoscedasticity, Multivariate
+                        Normality, and Missing Completely at Random
+TestUNey                Test of Goodness of Fit (Uniformity)
+agingdata               Montpetit and Bergeman Longitudinal Study on
+                        Aging Data

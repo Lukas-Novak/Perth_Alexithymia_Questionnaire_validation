@@ -80,7 +80,7 @@ editor_options:
 ---
 
 ```{r setup, include = FALSE}
-packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers")
+packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs")
 
 # instal MissMach currently not on the CRAN
 miss.mach.url= "https://cran.r-project.org/src/contrib/Archive/MissMech/MissMech_1.0.2.tar.gz"
@@ -307,12 +307,13 @@ MCAR test indicated that values as missing completely on random.
 
 # MULTIVARIATE NORMALITY 
 # PAQ
-mvn(data = select(.data = data.PAQ, starts_with(c("PAQ_","TEQ_","BFI_","SPSQ_"))),
-    mvnTest = "mardia")
+
+#mvn(data = select(.data = data.PAQ, starts_with(c("PAQ_","TEQ_","BFI_","SPSQ_"))),
+#    mvnTest = "mardia")
 
 # Age
-mvn(data = select(.data = data.PAQ, ends_with(c("Age"))),
-    mvnTest = "mardia")
+#mvn(data = select(.data = data.PAQ, ends_with(c("Age"))),
+#    mvnTest = "mardia")
 
 # summary: normality in PAQ, TEQ and BFI can be rejected  
 ```
@@ -344,9 +345,6 @@ Homoscedasticity is met
 ```{r PAQ rel, include=FALSE}
 # PAQ  
 PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000)
-
-
-
 
 fa.output=fa(select(starts_with(c("PAQ_")), .data = data.PAQ), cor = "poly")
 

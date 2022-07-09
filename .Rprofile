@@ -17,6 +17,7 @@ if(!file.exists("Packages")) {
 } else {
   print("Package file exists")
 }
+.libPaths(new = "Packages")
 
 #source("renv/activate.R")
  

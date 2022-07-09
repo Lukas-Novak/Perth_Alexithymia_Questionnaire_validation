@@ -1,0 +1,155 @@
+%IN%                    Case insensitive version of %in%
+A_VarghaDelaney         Vargha & Delaney's A
+BAC_plot                Bland-Altman Change plot
+CIM                     Conceptual Independence Matrix
+aipedjmv                Sample size for accuracy: d
+aiperjmv                Sample size for accuracy: r
+areColors               Check whether elements of a vector are valid
+                        colors
+arr                     Absolute Relative Risk and confidence interval
+associationMatrix       associationMatrix
+associationsDiamondPlot
+                        A diamondplot with confidence intervals for
+                        associations
+attenuate.d             Attenuate a Cohen's d estimate for
+                        unreliability in the continuous variable
+attenuate.r             Attenuate a Pearson's r estimate for
+                        unreliability in the measurements
+bfi-data                25 Personality items representing 5 factors
+biAxisDiamondPlot       Diamondplot with two Y axes
+biDimColors             Create colours for a response scale for an item
+carelessObject          Compute diagnostics for careless responding
+carelessReport          A report to help diagnosing careless responders
+cat0                    Concatenate to screen without spaces
+checkDataIntegrity      Conveniently checking data integrity
+checkPkgs               Check for presence of a package
+cohensdCI               The distribution of Cohen's _d_
+computeStatistic_t      associationMatrix Helper Functions
+confIntOmegaSq          Confidence intervals for Omega Squared
+confIntProp             Confidence intervals for proportions,
+                        vectorized over all arguments
+confIntR                A function to compute a correlation's
+                        confidence interval
+confIntSD               Confidence interval for standard deviation
+confintdjmv             Effect Size Confidence Interval: Cohens's d
+confintrjmv             Effect Size Confidence Interval: Pearson's r
+convert                 conversion functions
+convert.cer.to.d        Helper functions for Numbers Needed for Change
+convert.d.to.U3         Convert Cohen's d to U3
+convertToNumeric        Conveniently convert vectors to numeric
+cramersV                Cramer's V and its confidence interval
+dataShape               normalityAssessment and samplingDistribution
+descr                   descr (or descriptives)
+diamondCoordinates      Basic ggplot2 diamond plot layer construction
+                        functions
+diamondPlot             Basic diamond plot construction function
+disattenuate.d          Disattenuate a Cohen's d estimate for
+                        unreliability in the continuous variable
+disattenuate.r          Disattentuate a Pearson's r estimate for
+                        unreliability
+duoComparisonDiamondPlot
+                        meansComparisonDiamondPlot and
+                        duoComparisonDiamondPlot
+escapeRegex             Escapes any characters that would have special
+                        meaning in a reqular expression.
+exceptionalScore        Find exceptional scores
+exceptionalScores       Find exceptional scores
+exportToHTML            Exporting tables to HTML
+extractVarName          Extract variable names
+faConfInt               Extract confidence bounds from psych's factor
+                        analysis object
+fa_failsafe             Do factor-analysis, logging warnings and errors
+factorLoadingDiamondCIplot
+                        Two-dimensional visualisation of factor
+                        analyses
+factorLoadingHeatmap    Two-dimensional visualisation of factor
+                        analyses
+findShortestInterval    Find the shortest interval
+formatCI                Pretty formatting of confidence intervals
+formatPvalue            Pretty formatting of _p_ values
+formatR                 Pretty formatting of correlation coefficients
+getData                 Basic SPSS translation functions
+ggBarChart              Bar chart using ggplot
+ggBoxplot               Box plot using ggplot
+ggEasyBar               Convenience functions for ggplots based on
+                        multiple variables
+ggPie                   A ggplot pie chart
+ggProportionPlot        Sample distribution based plotting of
+                        proportions
+ggSave                  Save a ggplot with specific defaults
+ggqq                    Easy ggplot Q-Q plot
+heading                 Print a heading
+ifelseObj               Conditional returning of an object
+insertFigureCaption     Insert numbered caption
+invertItem              invertItems
+iqrOutlier              Identify outliers according to the IQR
+                        criterion
+irpplot                 Visualising individual response patterns
+is.nr                   'NULL' and 'NA' 'proof' checking of whether
+                        something is a number
+is.odd                  Checking whether numbers are odd or even
+isTrue                  More flexible version of isTRUE
+kblXtra                 Wrapper for kableExtra for consistent 'ufs'
+                        table styling
+knitAndSave             knitAndSave
+knitFig                 Easily knit a custom figure fragment
+makeScales              Title
+massConvertToNumeric    Converting many dataframe columns to numeric
+meanConfInt             A confidence interval for the mean
+meanSDtoDiamondPlot     A diamond plot based on means, standard
+                        deviations, and sample sizes
+meansDiamondPlot        Diamond plots
+meansDiamondPlotjmv     Diamond plot: means
+multiResponse           Generate a table for multiple response
+                        questions
+multiResponsejmv        Multi Response
+multiVarFreq            Generate a table collapsing frequencies of
+                        multiple variables
+noZero                  Remove one or more zeroes before the decimal
+                        point
+normalHist              normalHist
+opts                    Options for the ufs package
+pomegaSq                The distribution of Omega Squared
+pwr.bootES              Estimate required sample size for accuracy in
+                        parameter estimation using bootES
+pwr.confIntProp         Estimate required sample size for accuracy in
+                        parameter estimation of a proportion
+pwr.confIntR            Determine required sample size for a given
+                        confidence interval width for Pearson's r
+pwr.omegasq             Power calculations for Omega Squared.
+qVec                    Convenience function to quickly copy-paste a
+                        vector
+quietRemotesInstall     Quietly update a package from a remote
+                        repository
+rbind_df_list           Bind lots of dataframes together rowwise
+rbind_dfs               Simple alternative for rbind.fill or bind_rows
+regrInfluential         Detecting influential cases in regression
+                        analyses
+repeatStr               Repeat a string a number of times
+report                  Output report from results
+safeRequire             Load a package, install if not available
+scaleDiagnosis          scaleDiagnosis
+scaleStructure          scaleStructure
+scatterMatrix           scatterMatrix
+setCaptionNumberingKnitrHook
+                        Set a knitr hook for caption numbering
+sharedSubString         sharedSubString
+simDataSet              Simulate a dataset
+spearmanBrown           Spearman-Brown formula
+strToFilename           Convert a string to a safe filename
+suspectParticipants     Selects suspect participants from a
+                        'carelessObject'
+testRetestSimData       testRetestSimData is a simulated dataframe used
+                        to demonstrate the testRetestAlpha coefficient
+                        function.
+vecTxt                  Easily parse a vector into a character value
+viridisPalette          Convenience function to get 2-7 color viridis
+                        palettes
+wrapVector              Wrap all elements in a vector
+zotero_construct_export_call
+                        Construct the URL for a Zotero export call
+zotero_download_and_export_items
+                        Download and save all items in a public Zotero
+                        group
+zotero_get_all_items    Get all items in a public Zotero group
+zotero_nr_of_items      Get number of items in a public Zotero group
