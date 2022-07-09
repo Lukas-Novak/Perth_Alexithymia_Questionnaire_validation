@@ -16,27 +16,33 @@ system("git config --global user.name \"lukas.novak\"")
 
 source("renv/activate.R")
  
-renv::install(paste0(getwd(),"/Packages/psychtoolbox-master.zip")) # there is need to not inclde papaja in renv file
 # due to problems with installation, this package has to be instal by this way
-renv::install(paste0(getwd(),"/Packages/stringi_1.7.6.tgz")) # there is need to not inclde papaja in renv file
-renv::install(paste0(getwd(),"/Packages/knitr_1.39.tgz")) # there is need to not inclde papaja in renv file
-renv::install(paste0(getwd(),"/Packages/rmarkdown_2.14.tgz")) # there is need to not inclde papaja in renv file
-renv::install(paste0(getwd(),"/Packages/reshape2_1.4.4.tgz")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/stringi_1.7.6.tgz")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/knitr_1.39.tgz")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/rmarkdown_2.14.tgz")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/reshape2_1.4.4.tgz")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/openxlsx_4.2.5.tgz")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/car_3.1.0.tgz")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/xfun_0.31.tgz")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/psychtoolbox-master.zip")) # there is need to not inclde papaja in renv file
+# renv::install(paste0(getwd(),"/Packages/bslib_0.3.1.tgz")) # there is need to not inclde papaja in renv file
 
 
-# packages=c("psych","lavaan","base","foreign","Routliers","MVN",
-#            "parameters", "EFA.MRFA","RGenData","semPlot","psycho","apa",
-#            "corx","effectsize","qwraps2","ggstatsplot","dunn.test","devtools",
-#            "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
-#            "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
-#            "flextable","janitor","FSA","xfun","tinytex","worcs",
-#            "qgraph",
-#            "bootnet",
-#            "mgm",
-#            "igraph",
-#            "data.table","later",
-#            "dplyr",
-#            "stringr","docxtractr")
+
+
+packages=c("psych","lavaan","base","foreign","Routliers","MVN",
+           "parameters","semPlot","devtools",
+           "corx","effectsize","qwraps2","ggstatsplot","devtools",
+           "rticles","ICC.Sample.Size","tidyverse","osfr","gtsummary","magrittr",
+           "huxtable","equaltestMI","rcompanion","ufs","semTools","semPlot","insight",
+           "flextable","janitor","FSA","xfun","tinytex","worcs",
+           "qgraph",
+           "bootnet",
+           "mgm",
+           "igraph",
+           "data.table","later",
+           "dplyr",
+           "stringr","docxtractr")
 # 
 # renv::install(packages)
 # 
