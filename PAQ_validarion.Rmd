@@ -80,7 +80,11 @@ editor_options:
 ---
 
 ```{r setup, include = FALSE}
-packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs","GPArotation","gt")
+packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs","GPArotation","gt",
+           "markdown", # to create a report
+           "broom","rstatix","insight", # multi.group.com functio
+           "flextable" # formating table in multi.group.com function
+           )
 
 # instal MissMach currently not on the CRAN
 miss.mach.url= "https://cran.r-project.org/src/contrib/Archive/MissMech/MissMech_1.0.2.tar.gz"
@@ -90,13 +94,13 @@ if (any(Miss.Pack == FALSE)) {
 }
 library(MissMech)
 
-# instal MissMach currently not on the CRAN
-psychtoolbox.url= "psychtoolbox"
-Miss.Pack=any(rownames(installed.packages()) == "psychtoolbox")
-if (any(Miss.Pack == FALSE)) {
-  remotes::install_local("Packages/psychtoolbox-devel.tar.gz",upgrade = "always")
-}
-library(psychtoolbox)
+# instal Psychtoolbox currently not on the CRAN
+# psychtoolbox.url= "psychtoolbox"
+# Miss.Pack=any(rownames(installed.packages()) == "psychtoolbox")
+# if (any(Miss.Pack == FALSE)) {
+#   remotes::install_local("Packages/psychtoolbox-devel.tar.gz",upgrade = "always")
+# }
+# library(psychtoolbox)
 
 # Install packages not yet installed
 installed_packages <- packages %in% rownames(installed.packages())
@@ -168,7 +172,8 @@ data.paq.raw.total = data.paq.raw.total %>%
                                             "Undergraduate (bachelor degree)" = "Higher vocational school or University bachelor",
                                             "Postgraduate - master (M.A. M.Sc. MPhil)" =  "University master or higher",
                                            "Postgraduate - doctorate (Ph.D. D.Phil. D.Sc.)" =  "University master or higher",
-                                           "other: Studuji Bc." = "Higher vocational school or University bachelor", .ordered = T), 
+                                           "other: Studuji Bc." = "Higher vocational school or University bachelor",
+                                   .ordered = T, .default = NA_character_), 
         family_status = recode_factor(marital_status, "Married" = "In relationship",
                                                       "Engaged" = "In relationship",
                                                       "Single" = "No relationship",
@@ -176,12 +181,17 @@ data.paq.raw.total = data.paq.raw.total %>%
                                                        "Cleric" = "No relationship",
                                                        "Widowed" = "No relationship", .ordered = T), 
         economical_status = recode_factor(economical_status, "Student" = "Student",
-                                                              "Invalidity pensioner" = "Pensioner or without work", 
+                                                              "Invalidity pensioner" = "Pensioner/without work or other", 
                                                               "Employed" = "Employed",
-                                                              "Without work" = "Pensioner or without work",
+                                                              "Without work" = "Pensioner/without work or other",
                                                               "Entrepreneur" = "Entrepreneur",
-                                                              "In household" = "Pensioner or without work",
-                                                               "Maternity leave" = "Pensioner or without work", .ordered = T, .default = "other"),
+                                                              "In household" = "Pensioner/without work or other",
+                                                               "Maternity leave" = "Pensioner/without work or other",
+                                          .ordered = T, .default = "other"),
+        country = recode_factor(country,
+                                "CZE" = "Czech Republic",
+                                "SVK" = "Slovakia",
+                                .default = NA_character_),
         # Negative-Difficulty identifying feelings 
         N_DIF = rowSums(across(starts_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20")))),
         
@@ -221,6 +231,7 @@ data.paq.raw.total = data.paq.raw.total %>%
        OASIS = rowSums(across(ends_with(c("OASIS_1", "OASIS_3", "OASIS_2", "OASIS_4", "OASIS_5")))),
        ODSIS = rowSums(across(ends_with(c("ODSIS_1", "ODSIS_3", "ODSIS_2", "ODSIS_4", "ODSIS_5"))))
 ) %>% 
+  mutate(education = droplevels(education)) %>% 
   rename(Gender = sex,
          Age = age)
 
@@ -249,13 +260,14 @@ data.PAQ.complete = data.paq.raw.total %>%
 data.PAQ.HQ = data.PAQ.complete %>% 
 filter(!low_q_res %in% "LQ")
 
-# remove of empty cols
-data.PAQ.HQ = data.PAQ.HQ %>% 
-  janitor::remove_empty(which = c("cols"))
+# remove of empty cols and filter respondents from other coountry than Czech Republic
+data.PAQ.HQ.czechs = data.PAQ.HQ %>% 
+  janitor::remove_empty(which = c("cols")) %>% 
+  filter(country == "Czech Republic") %>% 
+  mutate(country = droplevels(country))
 
-
 # remove of empty cols
-data.PAQ.good.age = data.PAQ.HQ %>% 
+data.PAQ.good.age = data.PAQ.HQ.czechs %>% 
   filter(Age >= 18)
 ```
 
@@ -280,13 +292,13 @@ out_MAD.1.dat.BFI_N=outliers_mad(data.PAQ.good.age$BFI_N, b = 1.4826,threshold =
 #   select(starts_with(c("PAQ","Age","Code","TEQ",
 #                        "BFI_N_"))) %>% View()
 
-#out_MAD.1.dat.SPSQ=outliers_mad(data.PAQ.good.age$SPSQ, b = 1.4826,threshold = 2.5, na.rm = T) 
+out_MAD.1.dat.SPSQ=outliers_mad(data.PAQ.good.age$SPSQ, b = 1.4826,threshold = 2.5, na.rm = T) 
 
 # data.PAQ.good.age %>% dplyr::filter(SPSQ %in% out_MAD.1.dat.SPSQ$outliers) %>%
 #   select(starts_with(c("PAQ","Age","Code","TEQ",
 #                        "SPSQ_"))) %>% View()
 
- out_MAD.1.dat.SPSQ_S=outliers_mad(data.PAQ.good.age$SPSQ_S, b = 1.4826,threshold = 2.5, na.rm = T) 
+out_MAD.1.dat.SPSQ_S=outliers_mad(data.PAQ.good.age$SPSQ_S, b = 1.4826,threshold = 2.5, na.rm = T) 
 
 # data.PAQ.good.age %>% dplyr::filter(SPSQ_S %in% out_MAD.1.dat.SPSQ_S$outliers) %>%
   # select(starts_with(c("PAQ","Age","Code","TEQ",
@@ -295,7 +307,7 @@ out_MAD.1.dat.BFI_N=outliers_mad(data.PAQ.good.age$BFI_N, b = 1.4826,threshold =
 data.PAQ = data.PAQ.good.age
 ```
 
-In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we removed participants who responded incongruently to control questions or who answered surevey items in a fast way (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjrects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values there was not indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in a dataset. Finally, partricipants with age lower than 18 were also removed from the dataset (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.good.age)`. This resulted in final number of participants `r nrow(data.PAQ)`.
+In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we removed participants who responded incongruently to control questions or who answered survey items in a fast way (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values there was not indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in a dataset. Finally, participants with age lower than 18 (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.good.age)` and from other country than Czech Republic (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.HQ.czechs)`) were also removed from the dataset . This resulted in final number of participants `r nrow(data.PAQ)`.
  
 ```{r missing data analysis, include=FALSE}
 MCAR.t=MissMech::TestMCARNormality(data = select(.data = data.PAQ, starts_with(c("TEQ_1", "TEQ_3", "TEQ_5", "TEQ_16", "TEQ_CON_2", "TEQ_CON_4", 
@@ -337,6 +349,8 @@ fake_regres=lm(random~., data= data.PAQ %>% select(starts_with("PAQ_"))) # run f
 # testing homogenity of variances
 bp.t.1 = car::ncvTest(fake_regres) # homogeneity of variances can be rejected
 # bp.t.1=lmtest::bptest(fake_regres) 
+
+per.male_female.s1=table(data.PAQ$Gender)/length(data.PAQ$Gender) 
 ```
 
 <!-- If IRT is used the following source indicates that it if the sample size is above 1000 than in multidimensional graded response models it does not lead to increased  accuracy of MGRM parameter estimates. Thus our sample seems to be appropriate -->
@@ -402,24 +416,50 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 ```
 ### Sensory Processing Senzitivity Questionnaire (SPSQ)
 
-  Internal consistency of the SPSQ total was good: Cronbach's $\alpha$ = `r round(SPSQ.total.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.total.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.total.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.total.rel$output$omega.psych, digits=2 )`. Similarly, sensory subscale of the SPSQ yielded high internal consistency: Cronbach's $\alpha$ = `r round(SPSQ.S.re$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.S.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.S.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.S.rel$output$omega.psych, digits=2 )`.
+  Internal consistency of the SPSQ total was good: Cronbach's $\alpha$ = `r round(SPSQ.total.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.total.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.total.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.total.rel$output$omega.psych, digits=2 )`. Similarly, sensory subscale of the SPSQ yielded high internal consistency: Cronbach's $\alpha$ = `r round(SPSQ.S.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.S.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.S.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.S.rel$output$omega.psych, digits=2 )`.
 
 ## Data analysis
-  Inspection of histograms and results of the Martia test of multivariate skewness and kurtouses indicated that normality assumption is violated in the UWES items. Moreover, examination of residual plots and result of the Breusch-Pagan test ($\chi^2$ = `r round(bp.t.1$ChiSquare,digits=2)`, *df* = `r bp.t.1$Df`, `r format_p(bp.t.1$p)`) suggested heteroscedasticity. Thus, methods not requiring parametric assumptions were used. The Little MCAR test provided an evidence that missing values are missing on random. Thus, as there was not a large number of missing values (*n* = `r nrow(filter(data, is.na(UWES_9)))`), incomplete cases were deleted listwise.
-  Factor structure of the instrument was investigated via Confirmatory Factor Analysis (CFA). Original 3 dimensional factor structure was tested along with two and one factor solution, frequently reported across studies - see review of @Kulikowski_2017. Item composition of tested factor solutions can be found in the study of @Willmer_2019. Kaiser Meyer Olkin (KMO) measure together with Bartlett test of sphericity were applied to assess factorability of the UWES data. Five indices were used to inspect model fit: 1) Mean Square Error of Approximation (RMSEA); 2) Standardized Root Mean Square Residual (SRMR); 3) chi-square test; 4) Comparative Fit index (CFI) and 5) Tucker-Lewis index (TLI). In the first two indices, values below 0.08 reflects an acceptable fit and below 0.05 a good fit [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. In the last two indices, values above 0.95 suggest an acceptable fit [@jackson_reporting_2009] and above 0.97 a good fit [@schermelleh_engel_evaluating_2003]. Diagonally Weighted Least Squares estimator (DWLS) on polychoric correlation matrix was used to fit CFA models.  
+Results of assumptions testing refers to both samples unless it is stated otherwise. Mardia test of multivariate skewness and kurtosis suggested, that normality assumption is broken. Thus, non - parametric tests were used. Visual screening of residuals plot suggested heteroscedasticity of the KMSSm items, in the first but not in the second sample. Little MCAR test revealed that there is no pattern in missing data. As a numer of subjects was not high in the first sample, missing values were imputed by multiple imputation based on chained equations. In total 80 datasets were imputed. Results of individual analysis were processed according to Rubin´s rules [@littleStatisticalAnalysisMissing2002] i.e. by statistical pooling. In the second sample, listwise deletion was used to deal with missing values. Median Absolute Deviation (MAD) was used to detect outliers. If outlying values were detected, respondents answers were screened to evaluate whether the quality control criteria (third and forth) are not met.
+
+Item Response Theory (IRT) approach was used to explore psychometric characteristics of the PAQ.
+
+udělat z IRT silnou stránku a přidat do úvodu
   
-  Invariance of a measurement was explored between males and females. Configural, metric, scalar and strict invariance was supported, in the mutigoup CFA if $\Delta$ CFA was < 0.01 between invariance models [@Putnick_Bornstein_2016]. The scale reliability was measured by the McDonald’s $\omega$ and also by the Cronbach’s $\alpha$. Convergent validity was inspected by zero order Spearman rank correlations with self-efficacy, neuroticism and with extroversion. Divergent validity was measured by correlation of the UWES with spirituality.
-  
-  Due to the non-normal distribution of the data, an association between the chronic health illnesses, health risk behaviour and UWES was calculated using logistic regression. In the logistic models, outcome variable was presence of an individual chronic illness or practise of health risk behaviour. The UWES score was set as a predictor. Education and work position were covariates. Both crude and adjusted effect were estimated. The p-values were corrected by Bonferroni correction.         
-  Comparison between socio-demographic groups in the UWES total and subscale score, was performed by Mann–Whitney U test and by Kruskal–Wallis test. For post-hoc testing, Games-Howell and Dunn test were utilized. In these two tests, effect size was reported in Vargha and Delaney $\hat{A}$ [@vargha_critique_2000]. The interpretation of the $\hat{A}$ is as follows: small effect (0.56 - 0.64), medium effect (0.64 - 0.71), large effect (> 0.71). All statistical calculations were conducted in `r cite_r()`. Primary packages used for analysis included: *lavaan* [@R-lavaan], *papaja* [@R-papaja] *psych* [@R-psych], *usf* [@R-ufs].     
-  
+  to examine psychometric quality of the revised KMSS items. The IRT yields some advantages over the CCT. For instance, the IRT allows to more information of psychometric quality of an individual item as compared to the CCT [@Belous_Wampler_Ledford_2021]. For more detailed comparison between the CCT and IRT approaches see @hambleton1993comparison. We used Graded Response IRT Model, which estimates two parameters: a) discrimination/slope ($\alpha$) and b) difficulty ($\beta$) of an item. When difficulty parameters are hold constant, items having high slope parameters have smaller overlap with latent trait ($\theta$) between individual option response functions i.e.  probability of response in a particular response category e.g. "strongly agree", "strongly disagree" [@Toland_2014], indicating that an item discriminates participants better in their latent trait [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter > 2 is considered as best, 1 > as good and > 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines how well an item matches degrees of latent trait being studied [@Reeve_Fayers_2005] or how well in an item distinguishes a different levels of a trait. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore performance of the whole scale. The Metropolis-Hastings Robbins-Monro (MHRM) algorithm was used to estimate IRT model.
+In a last step, convergent and divergent validity was explored: an analysis of covariance (ANCOVA) was used in order to verify an association between KMSSm score and sex, while controlling for age and education. For correctional analysis, zero order Superman correlation was used to explore an association between satisfaction in relationship and neuroticism, length of a relationship and well-being. Multiple linear regression, was calculated to explore the link between KMSSm and age. Education and neuroticism were covariates in this regression model. Socio-demographic differences was explored by Mann–Whitney U test and by non-parametric ANOVA (Kruskal–Wallis). Effect size for socio-demographic group comparison was calculated using Vargha and Delaney $\hat{A}$ [@vargha_critique_2000]. Values of $\hat{A}$ between 0.56 - 0.64 suggest small effect; 0.64 - 0.71 medium effect and above 0.71 large effect. All analysis were conducted in the R [@R2020]. Following libraries were used: lavaan [@lavaan2012], mice [@mice2011] papaja [@papaja2020] psych [@psych2020], usf [@usf2018], mirt [@mirt_p].
 # Results
 
 ## Socio-demographic results
 
+```{r}
+# apa_theme <- function (ft)  {
+#   ft %>%
+#     flextable::font(fontname = "Times New Roman", part = "all") %>% 
+#     flextable::fontsize(size = 12, part = "all") %>% 
+#     flextable::align(align = "left", part = "all") %>% 
+#     flextable::align(align = "left", part = "header") %>% 
+#     flextable::rotate(rotation = "lrtb", align = "top", part = "body") %>% 
+#     flextable::border_remove() %>% 
+#     flextable::hline_top(border = officer::fp_border(width = 1), part = "all") %>% 
+#     flextable::hline_bottom(border = officer::fp_border(width = 1), part = "all") %>% 
+#     flextable::autofit()
+# }
+
+source("Packages/mult.g.comp.R")
+tab.1=mult.g.comp(df = data.PAQ, outcome.var = "PAQ",
+            groups = c("economical_status",
+                       "Gender",
+                       "education",
+                       "family_status",
+                       "faith"))
+
+tab.1 = tab.1 %>% 
+  rename(Variable = key)
+```
 
 ```{r}
-source(Packages/mult.g.comp.R)
+apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
+          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, RSPM = Raven's Progressive Matrices , CRT = Cognitive Reflection Test, Spearman´s correlations were utilised, t values idicates use of Games-Howell test, Z value indicates use of the Dunn test") 
 ```
 
 
@@ -427,165 +467,151 @@ Results of the Kruskal-Wallis test followed by the Games-Howell and the Dunn tes
 
 \newpage
 
-```{r Bartlett test and KMO, include=FALSE}
-# POLYCHORIC CORELATION MATRIX
-# UWES 
-UWES.rep.poly = data %>% select(starts_with(c("UWES_1", "UWES_2", "UWES_5","UWES_3",
-                                              "UWES_4", "UWES_7","UWES_6", "UWES_8", "UWES_9"))) %>% lavCor(ordered = T)
-# BARTLETS TEST OF SPHERICITY:
-bartlett.UWES=cortest.bartlett(UWES.rep.poly, diag = T, n=nrow(data)) #  Bartlett's test of sphericity 
-# KMO
-KMO(UWES.rep.poly) # 0.96
+
+```{r iterm-response theory, include=FALSE}
+#[§§§§§§§§§§§§§§§§§§§§§§§§§§§§
+# Technical info    
+#[§§§§§§§§§§§§§§§§§§§§§§§§§§§§
+
+#[############################################################x
+# the link below ilustrates basics of the IRT for graded responses (scales): 
+# https://bookdown.org/bean_jerry/using_r_for_social_work_research/item-response-theory.html
+#[############################################################x
+
+#[############################################################x
+# the link below depicts more advanced info about IRT and focused on IRT approach to reliable change index important in clinical research - it also consists of mathematical formulas of IRT models in tex format: 
+# https://osf.io/x3gn7/
+#[############################################################x
+
+#[############################################################x
+# under this link, there can be found manual to the graphical representation of the "mirt" objects
+# https://rdrr.io/cran/mirt/man/plot-method.html
+#[############################################################x
+#[#############################################################################################################################x
+
+# create IRT model
+mod1 <- (mirt(data = data.2 %>%  dplyr::select(starts_with("KMSS_")) %>%
+                drop_na(), 1, # dropping NAs 
+              verbose = FALSE,
+              itemtype = "graded",
+              SE = TRUE,
+              removeEmptyRows = TRUE,
+              SE.type = "MHRM"))
+
+# summary(mod1)
+# factor loadings and communalities, were high
+
+# itemfit(mod1)
+# all items were fitting nicely, the lowest fit had the item 2
+
+# IRT parameters
+IRT_parms <- coef(mod1, simplify = TRUE, IRTpars = T)
+
+# trace lines for KMSS items individually
+itemplot(mod1,item = 3, type = "trace",theta_lim = c(-3,3))
+
+# trace lines for all KMSS items
+plot(mod1, type = "trace") 
+#.....................................................................................
+## information about probability of response categories in  an individual items
+plot(mod1, type='trace', which.item = c(1,2,3), facet_items=T,
+     as.table = TRUE, auto.key=list(points=F, lines=T, columns=4, space = 'top', cex = .8),
+              theta_lim = c(-3, 3),
+     main = "")
+
+# Figure x depicts option response function curve. X-axis depicts latent trait (satisfaction in a partnership - $\theta$). Y-axis reflects probability of endorsing one of the response option of the Likert scale.
+
+## plot theta values against test score
+plot(mod1, type = 'score', theta_lim = c(-3, 3), main = "")
+
+#.....................................................................................
+#.....................................................................................
+#.....................................................................................
+# Alternative package 
+#,...................
+# dat.to.ltm = data.2 %>%  dplyr::select(starts_with("KMSS_")) %>% drop_na()
+# model.ltm = ltm::grm(data = dat.to.ltm,IRT.param = T)
+# plot(model.ltm, type = "ICC", legend = T, lwd = 2, cx = "topright", cex = 1.4)
+# plot(model.ltm, type = "IIC", legend = T, lwd = 2, cx = "topright", cex = 1.4)
+#.....................................................................................
+#.....................................................................................
+#.....................................................................................
 ```
 
-```{r CFA UWES - three fac, include=FALSE}
-# three factor model 
-three.fac.mod = "Vigor =~ UWES_1 + UWES_2 + UWES_5 
-               Dedication =~ UWES_3 + UWES_4 + UWES_7
-               Absorption =~ UWES_6 + UWES_8 + UWES_9"
-# when "ordered" is set to "TRUE", than DWLS estimator is automatically used as "standard" in results. 
-# "Robust" chisquare in results is referring to WLSMV estimator.
-UWES.three.fac=sem(model = three.fac.mod, data = data, std.lv=T, ordered = T)
-three.fac.mod.sum=summary(UWES.three.fac,rsquare=T, standardized=T, fit.measures=T)
-modificationindices(UWES.three.fac, sort. = T) # how can we improve our model
-# inspection of correlation between residuals
-# Large positive values indicate the model underpredicts the correlation; large negative values suggest overprediction of the correlation. Usually values |r>.1| are worth closer consideration.
-resid(UWES.three.fac, "cor")
-
-mod.fit.indicies=c("Three factor model", as.table(fitMeasures(UWES.three.fac)[c('chisq', 'df', 'pvalue',
-                                                              'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                              "rmsea.ci.upper", 'srmr')]) %>% round(digits = 3)) %>% t() 
-```
-
-```{r CFA two factor model, include=FALSE}
-# two factor model 
-two.fac.mod="VigDeg =~ UWES_1 + UWES_2 + UWES_3 + UWES_4 + UWES_5 + UWES_7
-             Abs =~  UWES_6 + UWES_8 + UWES_9"
-
-#when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-UWES.two.fac=sem(model = two.fac.mod, data = data, std.lv=T, ordered = T)
-two.fac.mod.sum=summary(UWES.two.fac,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(UWES.two.fac, standardized = T) # whill show standardized estimates and many other things
-modificationindices(UWES.two.fac, sort. = T) # how can we improve our model
-fitmeasures(UWES.two.fac) # chisq.scaled - robust one
-# exporting fit indexes
-mod.fit.indicies =
-  c("Two factor model", as.table(fitMeasures(UWES.two.fac)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
-      round(digits = 3)) %>%
-  t() %>%
-  rbind(mod.fit.indicies)
-
-
-one.fac.mod.cor.er.UWES.resid=resid(UWES.two.fac, "cor")
-dif.test.two.three.fac=lavaan::anova(UWES.three.fac,UWES.two.fac, method = "satorra.bentler.2010")
-```
-
-```{r CFA one factor model, include=FALSE}
-# one factor model 
-one.fac.mod="WE =~ UWES_1 + UWES_2 + UWES_3 + UWES_4 + UWES_5 + UWES_6 + UWES_7 + UWES_8 + UWES_9"
-
-#when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-UWES.one.fac=sem(model = one.fac.mod, data = data, std.lv=T, ordered = T)
-one.fac.mod.sum=summary(UWES.one.fac,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(UWES.one.fac, standardized = T) # whill show standardized estimates and many other things
-modificationindices(UWES.one.fac, sort. = T) # how can we improve our model
-fitmeasures(UWES.one.fac) # chisq.scaled - robust one
-# exporting fit indexes
-mod.fit.indicies =
-  c("One factor model", as.table(fitMeasures(UWES.one.fac)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
-      round(digits = 3)) %>%
-  t() %>%
-  rbind(mod.fit.indicies)
-
-
-one.fac.mod.cor.er.UWES.resid=resid(UWES.one.fac, "cor")
-dif.test.one.three.fac=lavaan::anova(UWES.three.fac,UWES.one.fac, method = "satorra.bentler.2010")
-```
-
-```{r CFA hierarchical factor model, include=FALSE}
-# one factor model 
-hier.fac.mod=" Dedication =~ UWES_3 + UWES_4 + UWES_7
-               Absorption =~ UWES_6 + UWES_8 + UWES_9
-               Vigor =~ UWES_1 + UWES_2 + UWES_5
-               WE =~ Dedication + Absorption + Vigor"
-
-#when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-UWES.hier.fac.hier=sem(model = hier.fac.mod, data = data, std.lv=T, ordered = T)
-hier.fac.mod.sum=summary(UWES.hier.fac.hier,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(UWES.hier.fac.hier, standardized = T) # whill show standardized estimates and many other things
-modificationindices(UWES.hier.fac.hier, sort. = T) # how can we improve our model
-fitmeasures(UWES.hier.fac.hier) # chisq.scaled - robust one
-# exporting fit indexes
-mod.fit.indicies =
-  c("Hierarchical factor model", as.table(fitMeasures(UWES.hier.fac.hier)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
-      round(digits = 3)) %>%
-  t() %>%
-  rbind(mod.fit.indicies)
-
-
-# one.fac.mod.cor.er.UWES.resid=resid(UWES.hier.fac.hier, "cor")
-# dif.test.one.three.fac=lavaan::anova(UWES.three.fac,UWES.hier.fac.hier, method = "satorra.bentler.2010")
-```
-
-## Confirmatory Factor Analysis 
-
-  Bartlett test ($\chi^2$ (`r bartlett.UWES$df`) = `r round(bartlett.UWES$chisq,digits=2)`, `r format_p(bartlett.UWES$p.value)`) as well as KMO (`r round(KMO(UWES.rep.poly)$MSA,digits = 2)`) revealed that UWES data are sufficiently correlated to perform CFA. In the first step, original-three factor model was fitted. Results indicated a good fit of this three dimensional solution (see Figure 1, Table 2). Modification indices did not suggested high change in $\chi^2$ in case of releasing constrains between UWES items. Factor loadings ($\lambda$) in the three factor solution were high as were correlations between the three factors (see Figure 1). Correlation between residuals in manifest variables was low: *r* = `r round(max(resid(UWES.three.fac, "cor")$cov), digits = 2)`. In the second step, two factor model was tested: results suggested that two-dimensional model yields lower model fit as compared to the original-three factor model (see Table 2). This was supported by the significant $\chi^2$ difference test with Satorra Bentler correction: $\chi^2$(`r dif.test.two.three.fac$"Df diff"[2]`) = `r dif.test.two.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.two.three.fac$"Pr(>Chisq)" [2] %>% format_p`. Factor loadings of the two factor model were high ranging from: `r round(min(select((filter(parameterestimates(UWES.two.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` to `r round(max(select((filter(parameterestimates(UWES.two.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)`. Finally, fit of unidimensional solution was assessed: overall, this model had the worst goodness of fit indices values and factor loadings ($\lambda$ = `r round(min(select((filter(parameterestimates(UWES.one.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` - `r round(max(select((filter(parameterestimates(UWES.one.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)`) as compared with the two and the three factor model (see Table 2). The $\chi^2$ difference test suggested lower fit of unidimensional solution as compared with the three factor solution: $\chi^2$(`r dif.test.one.three.fac$"Df diff"[2]`) = `r dif.test.one.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.one.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the last step, hierarchical model of the UWES was assessed: after model was fitted, CFA parameters yielded no change as compared with the original-three factor model suggesting that the original factor model would be more parsimonious solution. Taken together, this results supports superiority the original-three factor model over two and one factor solution in terms of fit with the data.
+## Item Response Theory results
+  Discrimination of the KMSSm items was overall high, with highest value in the item 1 (Table 3). In terms of difficulty parameters, KMSSm items generally covered space of latent trait ranging approximately form - 2 SD from the middle of $\theta$ up to + 0.5 (Table 3). Suggesting more coverage of underlying construct in people with generally lower degree of satisfaction in partnership. Item information function plot suggested that the item 1 assessed the satisfaction in relationship with the highest precision. On contrary, item 2 was least informative (Figure 3). Scale information function suggested that the scale as a whole provides the most information in individuals with below average relationship satisfaction. In individuals with higher degree of marital satisfaction, the scale provides the least information (Figure 4). 
   
-(ref:my-figure-caption) SEM plot of the UWES three factor solution with factor loadings and item residuals.
+\newpage  
+  
+```{r echo=FALSE}
+# table with response frequency
+irt.tab.1=data.2 %>%
+  pivot_longer(cols = c("KMSS_3", "KMSS_2", "KMSS_1"),names_to = "names", values_to = "values") %>%
+  group_by(values,names) %>% 
+  summarise(n = n()) %>%
+  mutate(n_perc = round(n/nrow(data.2)*100,digits = 2)) %>% 
+  drop_na() %>% 
+  select(names,n_perc) %>% 
+  mutate(n_perc = paste(n_perc,"%")) %>% 
+  pivot_wider(names_from = names, values_from = n_perc) %>% 
+  t() %>%  
+  janitor::row_to_names(row_number = 1) %>% 
+  as_tibble(rownames = NA) %>% 
+  rownames_to_column()
 
-```{r my-figure, echo=FALSE, fig.cap="(ref:my-figure-caption)", message=FALSE, warning=FALSE}
-semPaths(UWES.three.fac,layout = "tree2", whatLabels= "std",
-         residuals = T, thresholds = F,        
-         reorder = T, edge.label.cex= 1, fade=F, 
-         intercepts = F, rotation = 1, filetype = c("eps"), filename = "Figure.1",  
-         nCharNodes = 20,style = "OpenMx", edge.label.position = 0.62,
-         sizeLat = 9, sizeMan=8,edge.color="black")
+# extracting IRT parameters
+irt.tab2=IRT_parms$items %>%
+  as.data.frame() %>% 
+  as_tibble(rownames = NA) %>%
+  rownames_to_column() %>% 
+  arrange(rowname)
 
-knitr::include_graphics("Figure.1.eps") # this does not show image into word document however 
+# joining tables together
+full_join(irt.tab2,irt.tab.1) %>%
+  mutate_if(is.numeric, round,2) %>% 
+  rename("Extremely Dissatisfied" = `1`,
+         "Very Dissatisfied" = `2`,
+         "Somewhat Dissatisfied" = `3`,
+         "Mixed" = `4`,
+         "Somewhat Satisfied" = `5`,
+         "Very Satisfied" = `6`,
+         "Extremely Satisfied" = `7`,
+         "IRT Parameters/response options" = rowname) %>%
+  t() %>% as.data.frame() %>%
+  rownames_to_column(var = ) %>% 
+  janitor::row_to_names(row_number = 1) %>% 
+  remove_rownames() %>% 
+  apa_table(caption = "Treshold (b) parameters, item discrimination (a) and freqeuncy of responses of KMSSm",
+            note = "KMSSm = Kansas Marital Satisfaction Scale")
 ```
   
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-#....................................................
-# Table 2 preparation
-#....................................................
-mod.fit.indicies = mod.fit.indicies %>% 
-  as_tibble(.name_repair = "unique") %>% 
-  mutate(rmsea = paste0(rmsea," 90% CI (",rmsea.ci.lower,"-",rmsea.ci.upper,")")) %>% 
-  mutate(pvalue = format_p(pvalue)) %>% 
-    rename(
-         "RMSEA" = "rmsea",
-         "Tested model" = "...1",
-         "CFI" = "cfi",
-         "TLI" = "tli",
-         "SRMR" = "srmr",
-         "p-value" = "pvalue",
-         "x2" = "chisq") %>% 
-  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower","rmsea.ci.upper")))
-# PRINT TABLE
-mod.fit.indicies %>% 
- apa_table(caption = "Fit statistic of the models tested in CFA", span_text_columns = F,escape = TRUE,
-           note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
+(ref:my-figure-caption111) Items information function plot of the three KMSSm items: X-axis represents degree of relationship satisfaction (latent variable) standardized to Z - scores. Y-asis depicts level of information/precision (defined by discrimination and threshold parameters) of individual items - Sample 2 (*n* = `r nrow(data.2)`).
+
+```{r my-Figure3, echo=FALSE, fig.cap="(ref:my-figure-caption111)", echo=FALSE}
+# Item information trace lines - all items
+plot(mod1, type='infotrace', which.item = c(1,2,3),
+     facet_items=F, 
+     as.table = TRUE, 
+     auto.key=list(points=F,
+                   lines=T,
+                   columns=1,
+                   space = 'inside',
+                   cex = 1.1,
+                    x = .6, y = .8, corner = c(0, 1)), 
+     theta_lim = c(-3, 3), 
+     main="")
 ```
 
-## Item statistic and reliability
-```{r internal consistency examination, message=FALSE, warning=FALSE, include=FALSE}
-# UWES total
-UWES.rel.tot=ufs::scaleStructure(select(ends_with(c("UWES_1", "UWES_2","UWES_3","UWES_4",
-                                              "UWES_5", "UWES_6", "UWES_7", "UWES_8",
-                                              "UWES_9")), .data = data), digits = 2, poly = TRUE, samples = 5000)
-# UWES Vigor
-UWES.rel.vig=ufs::scaleStructure(select(ends_with(c("UWES_1", "UWES_2", "UWES_5")), .data = data), digits = 2, poly = TRUE, samples = 5000)
-# UWES Dedication 
-UWES.rel.ded=ufs::scaleStructure(select(ends_with(c("UWES_3", "UWES_4", "UWES_7")), .data = data), digits = 2, poly = TRUE, samples = 5000)
-# UWES Absorption
-UWES.rel.abs=ufs::scaleStructure(select(ends_with(c("UWES_6", "UWES_8", "UWES_9")), .data = data), digits = 2, poly = TRUE, samples = 5000)
+(ref:my-figure-caption222) Scale information function of the modified version of the KMSSm - Sample 2 (n = 946). X-axis represents degree of relationship satisfaction (latenet variable) standartized in Z - scores. Y-asis depicts level of information/precision (defined by discrimination and threshold parameters) provided by the scale.
+
+```{r my-figure222, echo=FALSE, fig.cap="(ref:my-figure-caption222)", echo=FALSE}
+# plot of scale information function and conditional standard errors
+plot(mod1, type = 'info', theta_lim = c(-3, 3), main="")
 ```
+
+
+
+## Item statistic
 
 ```{r item statistic table, message=FALSE, warning=FALSE, include=FALSE}
 # there is need to drop NAs before calculation of polychoric correlations (i.e. for extraction of p-values to poly correlations) but in order to make results of previous code compatible, there is need to do this in the procedures above
