@@ -83,7 +83,8 @@ editor_options:
 packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs","GPArotation","gt",
            "markdown", # to create a report
            "broom","rstatix","insight", # multi.group.com functio
-           "flextable" # formating table in multi.group.com function
+           "flextable", # formating table in multi.group.com function
+           "mirt" # IRT pack
            )
 
 # instal MissMach currently not on the CRAN
@@ -124,6 +125,9 @@ knitr::opts_chunk$set(cache.extra = knitr::rand_seed)
 
 # Introduction
 
+
+
+
 Based on the above objectives of this study, we would like to verify the validity of the following research hypotheses:
 
 Hypotheses of our study were as follows:
@@ -151,7 +155,6 @@ H4: There is negative association between high Sensory Processing Sensitivity Qu
 
 # Methods
 
-<!-- SAMPLE 1 -->
 ```{r Sample 1 load and variable recode, message=FALSE, warning=FALSE, include=FALSE}
 # data loading
 path_to_dat = paste0(getwd(),"/Data")
@@ -307,8 +310,6 @@ out_MAD.1.dat.SPSQ_S=outliers_mad(data.PAQ.good.age$SPSQ_S, b = 1.4826,threshold
 data.PAQ = data.PAQ.good.age
 ```
 
-In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we removed participants who responded incongruently to control questions or who answered survey items in a fast way (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values there was not indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in a dataset. Finally, participants with age lower than 18 (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.good.age)` and from other country than Czech Republic (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.HQ.czechs)`) were also removed from the dataset . This resulted in final number of participants `r nrow(data.PAQ)`.
- 
 ```{r missing data analysis, include=FALSE}
 MCAR.t=MissMech::TestMCARNormality(data = select(.data = data.PAQ, starts_with(c("TEQ_1", "TEQ_3", "TEQ_5", "TEQ_16", "TEQ_CON_2", "TEQ_CON_4", 
 "TEQ_CON_14", "PAQ_1", "PAQ_2", "PAQ_3", "PAQ_4", "PAQ_5", "PAQ_6", 
@@ -320,7 +321,7 @@ MCAR.t=MissMech::TestMCARNormality(data = select(.data = data.PAQ, starts_with(c
                                   "SPSQ_4_E", "SPSQ_5_E", "SPSQ_6_E", "SPSQ_7_E", "SPSQ_8_E"))))
 ```
 
-MCAR test indicated that values as missing completely on random.
+<!-- MCAR test indicated that values as missing completely on random. -->
 
 ```{r multivariate normality, include=FALSE}
 # for a some reason MVN package could not be intelled in R studio server, thus it was runned manually in a R studio dektop and code was added here
@@ -338,17 +339,17 @@ MCAR test indicated that values as missing completely on random.
 # summary: normality in PAQ, TEQ and BFI can be rejected  
 ```
 
-Normality can be rejected
+<!-- Normality can be rejected -->
 
 ```{r Homoscedasticity_and_other_assumptions, include=FALSE}
 # fake regression 
 random=rchisq(nrow(data.PAQ), 5) # generate random data
 fake_regres=lm(random~., data= data.PAQ %>% select(starts_with("PAQ_"))) # run fake regression
 # run diagnostics plots 
-#plot(fake_regres) 
+plot(fake_regres) 
 # testing homogenity of variances
 bp.t.1 = car::ncvTest(fake_regres) # homogeneity of variances can be rejected
-# bp.t.1=lmtest::bptest(fake_regres) 
+#nbp.t.1=lmtest::bptest(fake_regres) 
 
 per.male_female.s1=table(data.PAQ$Gender)/length(data.PAQ$Gender) 
 ```
@@ -356,11 +357,11 @@ per.male_female.s1=table(data.PAQ$Gender)/length(data.PAQ$Gender)
 <!-- If IRT is used the following source indicates that it if the sample size is above 1000 than in multidimensional graded response models it does not lead to increased  accuracy of MGRM parameter estimates. Thus our sample seems to be appropriate -->
 <!-- https://doi.org/10.3389/fpsyg.2016.00109 -->
 
-Homoscedasticity is met
+<!-- Homoscedasticity is not met -->
 
 ## Participants  
-  From initial sample (*n* = `r nrow(data.PAQ)`), we excluded participants who answered questionnaire answered in inconsistent way. In more detail, we excluded study subjects who answered inconsistently questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. After removal of these inconsistent participants, the study sample yielded `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).     
-  
+In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we removed participants who responded incongruently to questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year or those participants, who answered survey items in a fast way (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values there was not indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in a dataset. Finally, participants with age lower than 18 (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.good.age)` and from other country than Czech Republic (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.HQ.czechs)`) were also removed from the dataset . This resulted in final number of participants:`r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).  
+
 ## Measures
 
 ### Perth Alexithymia Questionnaire (PAQ) 
