@@ -424,15 +424,8 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 
 ### Clasical Test Theory approach
 
-  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtouses indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies (REFERENCE), we tested 6 different factor models see Figure x for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values < 0.08 and < 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values > 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. 
-  
+  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtouses indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies (REFERENCE), we tested 6 different factor models see Figure x for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values < 0.08 and < 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values > 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. Fit of the individual models was evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was > 0.01, than difference exists between invariance models. This study was preregistred (https://osf.io/9d4jp).  
 
-The Chi-square difference test was used to compare observed and estimated covariance. Polychoric correlations matrix was used to fit factor models. 
-
-Only one factor model was fitted because a) the KMSS was created as one factor scale, b) any multidimensional solutions would result in less than 3 items per dimension which is though to be suboptimal for adequate representation of a latent construct [@eisinga_reliability_2013]. Invariance testing was used to assess the equivalence of the measurement between a) couples in relationship and those in marriage and b) in males and females. During measurement invariance testing, the change of CFI > 0.01 was used to test the fit of nested models. Scale reliability was tested using McDonald’s omega and Cronbach’s alpha. 
-  
-  https://osf.io/9d4jp
-  
 ### Item Response Theory approach  
 
 Item Response Theory (IRT) approach was used to explore psychometric characteristics of the PAQ.
@@ -672,6 +665,11 @@ UWES.rel.abs=ufs::scaleStructure(select(ends_with(c("UWES_6", "UWES_8", "UWES_9"
 # https://rdrr.io/cran/mirt/man/plot-method.html
 #[############################################################x
 #[#############################################################################################################################x
+
+
+# https://osf.io/w7gb2?view_only=2569e9fdc74844c99e717f70c4e62d2d
+# https://www.researchgate.net/publication/360997533_Measurement_Invariance_of_the_Short_Dark_Tetrad_Across_Cultures_and_Genders
+# https://osf.io/kc9jx/?view_only=2569e9fdc74844c99e717f70c4e62d2d
 
 # create IRT model
 mod1 <- (mirt(data = data.PAQ %>%  dplyr::select(starts_with("PAQ_")) %>%
