@@ -667,6 +667,8 @@ UWES.rel.abs=ufs::scaleStructure(select(ends_with(c("UWES_6", "UWES_8", "UWES_9"
 #[#############################################################################################################################x
 
 
+# mirt example
+
 # https://osf.io/w7gb2?view_only=2569e9fdc74844c99e717f70c4e62d2d
 # https://www.researchgate.net/publication/360997533_Measurement_Invariance_of_the_Short_Dark_Tetrad_Across_Cultures_and_Genders
 # https://osf.io/kc9jx/?view_only=2569e9fdc74844c99e717f70c4e62d2d
