@@ -2,3 +2,6 @@ git reset --hard
 git lg "after added IRT code and socil-dem diff calc"
 git lg "edit of data anal sec"
 git lg "edit of irt text"
+git stash
+git clean --f
+git lg "added list of next steps"

@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Indrajeet Patil" />
+
+<meta name="date" content="2022-05-20" />
+
+<title>Test and effect size details</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Test and effect size details</h1>
+<h4 class="author">Indrajeet Patil</h4>
+<h4 class="date">2022-05-20</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+<li><a href="#summary-of-functionality" id="toc-summary-of-functionality">Summary of functionality</a></li>
+<li><a href="#summary-of-tests-and-effect-sizes" id="toc-summary-of-tests-and-effect-sizes">Summary of tests and effect
+sizes</a>
+<ul>
+<li><a href="#centrality_description" id="toc-centrality_description"><code>centrality_description</code></a></li>
+<li><a href="#oneway_anova" id="toc-oneway_anova"><code>oneway_anova</code></a>
+<ul>
+<li><a href="#between-subjects" id="toc-between-subjects">between-subjects</a></li>
+<li><a href="#within-subjects" id="toc-within-subjects">within-subjects</a></li>
+</ul></li>
+<li><a href="#two_sample_test" id="toc-two_sample_test"><code>two_sample_test</code></a>
+<ul>
+<li><a href="#between-subjects-1" id="toc-between-subjects-1">between-subjects</a></li>
+<li><a href="#within-subjects-1" id="toc-within-subjects-1">within-subjects</a></li>
+</ul></li>
+<li><a href="#one_sample_test" id="toc-one_sample_test"><code>one_sample_test</code></a></li>
+<li><a href="#corr_test" id="toc-corr_test"><code>corr_test</code></a></li>
+<li><a href="#contingency_table" id="toc-contingency_table"><code>contingency_table</code></a>
+<ul>
+<li><a href="#two-way-table" id="toc-two-way-table">two-way
+table</a></li>
+<li><a href="#one-way-table" id="toc-one-way-table">one-way
+table</a></li>
+</ul></li>
+<li><a href="#meta_analysis" id="toc-meta_analysis"><code>meta_analysis</code></a></li>
+</ul></li>
+<li><a href="#effect-size-interpretation" id="toc-effect-size-interpretation">Effect size interpretation</a></li>
+<li><a href="#dataframe-as-output" id="toc-dataframe-as-output">Dataframe as output</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+<li><a href="#suggestions" id="toc-suggestions">Suggestions</a></li>
+</ul>
+</div>
+
+<pre><code>
+To cite package &#39;statsExpressions&#39; in publications use:
+
+  Patil, I., (2021). statsExpressions: R Package for Tidy Dataframes
+  and Expressions with Statistical Details. Journal of Open Source
+  Software, 6(61), 3236, https://doi.org/10.21105/joss.03236
+
+A BibTeX entry for LaTeX users is
+
+  @Article{,
+    doi = {10.21105/joss.03236},
+    url = {https://doi.org/10.21105/joss.03236},
+    year = {2021},
+    publisher = {{The Open Journal}},
+    volume = {6},
+    number = {61},
+    pages = {3236},
+    author = {Indrajeet Patil},
+    title = {{statsExpressions: {R} Package for Tidy Dataframes and Expressions with Statistical Details}},
+    journal = {{Journal of Open Source Software}},
+  }</code></pre>
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>Here a go-to summary about statistical test carried out and the
+returned effect size for each function is provided. This should be
+useful if one needs to find out more information about how an argument
+is resolved in the underlying package or if one wishes to browse the
+source code. So, for example, if you want to know more about how one-way
+(between-subjects) ANOVA, you can run <code>?stats::oneway.test</code>
+in your R console.</p>
+<p>Abbreviations used: CI = Confidence Interval</p>
+</div>
+<div id="summary-of-functionality" class="section level2">
+<h2>Summary of functionality</h2>
+<p><strong>Summary of available analyses</strong></p>
+<table>
+<colgroup>
+<col width="58%" />
+<col width="25%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Function</th>
+<th>Lifecycle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>one-sample <em>t</em>-test</td>
+<td><code>one_sample_test()</code></td>
+<td><a href="https://lifecycle.r-lib.org/articles/stages.html"><img src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0ibGlmZWN5Y2xlOiBzdGFibGUiPjx0aXRsZT5saWZlY3ljbGU6IHN0YWJsZTwvdGl0bGU+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iMCIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2JiYiIgc3RvcC1vcGFjaXR5PSIuMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuMSIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcikiPjxyZWN0IHdpZHRoPSI1NSIgaGVpZ2h0PSIyMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjU1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjAiIGZpbGw9IiM0YzEiLz48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIGZpbGw9InVybCgjcykiLz48L2c+PGcgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlZlcmRhbmEsR2VuZXZhLERlamFWdSBTYW5zLHNhbnMtc2VyaWYiIHRleHQtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iIGZvbnQtc2l6ZT0iMTEwIj48dGV4dCBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMjg1IiB5PSIxNTAiIGZpbGw9IiMwMTAxMDEiIGZpbGwtb3BhY2l0eT0iLjMiIHRyYW5zZm9ybT0ic2NhbGUoLjEpIiB0ZXh0TGVuZ3RoPSI0NTAiPmxpZmVjeWNsZTwvdGV4dD48dGV4dCB4PSIyODUiIHk9IjE0MCIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIGZpbGw9IiNmZmYiIHRleHRMZW5ndGg9IjQ1MCI+bGlmZWN5Y2xlPC90ZXh0Pjx0ZXh0IGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSI3NTUiIHk9IjE1MCIgZmlsbD0iIzAxMDEwMSIgZmlsbC1vcGFjaXR5PSIuMyIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIHRleHRMZW5ndGg9IjMzMCI+c3RhYmxlPC90ZXh0Pjx0ZXh0IHg9Ijc1NSIgeT0iMTQwIiB0cmFuc2Zvcm09InNjYWxlKC4xKSIgZmlsbD0iI2ZmZiIgdGV4dExlbmd0aD0iMzMwIj5zdGFibGU8L3RleHQ+PC9nPjwvc3ZnPg==" alt="lifecycle" /></a></td>
+</tr>
+<tr class="even">
+<td>two-sample <em>t</em>-test</td>
+<td><code>two_sample_test()</code></td>
+<td><a href="https://lifecycle.r-lib.org/articles/stages.html"><img src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0ibGlmZWN5Y2xlOiBzdGFibGUiPjx0aXRsZT5saWZlY3ljbGU6IHN0YWJsZTwvdGl0bGU+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iMCIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2JiYiIgc3RvcC1vcGFjaXR5PSIuMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuMSIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcikiPjxyZWN0IHdpZHRoPSI1NSIgaGVpZ2h0PSIyMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjU1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjAiIGZpbGw9IiM0YzEiLz48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIGZpbGw9InVybCgjcykiLz48L2c+PGcgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlZlcmRhbmEsR2VuZXZhLERlamFWdSBTYW5zLHNhbnMtc2VyaWYiIHRleHQtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iIGZvbnQtc2l6ZT0iMTEwIj48dGV4dCBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMjg1IiB5PSIxNTAiIGZpbGw9IiMwMTAxMDEiIGZpbGwtb3BhY2l0eT0iLjMiIHRyYW5zZm9ybT0ic2NhbGUoLjEpIiB0ZXh0TGVuZ3RoPSI0NTAiPmxpZmVjeWNsZTwvdGV4dD48dGV4dCB4PSIyODUiIHk9IjE0MCIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIGZpbGw9IiNmZmYiIHRleHRMZW5ndGg9IjQ1MCI+bGlmZWN5Y2xlPC90ZXh0Pjx0ZXh0IGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSI3NTUiIHk9IjE1MCIgZmlsbD0iIzAxMDEwMSIgZmlsbC1vcGFjaXR5PSIuMyIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIHRleHRMZW5ndGg9IjMzMCI+c3RhYmxlPC90ZXh0Pjx0ZXh0IHg9Ijc1NSIgeT0iMTQwIiB0cmFuc2Zvcm09InNjYWxlKC4xKSIgZmlsbD0iI2ZmZiIgdGV4dExlbmd0aD0iMzMwIj5zdGFibGU8L3RleHQ+PC9nPjwvc3ZnPg==" alt="lifecycle" /></a></td>
+</tr>
+<tr class="odd">
+<td>one-way ANOVA</td>
+<td><code>oneway_anova()</code></td>
+<td><a href="https://lifecycle.r-lib.org/articles/stages.html"><img src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0ibGlmZWN5Y2xlOiBzdGFibGUiPjx0aXRsZT5saWZlY3ljbGU6IHN0YWJsZTwvdGl0bGU+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iMCIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2JiYiIgc3RvcC1vcGFjaXR5PSIuMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuMSIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcikiPjxyZWN0IHdpZHRoPSI1NSIgaGVpZ2h0PSIyMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjU1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjAiIGZpbGw9IiM0YzEiLz48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIGZpbGw9InVybCgjcykiLz48L2c+PGcgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlZlcmRhbmEsR2VuZXZhLERlamFWdSBTYW5zLHNhbnMtc2VyaWYiIHRleHQtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iIGZvbnQtc2l6ZT0iMTEwIj48dGV4dCBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMjg1IiB5PSIxNTAiIGZpbGw9IiMwMTAxMDEiIGZpbGwtb3BhY2l0eT0iLjMiIHRyYW5zZm9ybT0ic2NhbGUoLjEpIiB0ZXh0TGVuZ3RoPSI0NTAiPmxpZmVjeWNsZTwvdGV4dD48dGV4dCB4PSIyODUiIHk9IjE0MCIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIGZpbGw9IiNmZmYiIHRleHRMZW5ndGg9IjQ1MCI+bGlmZWN5Y2xlPC90ZXh0Pjx0ZXh0IGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSI3NTUiIHk9IjE1MCIgZmlsbD0iIzAxMDEwMSIgZmlsbC1vcGFjaXR5PSIuMyIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIHRleHRMZW5ndGg9IjMzMCI+c3RhYmxlPC90ZXh0Pjx0ZXh0IHg9Ijc1NSIgeT0iMTQwIiB0cmFuc2Zvcm09InNjYWxlKC4xKSIgZmlsbD0iI2ZmZiIgdGV4dExlbmd0aD0iMzMwIj5zdGFibGU8L3RleHQ+PC9nPjwvc3ZnPg==" alt="lifecycle" /></a></td>
+</tr>
+<tr class="even">
+<td>correlation analysis</td>
+<td><code>corr_test()</code></td>
+<td><a href="https://lifecycle.r-lib.org/articles/stages.html"><img src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0ibGlmZWN5Y2xlOiBzdGFibGUiPjx0aXRsZT5saWZlY3ljbGU6IHN0YWJsZTwvdGl0bGU+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iMCIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2JiYiIgc3RvcC1vcGFjaXR5PSIuMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuMSIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcikiPjxyZWN0IHdpZHRoPSI1NSIgaGVpZ2h0PSIyMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjU1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjAiIGZpbGw9IiM0YzEiLz48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIGZpbGw9InVybCgjcykiLz48L2c+PGcgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlZlcmRhbmEsR2VuZXZhLERlamFWdSBTYW5zLHNhbnMtc2VyaWYiIHRleHQtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iIGZvbnQtc2l6ZT0iMTEwIj48dGV4dCBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMjg1IiB5PSIxNTAiIGZpbGw9IiMwMTAxMDEiIGZpbGwtb3BhY2l0eT0iLjMiIHRyYW5zZm9ybT0ic2NhbGUoLjEpIiB0ZXh0TGVuZ3RoPSI0NTAiPmxpZmVjeWNsZTwvdGV4dD48dGV4dCB4PSIyODUiIHk9IjE0MCIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIGZpbGw9IiNmZmYiIHRleHRMZW5ndGg9IjQ1MCI+bGlmZWN5Y2xlPC90ZXh0Pjx0ZXh0IGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSI3NTUiIHk9IjE1MCIgZmlsbD0iIzAxMDEwMSIgZmlsbC1vcGFjaXR5PSIuMyIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIHRleHRMZW5ndGg9IjMzMCI+c3RhYmxlPC90ZXh0Pjx0ZXh0IHg9Ijc1NSIgeT0iMTQwIiB0cmFuc2Zvcm09InNjYWxlKC4xKSIgZmlsbD0iI2ZmZiIgdGV4dExlbmd0aD0iMzMwIj5zdGFibGU8L3RleHQ+PC9nPjwvc3ZnPg==" alt="lifecycle" /></a></td>
+</tr>
+<tr class="odd">
+<td>contingency table analysis</td>
+<td><code>contingency_table()</code></td>
+<td><a href="https://lifecycle.r-lib.org/articles/stages.html"><img src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0ibGlmZWN5Y2xlOiBzdGFibGUiPjx0aXRsZT5saWZlY3ljbGU6IHN0YWJsZTwvdGl0bGU+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iMCIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2JiYiIgc3RvcC1vcGFjaXR5PSIuMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuMSIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcikiPjxyZWN0IHdpZHRoPSI1NSIgaGVpZ2h0PSIyMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjU1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjAiIGZpbGw9IiM0YzEiLz48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIGZpbGw9InVybCgjcykiLz48L2c+PGcgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlZlcmRhbmEsR2VuZXZhLERlamFWdSBTYW5zLHNhbnMtc2VyaWYiIHRleHQtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iIGZvbnQtc2l6ZT0iMTEwIj48dGV4dCBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMjg1IiB5PSIxNTAiIGZpbGw9IiMwMTAxMDEiIGZpbGwtb3BhY2l0eT0iLjMiIHRyYW5zZm9ybT0ic2NhbGUoLjEpIiB0ZXh0TGVuZ3RoPSI0NTAiPmxpZmVjeWNsZTwvdGV4dD48dGV4dCB4PSIyODUiIHk9IjE0MCIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIGZpbGw9IiNmZmYiIHRleHRMZW5ndGg9IjQ1MCI+bGlmZWN5Y2xlPC90ZXh0Pjx0ZXh0IGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSI3NTUiIHk9IjE1MCIgZmlsbD0iIzAxMDEwMSIgZmlsbC1vcGFjaXR5PSIuMyIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIHRleHRMZW5ndGg9IjMzMCI+c3RhYmxlPC90ZXh0Pjx0ZXh0IHg9Ijc1NSIgeT0iMTQwIiB0cmFuc2Zvcm09InNjYWxlKC4xKSIgZmlsbD0iI2ZmZiIgdGV4dExlbmd0aD0iMzMwIj5zdGFibGU8L3RleHQ+PC9nPjwvc3ZnPg==" alt="lifecycle" /></a></td>
+</tr>
+<tr class="even">
+<td>meta-analysis</td>
+<td><code>meta_analysis()</code></td>
+<td><a href="https://lifecycle.r-lib.org/articles/stages.html"><img src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0ibGlmZWN5Y2xlOiBzdGFibGUiPjx0aXRsZT5saWZlY3ljbGU6IHN0YWJsZTwvdGl0bGU+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iMCIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2JiYiIgc3RvcC1vcGFjaXR5PSIuMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuMSIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcikiPjxyZWN0IHdpZHRoPSI1NSIgaGVpZ2h0PSIyMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjU1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjAiIGZpbGw9IiM0YzEiLz48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIGZpbGw9InVybCgjcykiLz48L2c+PGcgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlZlcmRhbmEsR2VuZXZhLERlamFWdSBTYW5zLHNhbnMtc2VyaWYiIHRleHQtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iIGZvbnQtc2l6ZT0iMTEwIj48dGV4dCBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMjg1IiB5PSIxNTAiIGZpbGw9IiMwMTAxMDEiIGZpbGwtb3BhY2l0eT0iLjMiIHRyYW5zZm9ybT0ic2NhbGUoLjEpIiB0ZXh0TGVuZ3RoPSI0NTAiPmxpZmVjeWNsZTwvdGV4dD48dGV4dCB4PSIyODUiIHk9IjE0MCIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIGZpbGw9IiNmZmYiIHRleHRMZW5ndGg9IjQ1MCI+bGlmZWN5Y2xlPC90ZXh0Pjx0ZXh0IGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSI3NTUiIHk9IjE1MCIgZmlsbD0iIzAxMDEwMSIgZmlsbC1vcGFjaXR5PSIuMyIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIHRleHRMZW5ndGg9IjMzMCI+c3RhYmxlPC90ZXh0Pjx0ZXh0IHg9Ijc1NSIgeT0iMTQwIiB0cmFuc2Zvcm09InNjYWxlKC4xKSIgZmlsbD0iI2ZmZiIgdGV4dExlbmd0aD0iMzMwIj5zdGFibGU8L3RleHQ+PC9nPjwvc3ZnPg==" alt="lifecycle" /></a></td>
+</tr>
+<tr class="odd">
+<td>pairwise comparisons</td>
+<td><code>pairwise_comparisons()</code></td>
+<td><a href="https://lifecycle.r-lib.org/articles/stages.html"><img src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0ibGlmZWN5Y2xlOiBzdGFibGUiPjx0aXRsZT5saWZlY3ljbGU6IHN0YWJsZTwvdGl0bGU+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iMCIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2JiYiIgc3RvcC1vcGFjaXR5PSIuMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuMSIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcikiPjxyZWN0IHdpZHRoPSI1NSIgaGVpZ2h0PSIyMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjU1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjAiIGZpbGw9IiM0YzEiLz48cmVjdCB3aWR0aD0iOTgiIGhlaWdodD0iMjAiIGZpbGw9InVybCgjcykiLz48L2c+PGcgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlZlcmRhbmEsR2VuZXZhLERlamFWdSBTYW5zLHNhbnMtc2VyaWYiIHRleHQtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iIGZvbnQtc2l6ZT0iMTEwIj48dGV4dCBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMjg1IiB5PSIxNTAiIGZpbGw9IiMwMTAxMDEiIGZpbGwtb3BhY2l0eT0iLjMiIHRyYW5zZm9ybT0ic2NhbGUoLjEpIiB0ZXh0TGVuZ3RoPSI0NTAiPmxpZmVjeWNsZTwvdGV4dD48dGV4dCB4PSIyODUiIHk9IjE0MCIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIGZpbGw9IiNmZmYiIHRleHRMZW5ndGg9IjQ1MCI+bGlmZWN5Y2xlPC90ZXh0Pjx0ZXh0IGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSI3NTUiIHk9IjE1MCIgZmlsbD0iIzAxMDEwMSIgZmlsbC1vcGFjaXR5PSIuMyIgdHJhbnNmb3JtPSJzY2FsZSguMSkiIHRleHRMZW5ndGg9IjMzMCI+c3RhYmxlPC90ZXh0Pjx0ZXh0IHg9Ijc1NSIgeT0iMTQwIiB0cmFuc2Zvcm09InNjYWxlKC4xKSIgZmlsbD0iI2ZmZiIgdGV4dExlbmd0aD0iMzMwIj5zdGFibGU8L3RleHQ+PC9nPjwvc3ZnPg==" alt="lifecycle" /></a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary of details available for analyses</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Analysis</th>
+<th>Hypothesis testing</th>
+<th>Effect size estimation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(one/two-sample) <em>t</em>-test</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>one-way ANOVA</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>correlation</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>(one/two-way) contingency table</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>random-effects meta-analysis</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary of supported statistical approaches</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Description</th>
+<th>Parametric</th>
+<th>Non-parametric</th>
+<th>Robust</th>
+<th>Bayesian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Between group/condition comparisons</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Within group/condition comparisons</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Distribution of a numeric variable</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Correlation between two variables</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Association between categorical variables</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Equal proportions for categorical variable levels</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Random-effects meta-analysis</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="summary-of-tests-and-effect-sizes" class="section level2">
+<h2>Summary of tests and effect sizes</h2>
+<p>Here a go-to summary about statistical test carried out and the
+returned effect size for each function is provided. This should be
+useful if one needs to find out more information about how an argument
+is resolved in the underlying package or if one wishes to browse the
+source code. So, for example, if you want to know more about how one-way
+(between-subjects) ANOVA, you can run <code>?stats::oneway.test</code>
+in your R console.</p>
+<div id="centrality_description" class="section level3">
+<h3><code>centrality_description</code></h3>
+<table>
+<colgroup>
+<col width="28%" />
+<col width="23%" />
+<col width="47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Measure</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>mean</td>
+<td><code>parameters::describe_distribution()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>median</td>
+<td><code>parameters::describe_distribution()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>trimmed mean</td>
+<td><code>parameters::describe_distribution()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>MAP (maximum <em>a posteriori</em> probability) estimate</td>
+<td><code>parameters::describe_distribution()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="oneway_anova" class="section level3">
+<h3><code>oneway_anova</code></h3>
+<div id="between-subjects" class="section level4">
+<h4>between-subjects</h4>
+<p><strong>Hypothesis testing</strong></p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="6%" />
+<col width="56%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>No. of groups</th>
+<th>Test</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>&gt; 2</td>
+<td>Fisher’s or Welch’s one-way ANOVA</td>
+<td><code>stats::oneway.test()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>&gt; 2</td>
+<td>Kruskal-Wallis one-way ANOVA</td>
+<td><code>stats::kruskal.test()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>&gt; 2</td>
+<td>Heteroscedastic one-way ANOVA for trimmed means</td>
+<td><code>WRS2::t1way()</code></td>
+</tr>
+<tr class="even">
+<td>Bayes Factor</td>
+<td>&gt; 2</td>
+<td>Fisher’s ANOVA</td>
+<td><code>BayesFactor::anovaBF()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect size estimation</strong></p>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="6%" />
+<col width="53%" />
+<col width="6%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>No. of groups</th>
+<th>Effect size</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>&gt; 2</td>
+<td>partial eta-squared, partial omega-squared</td>
+<td>Yes</td>
+<td><code>effectsize::omega_squared()</code>,
+<code>effectsize::eta_squared()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>&gt; 2</td>
+<td>rank epsilon squared</td>
+<td>Yes</td>
+<td><code>effectsize::rank_epsilon_squared()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>&gt; 2</td>
+<td>Explanatory measure of effect size</td>
+<td>Yes</td>
+<td><code>WRS2::t1way()</code></td>
+</tr>
+<tr class="even">
+<td>Bayes Factor</td>
+<td>&gt; 2</td>
+<td>Bayesian R-squared</td>
+<td>Yes</td>
+<td><code>performance::r2_bayes()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="within-subjects" class="section level4">
+<h4>within-subjects</h4>
+<p><strong>Hypothesis testing</strong></p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="6%" />
+<col width="56%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>No. of groups</th>
+<th>Test</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>&gt; 2</td>
+<td>One-way repeated measures ANOVA</td>
+<td><code>afex::aov_ez()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>&gt; 2</td>
+<td>Friedman rank sum test</td>
+<td><code>stats::friedman.test()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>&gt; 2</td>
+<td>Heteroscedastic one-way repeated measures ANOVA for trimmed
+means</td>
+<td><code>WRS2::rmanova()</code></td>
+</tr>
+<tr class="even">
+<td>Bayes Factor</td>
+<td>&gt; 2</td>
+<td>One-way repeated measures ANOVA</td>
+<td><code>BayesFactor::anovaBF()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect size estimation</strong></p>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="6%" />
+<col width="53%" />
+<col width="6%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>No. of groups</th>
+<th>Effect size</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>&gt; 2</td>
+<td>partial eta-squared, partial omega-squared</td>
+<td>Yes</td>
+<td><code>effectsize::omega_squared()</code>,
+<code>effectsize::eta_squared()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>&gt; 2</td>
+<td>Kendall’s coefficient of concordance</td>
+<td>Yes</td>
+<td><code>effectsize::kendalls_w()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>&gt; 2</td>
+<td>Algina-Keselman-Penfield robust standardized difference average</td>
+<td>Yes</td>
+<td><code>WRS2::wmcpAKP()</code></td>
+</tr>
+<tr class="even">
+<td>Bayes Factor</td>
+<td>&gt; 2</td>
+<td>Bayesian R-squared</td>
+<td>Yes</td>
+<td><code>performance::r2_bayes()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="two_sample_test" class="section level3">
+<h3><code>two_sample_test</code></h3>
+<div id="between-subjects-1" class="section level4">
+<h4>between-subjects</h4>
+<p><strong>Hypothesis testing</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>No. of groups</th>
+<th>Test</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>2</td>
+<td>Student’s or Welch’s <em>t</em>-test</td>
+<td><code>stats::t.test()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>2</td>
+<td>Mann-Whitney <em>U</em> test</td>
+<td><code>stats::wilcox.test()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>2</td>
+<td>Yuen’s test for trimmed means</td>
+<td><code>WRS2::yuen()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>2</td>
+<td>Student’s <em>t</em>-test</td>
+<td><code>BayesFactor::ttestBF()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect size estimation</strong></p>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="6%" />
+<col width="53%" />
+<col width="6%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>No. of groups</th>
+<th>Effect size</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>2</td>
+<td>Cohen’s <em>d</em>, Hedge’s <em>g</em></td>
+<td>Yes</td>
+<td><code>effectsize::cohens_d()</code>,
+<code>effectsize::hedges_g()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>2</td>
+<td><em>r</em> (rank-biserial correlation)</td>
+<td>Yes</td>
+<td><code>effectsize::rank_biserial()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>2</td>
+<td>Algina-Keselman-Penfield robust standardized difference</td>
+<td>Yes</td>
+<td><code>WRS2::akp.effect()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>2</td>
+<td>difference</td>
+<td>Yes</td>
+<td><code>bayestestR::describe_posterior()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="within-subjects-1" class="section level4">
+<h4>within-subjects</h4>
+<p><strong>Hypothesis testing</strong></p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="6%" />
+<col width="56%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>No. of groups</th>
+<th>Test</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>2</td>
+<td>Student’s <em>t</em>-test</td>
+<td><code>stats::t.test()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>2</td>
+<td>Wilcoxon signed-rank test</td>
+<td><code>stats::wilcox.test()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>2</td>
+<td>Yuen’s test on trimmed means for dependent samples</td>
+<td><code>WRS2::yuend()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>2</td>
+<td>Student’s <em>t</em>-test</td>
+<td><code>BayesFactor::ttestBF()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect size estimation</strong></p>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="6%" />
+<col width="53%" />
+<col width="6%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>No. of groups</th>
+<th>Effect size</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>2</td>
+<td>Cohen’s <em>d</em>, Hedge’s <em>g</em></td>
+<td>Yes</td>
+<td><code>effectsize::cohens_d()</code>,
+<code>effectsize::hedges_g()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>2</td>
+<td><em>r</em> (rank-biserial correlation)</td>
+<td>Yes</td>
+<td><code>effectsize::rank_biserial()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>2</td>
+<td>Algina-Keselman-Penfield robust standardized difference</td>
+<td>Yes</td>
+<td><code>WRS2::wmcpAKP()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>2</td>
+<td>difference</td>
+<td>Yes</td>
+<td><code>bayestestR::describe_posterior()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="one_sample_test" class="section level3">
+<h3><code>one_sample_test</code></h3>
+<p><strong>Hypothesis testing</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Test</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>One-sample Student’s <em>t</em>-test</td>
+<td><code>stats::t.test</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>One-sample Wilcoxon test</td>
+<td><code>stats::wilcox.test</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>Bootstrap-<em>t</em> method for one-sample test</td>
+<td><code>WRS2::trimcibt</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>One-sample Student’s <em>t</em>-test</td>
+<td><code>BayesFactor::ttestBF</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect size estimation</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col width="27%" />
+<col width="53%" />
+<col width="6%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Effect size</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>Cohen’s <em>d</em>, Hedge’s <em>g</em></td>
+<td>Yes</td>
+<td><code>effectsize::cohens_d()</code>,
+<code>effectsize::hedges_g()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td><em>r</em> (rank-biserial correlation)</td>
+<td>Yes</td>
+<td><code>effectsize::rank_biserial()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>trimmed mean</td>
+<td>Yes</td>
+<td><code>WRS2::trimcibt()</code></td>
+</tr>
+<tr class="even">
+<td>Bayes Factor</td>
+<td>difference</td>
+<td>Yes</td>
+<td><code>bayestestR::describe_posterior()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="corr_test" class="section level3">
+<h3><code>corr_test</code></h3>
+<p><strong>Hypothesis testing</strong> and <strong>Effect size
+estimation</strong></p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="56%" />
+<col width="6%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Test</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>Pearson’s correlation coefficient</td>
+<td>Yes</td>
+<td><code>correlation::correlation()</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td>Spearman’s rank correlation coefficient</td>
+<td>Yes</td>
+<td><code>correlation::correlation()</code></td>
+</tr>
+<tr class="odd">
+<td>Robust</td>
+<td>Winsorized Pearson correlation coefficient</td>
+<td>Yes</td>
+<td><code>correlation::correlation()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>Bayesian Pearson’s correlation coefficient</td>
+<td>Yes</td>
+<td><code>correlation::correlation()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="contingency_table" class="section level3">
+<h3><code>contingency_table</code></h3>
+<div id="two-way-table" class="section level4">
+<h4>two-way table</h4>
+<p><strong>Hypothesis testing</strong></p>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="10%" />
+<col width="54%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Design</th>
+<th>Test</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric/Non-parametric</td>
+<td>Unpaired</td>
+<td>Pearson’s chi-squared test</td>
+<td><code>stats::chisq.test()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>Unpaired</td>
+<td>Bayesian Pearson’s chi-squared test</td>
+<td><code>BayesFactor::contingencyTableBF()</code></td>
+</tr>
+<tr class="odd">
+<td>Parametric/Non-parametric</td>
+<td>Paired</td>
+<td>McNemar’s chi-squared test</td>
+<td><code>stats::mcnemar.test()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>Paired</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect size estimation</strong></p>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="10%" />
+<col width="51%" />
+<col width="6%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Design</th>
+<th>Effect size</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric/Non-parametric</td>
+<td>Unpaired</td>
+<td>Cramer’s <em>V</em></td>
+<td>Yes</td>
+<td><code>effectsize::cramers_v()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>Unpaired</td>
+<td>Cramer’s <em>V</em></td>
+<td>Yes</td>
+<td><code>effectsize::cramers_v()</code></td>
+</tr>
+<tr class="odd">
+<td>Parametric/Non-parametric</td>
+<td>Paired</td>
+<td>Cohen’s <em>g</em></td>
+<td>Yes</td>
+<td><code>effectsize::cohens_g()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>Paired</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="one-way-table" class="section level4">
+<h4>one-way table</h4>
+<p><strong>Hypothesis testing</strong></p>
+<table>
+<colgroup>
+<col width="26%" />
+<col width="60%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Test</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric/Non-parametric</td>
+<td>Goodness of fit chi-squared test</td>
+<td><code>stats::chisq.test()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>Bayesian Goodness of fit chi-squared test</td>
+<td>(custom)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect size estimation</strong></p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="56%" />
+<col width="6%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Effect size</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric/Non-parametric</td>
+<td>Pearson’s <em>C</em></td>
+<td>Yes</td>
+<td><code>effectsize::pearsons_c()</code></td>
+</tr>
+<tr class="even">
+<td>Bayesian</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="meta_analysis" class="section level3">
+<h3><code>meta_analysis</code></h3>
+<p><strong>Hypothesis testing</strong> and <strong>Effect size
+estimation</strong></p>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="42%" />
+<col width="17%" />
+<col width="6%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Test</th>
+<th>Effect size</th>
+<th>CI available?</th>
+<th>Function used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parametric</td>
+<td>Meta-analysis via random-effects models</td>
+<td><em>beta</em></td>
+<td>Yes</td>
+<td><code>metafor::metafor()</code></td>
+</tr>
+<tr class="even">
+<td>Robust</td>
+<td>Meta-analysis via robust random-effects models</td>
+<td><em>beta</em></td>
+<td>Yes</td>
+<td><code>metaplus::metaplus()</code></td>
+</tr>
+<tr class="odd">
+<td>Bayes</td>
+<td>Meta-analysis via Bayesian random-effects models</td>
+<td><em>beta</em></td>
+<td>Yes</td>
+<td><code>metaBMA::meta_random()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="effect-size-interpretation" class="section level2">
+<h2>Effect size interpretation</h2>
+<p>See <code>effectsize</code>’s interpretation functions to check
+different rules/conventions to interpret effect sizes:</p>
+<p><a href="https://easystats.github.io/effectsize/reference/index.html#section-interpretation" class="uri">https://easystats.github.io/effectsize/reference/index.html#section-interpretation</a></p>
+</div>
+<div id="dataframe-as-output" class="section level2">
+<h2>Dataframe as output</h2>
+<p>Although the primary focus of this package is to get expressions
+containing statistical results, one can also use it to extract
+dataframes containing these details.</p>
+<p>For a more detailed summary of these dataframe: <a href="https://indrajeetpatil.github.io/statsExpressions//articles/web_only/dataframe_outputs.html" class="uri">https://indrajeetpatil.github.io/statsExpressions//articles/web_only/dataframe_outputs.html</a></p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<ul>
+<li><p>For parametric and non-parametric effect sizes: <a href="https://easystats.github.io/effectsize/articles/simple_htests.html" class="uri">https://easystats.github.io/effectsize/articles/simple_htests.html</a></p></li>
+<li><p>For robust effect sizes: <a href="https://CRAN.R-project.org/package=WRS2/vignettes/WRS2.pdf" class="uri">https://CRAN.R-project.org/package=WRS2/vignettes/WRS2.pdf</a></p></li>
+<li><p>For Bayesian posterior estimates: <a href="https://easystats.github.io/bayestestR/articles/bayes_factors.html" class="uri">https://easystats.github.io/bayestestR/articles/bayes_factors.html</a></p></li>
+</ul>
+</div>
+<div id="suggestions" class="section level2">
+<h2>Suggestions</h2>
+<p>If you find any bugs or have any suggestions/remarks, please file an
+issue on GitHub: <a href="https://github.com/IndrajeetPatil/statsExpressions/issues" class="uri">https://github.com/IndrajeetPatil/statsExpressions/issues</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

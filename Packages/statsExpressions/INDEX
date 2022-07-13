@@ -1,0 +1,31 @@
+add_expression_col      Template for expressions with statistical
+                        details
+bugs_long               Tidy version of the "Bugs" dataset.
+centrality_description
+                        Dataframe and expression for distribution
+                        properties
+contingency_table       Contingency table analyses
+corr_test               Correlation analyses
+iris_long               Edgar Anderson's Iris Data in long format.
+long_to_wide_converter
+                        Convert long/tidy data frame to wide format
+                        with 'NA's removed
+meta_analysis           Random-effects meta-analyses
+movies_long             Movie information and user ratings from
+                        IMDB.com (long format).
+movies_wide             Movie information and user ratings from
+                        IMDB.com (wide format).
+one_sample_test         One-sample tests
+oneway_anova            One-way analysis of variance (ANOVA)
+p_adjust_text           _p_-value adjustment method text
+pairwise_comparisons    Multiple pairwise comparison for one-way design
+statsExpressions-package
+                        statsExpressions: Tidy Dataframes and
+                        Expressions with Statistical Details
+stats_type_switch       Switch the type of statistics.
+tidy_model_expressions
+                        Expressions with statistics for tidy regression
+                        dataframes
+tidy_model_parameters   Convert 'parameters' package output to
+                        'tidyverse' conventions
+two_sample_test         Two-sample tests

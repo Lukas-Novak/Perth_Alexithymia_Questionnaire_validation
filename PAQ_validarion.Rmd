@@ -88,6 +88,8 @@ packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs
            "latticeExtra" # needed for IRT
            )
 
+options("scipen" = 100, "digits" = 12) # suppress math annotation
+
 # instal MissMach currently not on the CRAN
 miss.mach.url= "https://cran.r-project.org/src/contrib/Archive/MissMech/MissMech_1.0.2.tar.gz"
 Miss.Pack=any(rownames(installed.packages()) == "MissMech")
@@ -354,8 +356,11 @@ bp.t.1 = car::ncvTest(fake_regres) # homogeneity of variances can be rejected
 
 
 # homogeneity of variances in regression
-bp.t.1=car::ncvTest(lm(PAQ ~ SPSQ + BFI_N, data = data.PAQ))
 bp.t.1=car::ncvTest(lm(PAQ ~ SPSQ, data = data.PAQ))
+#bp.t.1=car::ncvTest(lm(PAQ ~ SPSQ_S, data = data.PAQ)) # heteroscedasticky is also present in sensory subscale
+
+bp.t.1.n=car::ncvTest(lm(PAQ ~ SPSQ + BFI_N, data = data.PAQ)) # here, heteroscedasticity is not present
+bp.t.1.n.S=car::ncvTest(lm(PAQ ~ SPSQ_S + BFI_N, data = data.PAQ)) # here, heteroscedasticity is not present
 
 per.male_female.s1=table(data.PAQ$Gender)/length(data.PAQ$Gender) 
 ```
@@ -429,27 +434,16 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 
 ### Clasical Test Theory approach
 
-  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtouses indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies (REFERENCE), we tested 6 different factor models see Figure x for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values < 0.08 and < 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values > 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. Fit of the individual models was evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was > 0.01, than difference exists between invariance models. This study was preregistered (https://osf.io/9d4jp).  
+  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtouses indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies (REFERENCE), we tested 6 different factor models see Figure x for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values < 0.08 and < 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values > 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. Fit of the individual models was evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was > 0.01, than difference exists between invariance models [@Putnick_Bornstein_2016]. Internal consistency of the PAQ was assessed by the McDonald’s $\omega$ and by the Cronbach’s $\alpha$. This study was preregistered (https://osf.io/9d4jp).  
 
 ### Item Response Theory approach  
 
-Item Response Theory (IRT) approach was used to explore psychometric characteristics of the PAQ. Specifically, polytomous Graded Response IRT Model was used. In this model, two parameters of an item are estimated: a) discrimination/slope ($\alpha$) and b) difficulty ($\beta$). When difficulty parameter is hold constant, items having high slope parameters discriminates participants better in their latent trait ($\theta$) [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter > 2 is considered as best, 1 > as good and > 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines how well an item matches degrees of latent trait being studied [@Reeve_Fayers_2005]. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore performance of the PAQ subscales. **The Metropolis-Hastings Robbins-Monro (MHRM) algorithm was used to estimate IRT model.**       
+  Item Response Theory (IRT) approach was used to explore psychometric characteristics of the PAQ. Specifically, polytomous Graded Response IRT Model was used. In this model, two parameters of an item are estimated: a) discrimination/slope ($\alpha$) and b) difficulty ($\beta$). When difficulty parameter is hold constant, items having high slope parameters discriminates participants better in their latent trait ($\theta$) [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter > 2 is considered as best, 1 > as good and > 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines how well an item matches degrees of latent trait being studied [@Reeve_Fayers_2005]. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore performance of the PAQ subscales. **The Metropolis-Hastings Robbins-Monro (MHRM) algorithm was used to estimate IRT model.**       
   
 ### Convergent and divergent validity
 
-  In a last step, convergent and divergent validity was explored: an analysis of covariance (ANCOVA) was used in order to verify an association between KMSSm score and sex, while controlling for age and education. For correctional analysis, zero order Superman correlation was used to explore an association between satisfaction in relationship and neuroticism, length of a relationship and well-being. Multiple linear regression, was calculated to explore the link between KMSSm and age. Education and neuroticism were covariates in this regression model. Socio-demographic differences was explored by Mann–Whitney U test and by non-parametric ANOVA (Kruskal–Wallis). Effect size for socio-demographic group comparison was calculated using Vargha and Delaney $\hat{A}$ [@vargha_critique_2000]. Values of $\hat{A}$ between 0.56 - 0.64 suggest small effect; 0.64 - 0.71 medium effect and above 0.71 large effect. All analysis were conducted in the R [@R2020]. Following libraries were used: *lavaan* [@lavaan2012], *mice* [@mice2011] *papaja* [@papaja2020] *psych* [@psych2020], *usf* [@usf2018], *mirt* [@mirt_p].    
+  In the final step, convergent validity was explored. As normality assumption was violated in PAQ total score and it subscales, we used zero order Spearman correlation coefficient to explore relationship between components of alexithymia and empathy, neuroticism, depression, anxiety. To test differences between males and females in alexithymia components, we used Wilcoxon signed rank test. To test association between alexithymia and SPS, we used robust regression analysis as heteroscedasticity was detected by the Breusch-Pagan test ($\chi^2$ = `r round(bp.t.1$ChiSquare,digits=2)`, *df* = `r bp.t.1$Df`, `r format_p(bp.t.1$p)`). Missing data pattern was inspected by the Little MCAR test, which suggested that data are missing completely on random. No missing values were present in the PAQ data. Missing cases in other variables used in the analysis were deleted listwise. All statistical calculation were conducted in R programming environment using primarily the following packages: *lavaan* [@lavaan2012], *papaja* [@papaja2020], *psych* [@psych2020], *usf* [@usf2018], *mirt* [@mirt_p].    
   
-  Moreover, examination of residual plots and result of the Breusch-Pagan test ($\chi^2$ = `r round(bp.t.1$ChiSquare,digits=2)`, *df* = `r bp.t.1$Df`, `r format_p(bp.t.1$p)`) suggested heteroscedasticity. Thus, methods not requiring parametric assumptions were used. The Little MCAR test provided an evidence that missing values are missing on random. Thus, as there was not a large number of missing values (*n* = `r nrow(filter(data, is.na(UWES_9)))`), incomplete cases were deleted listwise.
- 
-  Invariance of a measurement was explored between males and females. Configural, metric, scalar and strict invariance was supported, in the mutigoup CFA if $\Delta$ CFA was < 0.01 between invariance models [@Putnick_Bornstein_2016]. The scale reliability was measured by the McDonald’s $\omega$ and also by the Cronbach’s $\alpha$. Convergent validity was inspected by zero order Spearman rank correlations with self-efficacy, neuroticism and with extroversion. Divergent validity was measured by correlation of the UWES with spirituality.
-  
-  
-- next stps:
- - rozhodnout jestli použít rebustní regresi 
- - rozhodnout jak reporotvat výsledky Breusch paganova testu
- - rozhodnout do jaké sekce data analysis zařadit výsledky testování předpokadů
-
-
 # Results
 
 ## Socio-demographic results
@@ -482,7 +476,7 @@ tab.1 = tab.1 %>%
 
 ```{r}
 apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
-          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, RSPM = Raven's Progressive Matrices , CRT = Cognitive Reflection Test, Spearman´s correlations were utilised, t values idicates use of Games-Howell test, Z value indicates use of the Dunn test") 
+          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, RSPM = Raven's Progressive Matrices , CRT = Cognitive Reflection Test, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test") 
 ```
 
 
@@ -978,6 +972,14 @@ reges.1.apa=apa_print(reges.1)
 reges.2=lm(PAQ ~ SPSQ_S, data = data.PAQ)
 reges.2 %>% summary()
 reges.2.apa=apa_print(reges.2)
+
+repmod::rob.pvals(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ)) 
+
+stargazer::stargazer(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ),type = "text",ci = T)
+texreg::texreg(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ))
+
+# ploting adjusted associations if needed
+# https://nickmichalak.com/post/2019-02-13-plotting-adjusted-associations-in-r/plotting-adjusted-associations-in-r/
 ```
 
 ```{r The 2. REGRESSION-SPSQ + BFI_N, include=FALSE}
