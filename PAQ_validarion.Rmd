@@ -352,6 +352,11 @@ fake_regres=lm(random~., data= data.PAQ %>% select(starts_with("PAQ_"))) # run f
 bp.t.1 = car::ncvTest(fake_regres) # homogeneity of variances can be rejected
 #nbp.t.1=lmtest::bptest(fake_regres) 
 
+
+# homogeneity of variances in regression
+bp.t.1=car::ncvTest(lm(PAQ ~ SPSQ + BFI_N, data = data.PAQ))
+bp.t.1=car::ncvTest(lm(PAQ ~ SPSQ, data = data.PAQ))
+
 per.male_female.s1=table(data.PAQ$Gender)/length(data.PAQ$Gender) 
 ```
 
@@ -424,7 +429,7 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 
 ### Clasical Test Theory approach
 
-  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtouses indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies (REFERENCE), we tested 6 different factor models see Figure x for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values < 0.08 and < 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values > 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. Fit of the individual models was evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was > 0.01, than difference exists between invariance models. This study was preregistred (https://osf.io/9d4jp).  
+  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtouses indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies (REFERENCE), we tested 6 different factor models see Figure x for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values < 0.08 and < 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values > 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. Fit of the individual models was evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was > 0.01, than difference exists between invariance models. This study was preregistered (https://osf.io/9d4jp).  
 
 ### Item Response Theory approach  
 
@@ -438,6 +443,11 @@ Item Response Theory (IRT) approach was used to explore psychometric characteris
  
   Invariance of a measurement was explored between males and females. Configural, metric, scalar and strict invariance was supported, in the mutigoup CFA if $\Delta$ CFA was < 0.01 between invariance models [@Putnick_Bornstein_2016]. The scale reliability was measured by the McDonald’s $\omega$ and also by the Cronbach’s $\alpha$. Convergent validity was inspected by zero order Spearman rank correlations with self-efficacy, neuroticism and with extroversion. Divergent validity was measured by correlation of the UWES with spirituality.
   
+  
+- next stps:
+ - rozhodnout jestli použít rebustní regresi 
+ - rozhodnout jak reporotvat výsledky Breusch paganova testu
+ - rozhodnout do jaké sekce data analysis zařadit výsledky testování předpokadů
 
 
 # Results
