@@ -463,7 +463,7 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 # }
 
 source("Packages/mult.g.comp.R")
-tab.1=mult.g.comp(df = data.PAQ, outcome.var = "PAQ",
+tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
             groups = c("economical_status",
                        "Gender",
                        "education",
