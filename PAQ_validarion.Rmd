@@ -591,18 +591,23 @@ dif.test.one.three.fac.val=lavaan::anova(PAQ.three.fac.val,PAQ.two.fac, method =
 ```
 
 ```{r CFA five factor model, include=FALSE}
-# one factor model 
-one.fac.mod="WE =~ PAQ_1 + PAQ_2 + PAQ_3 + PAQ_4 + PAQ_5 + PAQ_6 + PAQ_7 + PAQ_8 + PAQ_9"
+# five factor model 
+five.fac.mod.val="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
+                   N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
+                   P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
+                   N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
+                   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
+                  "
 
 #when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.one.fac=sem(model = one.fac.mod, data = data, std.lv=T, ordered = T)
-one.fac.mod.sum=summary(PAQ.one.fac,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(PAQ.one.fac, standardized = T) # whill show standardized estimates and many other things
-modificationindices(PAQ.one.fac, sort. = T) # how can we improve our model
-fitmeasures(PAQ.one.fac) # chisq.scaled - robust one
+PAQ.five.fac=sem(model = five.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
+five.fac.mod.sum=summary(PAQ.five.fac,rsquare=T, standardized=T, fit.measures=T)
+parameterestimates(PAQ.five.fac, standardized = T) # whill show standardized estimates and many other things
+modificationindices(PAQ.five.fac, sort. = T) # how can we improve our model
+fitmeasures(PAQ.five.fac) # chisq.scaled - robust five
 # exporting fit indexes
 mod.fit.indicies =
-  c("One factor model", as.table(fitMeasures(PAQ.one.fac)[c("chisq", "df", 'pvalue',
+  c("Five factor model", as.table(fitMeasures(PAQ.five.fac)[c("chisq", "df", 'pvalue',
                                                                            'cfi',"tli",'rmsea',"rmsea.ci.lower", 
                                                                            "rmsea.ci.upper", 'srmr')]) %>% 
       round(digits = 3)) %>%
@@ -610,26 +615,41 @@ mod.fit.indicies =
   rbind(mod.fit.indicies)
 
 
-one.fac.mod.cor.er.PAQ.resid=resid(PAQ.one.fac, "cor")
-dif.test.one.three.fac=lavaan::anova(PAQ.three.fac,PAQ.one.fac, method = "satorra.bentler.2010")
+five.fac.mod.cor.er.PAQ.resid=resid(PAQ.five.fac, "cor")
+dif.test.five.three.fac=lavaan::anova(PAQ.three.fac,PAQ.five.fac, method = "satorra.bentler.2010")
 ```
 
 ```{r CFA bi-factor model, include=FALSE}
-# one factor model 
-hier.fac.mod=" Dedication =~ PAQ_3 + PAQ_4 + PAQ_7
-               Absorption =~ PAQ_6 + PAQ_8 + PAQ_9
-               Vigor =~ PAQ_1 + PAQ_2 + PAQ_5
-               WE =~ Dedication + Absorption + Vigor"
+bifac.fac.mod.val="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
+                   N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
+                   P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
+                   N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
+                   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
+                   Alexithymia =~ PAQ_1 + PAQ_2 + PAQ_3 + PAQ_4 + PAQ_5 + PAQ_6 + PAQ_7 + PAQ_8 + PAQ_9 + PAQ_10 + 
+PAQ_11 + PAQ_12 + PAQ_13 + PAQ_14 + PAQ_15 + PAQ_16 + PAQ_17 + PAQ_18 + PAQ_19 + PAQ_20 + PAQ_21 + PAQ_22 + PAQ_23 + PAQ_24
+
+
+N_DIF_lat ~ P_DIF_lat
+N_DDF_lat ~ P_DDF_lat
+N_DDF_lat ~ N_DIF_lat
+N_DDF_lat ~ P_DIF_lat
+
+Alexithymia  ~~ 0*G_EOT_lat
+Alexithymia  ~~ 0*N_DIF_lat
+Alexithymia  ~~ 0*P_DIF_lat
+Alexithymia  ~~ 0*N_DDF_lat
+Alexithymia  ~~ 0*P_DDF_lat
+                  "
 
 #when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.hier.fac.hier=sem(model = hier.fac.mod, data = data, std.lv=T, ordered = T)
-hier.fac.mod.sum=summary(PAQ.hier.fac.hier,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(PAQ.hier.fac.hier, standardized = T) # whill show standardized estimates and many other things
-modificationindices(PAQ.hier.fac.hier, sort. = T) # how can we improve our model
-fitmeasures(PAQ.hier.fac.hier) # chisq.scaled - robust one
+PAQ.bifac.fac=sem(model = bifac.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
+bifac.fac.mod.sum=summary(PAQ.bifac.fac,rsquare=T, standardized=T, fit.measures=T)
+parameterestimates(PAQ.bifac.fac, standardized = T) # whill show standardized estimates and many other things
+modificationindices(PAQ.bifac.fac, sort. = T) # how can we improve our model
+fitmeasures(PAQ.bifac.fac) # chisq.scaled - robust bifac
 # exporting fit indexes
 mod.fit.indicies =
-  c("Hierarchical factor model", as.table(fitMeasures(PAQ.hier.fac.hier)[c("chisq", "df", 'pvalue',
+  c("bifac factor model", as.table(fitMeasures(PAQ.bifac.fac)[c("chisq", "df", 'pvalue',
                                                                            'cfi',"tli",'rmsea',"rmsea.ci.lower", 
                                                                            "rmsea.ci.upper", 'srmr')]) %>% 
       round(digits = 3)) %>%
@@ -637,8 +657,23 @@ mod.fit.indicies =
   rbind(mod.fit.indicies)
 
 
-# one.fac.mod.cor.er.PAQ.resid=resid(PAQ.hier.fac.hier, "cor")
-# dif.test.one.three.fac=lavaan::anova(PAQ.three.fac,PAQ.hier.fac.hier, method = "satorra.bentler.2010")
+bifac.fac.mod.cor.er.PAQ.resid=resid(PAQ.bifac.fac, "cor")
+dif.test.bifac.three.fac=lavaan::anova(PAQ.three.fac,PAQ.bifac.fac, method = "satorra.bentler.2010")
+
+semPaths(PAQ.bifac.fac,
+         layout = "tree3", whatLabels= "std",
+         residuals = F, thresholds = FALSE, edge.label.position = 0.82,
+         edge.label.cex= 0.6, fade=F,
+         intercepts = F, rotation = 2,
+         nCharNodes = 5, style = "OpenMx", width = 17, height = 20,
+         sizeMan=3.5,edge.color="black",label.scale=TRUE, sizeMan2=1.5,
+         bifactor = "Alexithymia", exoCov=FALSE
+         )
+
+         lavaanPlot(model = fit.2.intell, node_options = list(shape = "circle", fontname = "Helvetica"),
+           edge_options = list(color = "black"), coefs = T, stand = T, covs = TRUE, 
+           stars = c("regress","latent"))
+
 ```
 
   Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not expained data well (Table x).   
