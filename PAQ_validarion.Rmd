@@ -508,9 +508,9 @@ modificationindices(PAQ.one.fac, sort. = T) # how can we improve our model
 # Large positive values indicate the model underpredicts the correlation; large negative values suggest overprediction of the correlation. Usually values |r>.1| are worth closer consideration.
 resid(PAQ.one.fac, "cor")
 
-mod.fit.indicies=c("one factor model", as.table(fitMeasures(PAQ.one.fac)[c('chisq', 'df', 'pvalue',
-                                                              'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                              "rmsea.ci.upper", 'srmr')]) %>% round(digits = 3)) %>% t() 
+mod.fit.indicies=c("one factor model", as.table(fitMeasures(PAQ.one.fac)[c('chisq', 'df', "pvalue.scaled",
+                                                              "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
+                                                              "rmsea.ci.upper.scaled", 'srmr')]) %>% round(digits = 3)) %>% t() 
 ```
 
 ```{r CFA two factor model, include=FALSE}
@@ -527,9 +527,9 @@ modificationindices(PAQ.two.fac, sort. = T) # how can we improve our model
 fitmeasures(PAQ.two.fac) # chisq.scaled - robust one
 # exporting fit indexes
 mod.fit.indicies =
-  c("Two factor model", as.table(fitMeasures(PAQ.two.fac)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
+  c("Two factor model", as.table(fitMeasures(PAQ.two.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
+                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
+                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
       round(digits = 3)) %>%
   t() %>%
   rbind(mod.fit.indicies)
@@ -553,9 +553,9 @@ modificationindices(PAQ.three.fac, sort. = T) # how can we improve our model
 fitmeasures(PAQ.three.fac) # chisq.scaled - robust one
 # exporting fit indexes
 mod.fit.indicies =
-  c("Three factor model", as.table(fitMeasures(PAQ.three.fac)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
+  c("Three factor model", as.table(fitMeasures(PAQ.three.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
+                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
+                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
       round(digits = 3)) %>%
   t() %>%
   rbind(mod.fit.indicies)
@@ -578,9 +578,9 @@ modificationindices(PAQ.three.fac.val, sort. = T) # how can we improve our model
 fitmeasures(PAQ.three.fac.val) # chisq.scaled - robust one
 # exporting fit indexes
 mod.fit.indicies =
-  c("Three factor model valenced", as.table(fitMeasures(PAQ.three.fac.val)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
+  c("Three factor model valenced", as.table(fitMeasures(PAQ.three.fac.val)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
+                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
+                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
       round(digits = 3)) %>%
   t() %>%
   rbind(mod.fit.indicies)
@@ -607,9 +607,9 @@ modificationindices(PAQ.five.fac, sort. = T) # how can we improve our model
 fitmeasures(PAQ.five.fac) # chisq.scaled - robust five
 # exporting fit indexes
 mod.fit.indicies =
-  c("Five factor model", as.table(fitMeasures(PAQ.five.fac)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
+  c("Five factor model", as.table(fitMeasures(PAQ.five.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
+                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
+                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
       round(digits = 3)) %>%
   t() %>%
   rbind(mod.fit.indicies)
@@ -617,42 +617,10 @@ mod.fit.indicies =
 
 five.fac.mod.cor.er.PAQ.resid=resid(PAQ.five.fac, "cor")
 #dif.test.five.three.fac=lavaan::anova(PAQ.three.fac.val,PAQ.five.fac, method = "satorra.bentler.2010")
-```
 
-```{r CFA bi-factor model EOT orthogonal, include=FALSE}
-bifac.fac.mod.val="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
-                   N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
-                   P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
-                   N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
-                   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
-                   Alexithymia =~ PAQ_1 + PAQ_2 + PAQ_3 + PAQ_4 + PAQ_5 + PAQ_6 + PAQ_7 + PAQ_8 + PAQ_9 + PAQ_10 + 
-PAQ_11 + PAQ_12 + PAQ_13 + PAQ_14 + PAQ_15 + PAQ_16 + PAQ_17 + PAQ_18 + PAQ_19 + PAQ_20 + PAQ_21 + PAQ_22 + PAQ_23 + PAQ_24
-
-Alexithymia  ~~ 0*G_EOT_lat
-Alexithymia  ~~ 0*N_DIF_lat
-Alexithymia  ~~ 0*P_DIF_lat
-Alexithymia  ~~ 0*N_DDF_lat
-Alexithymia  ~~ 0*P_DDF_lat
-                  "
-
-#when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.bifac.fac=sem(model = bifac.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
-bifac.fac.mod.sum=summary(PAQ.bifac.fac,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(PAQ.bifac.fac, standardized = T) # whill show standardized estimates and many other things
-modificationindices(PAQ.bifac.fac, sort. = T) # how can we improve our model
-fitmeasures(PAQ.bifac.fac) # chisq.scaled - robust bifac
-# exporting fit indexes
-mod.fit.indicies =
-  c("bifac factor model EOT orthogonal", as.table(fitMeasures(PAQ.bifac.fac)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
-      round(digits = 3)) %>%
-  t() %>%
-  rbind(mod.fit.indicies)
-
-
-bifac.fac.mod.cor.er.PAQ.resid=resid(PAQ.bifac.fac, "cor")
-dif.test.bifac.three.fac=lavaan::anova(PAQ.three.fac,PAQ.bifac.fac, method = "satorra.bentler.2010")
+# https://www.franciscowilhelm.com/post/fornell-larcker-test/
+source("https://raw.githubusercontent.com/franciscowilhelm/r-collection/master/forn_larcker_test.R")
+forn_larcker_test(PAQ.five.fac, x = c("P_DIF_lat"), y = c("N_DIF_lat"), x.only = TRUE) # Fornell-Larcker Criterion indicated that positive difficulty in idnttifing feelings is different construct than negative dificulty in identifiying feelings
 ```
 
 ```{r CFA bi-factor model EOT orthogonal, include=FALSE}
@@ -685,19 +653,55 @@ modificationindices(PAQ.bifac.orth.fac, sort. = T) # how can we improve our mode
 fitmeasures(PAQ.bifac.orth.fac) # chisq.scaled - robust bifac
 # exporting fit indexes
 mod.fit.indicies =
-  c("bifac factor model EOT orthogonal", as.table(fitMeasures(PAQ.bifac.orth.fac)[c("chisq", "df", 'pvalue',
-                                                                           'cfi',"tli",'rmsea',"rmsea.ci.lower", 
-                                                                           "rmsea.ci.upper", 'srmr')]) %>% 
+  c("bifac factor model EOT orthogonal", as.table(fitMeasures(PAQ.bifac.orth.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
+                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
+                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
       round(digits = 3)) %>%
   t() %>%
   rbind(mod.fit.indicies)
 
 
 bifac.orth.fac.mod.cor.er.PAQ.resid=resid(PAQ.bifac.orth.fac, "cor")
-dif.test.bifac.orth.three.fac=lavaan::anova(PAQ.three.fac,PAQ.bifac.orth.fac, method = "satorra.bentler.2010")
+dif.test.bifac.orth.three.fac=lavaan::anova(PAQ.five.fac,PAQ.bifac.orth.fac)
 ```
 
-  Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not expained data well (Table x).   
+```{r CFA bi-factor model EOT, include=FALSE}
+bifac.fac.mod.val="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
+                   N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
+                   P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
+                   N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
+                   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
+                   Alexithymia =~ PAQ_1 + PAQ_2 + PAQ_3 + PAQ_4 + PAQ_5 + PAQ_6 + PAQ_7 + PAQ_8 + PAQ_9 + PAQ_10 + 
+PAQ_11 + PAQ_12 + PAQ_13 + PAQ_14 + PAQ_15 + PAQ_16 + PAQ_17 + PAQ_18 + PAQ_19 + PAQ_20 + PAQ_21 + PAQ_22 + PAQ_23 + PAQ_24
+
+Alexithymia  ~~ 0*G_EOT_lat
+Alexithymia  ~~ 0*N_DIF_lat
+Alexithymia  ~~ 0*P_DIF_lat
+Alexithymia  ~~ 0*N_DDF_lat
+Alexithymia  ~~ 0*P_DDF_lat
+                  "
+
+#when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
+PAQ.bifac.fac=sem(model = bifac.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
+bifac.fac.mod.sum=summary(PAQ.bifac.fac,rsquare=T, standardized=T, fit.measures=T)
+parameterestimates(PAQ.bifac.fac, standardized = T) # whill show standardized estimates and many other things
+modificationindices(PAQ.bifac.fac, sort. = T) # how can we improve our model
+fitmeasures(PAQ.bifac.fac) # chisq.scaled - robust bifac
+# exporting fit indexes
+mod.fit.indicies =
+  c("bifac factor model EOT", as.table(fitMeasures(PAQ.bifac.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
+                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
+                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
+      round(digits = 3)) %>%
+  t() %>%
+  rbind(mod.fit.indicies)
+
+
+bifac.fac.mod.cor.er.PAQ.resid=resid(PAQ.bifac.fac, "cor")
+dif.test.bifac.three.fac=lavaan::anova(PAQ.bifac.fac,PAQ.bifac.orth.fac)
+```
+
+  Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not expained data well (Table x). Incremental model fit indices suggested that one, two and three factor models did not fit data well (Table x). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant  $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)" [2] %>% format_p`.           
   
   revealed that PAQ data are sufficiently correlated to perform CFA. In the first step, original-three factor model was fitted. Results indicated a good fit of this three dimensional solution (see Figure 1, Table 2). Modification indices did not suggested high change in $\chi^2$ in case of releasing constrains between PAQ items. Factor loadings ($\lambda$) in the three factor solution were high as were correlations between the three factors (see Figure 1). Correlation between residuals in manifest variables was low: *r* = `r round(max(resid(PAQ.three.fac, "cor")$cov), digits = 2)`. In the second step, two factor model was tested: results suggested that two-dimensional model yields lower model fit as compared to the original-three factor model (see Table 2). This was supported by the significant $\chi^2$ difference test with Satorra Bentler correction: $\chi^2$(`r dif.test.two.three.fac$"Df diff"[2]`) = `r dif.test.two.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.two.three.fac$"Pr(>Chisq)" [2] %>% format_p`. Factor loadings of the two factor model were high ranging from: `r round(min(select((filter(parameterestimates(PAQ.two.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` to `r round(max(select((filter(parameterestimates(PAQ.two.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)`. Finally, fit of unidimensional solution was assessed: overall, this model had the worst goodness of fit indices values and factor loadings ($\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.one.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` - `r round(max(select((filter(parameterestimates(PAQ.one.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)`) as compared with the two and the three factor model (see Table 2). The $\chi^2$ difference test suggested lower fit of unidimensional solution as compared with the three factor solution: $\chi^2$(`r dif.test.one.three.fac$"Df diff"[2]`) = `r dif.test.one.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.one.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the last step, hierarchical model of the PAQ was assessed: after model was fitted, CFA parameters yielded no change as compared with the original-three factor model suggesting that the original factor model would be more parsimonious solution. Taken together, this results supports superiority the original-three factor model over two and one factor solution in terms of fit with the data.
   
@@ -726,11 +730,11 @@ mod.fit.indicies = mod.fit.indicies %>%
          "RMSEA" = "rmsea",
          "Tested model" = "...1",
          "CFI" = "cfi",
-         "TLI" = "tli",
+         "TLI" = "tli.scaled",
          "SRMR" = "srmr",
          "p-value" = "pvalue",
          "x2" = "chisq") %>% 
-  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower","rmsea.ci.upper")))
+  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower.scaled","rmsea.ci.upper")))
 # PRINT TABLE
 mod.fit.indicies %>% 
  apa_table(caption = "Fit statistic of the models tested in CFA", span_text_columns = F,escape = TRUE,
@@ -1116,11 +1120,11 @@ meas.invar.PAQ.cfa=cfa(meas.invar.PAQ, data = data,ordered = T,std.lv=T,
 tab.fit = matrix(nrow = 7, ncol = 10)
 # ODSIS Part
 
-colnames(tab.fit)=c("Model","x2","df","pvalue","CFI","TLI","rmsea","rmsea.ci.lower", "rmsea.ci.upper", "SRMR")
+colnames(tab.fit)=c("Model","x2","df.scaled","pvalue","CFI","tli.scaled","rmsea","rmsea.ci.lower.scaled", "rmsea.ci.upper.scaled", "SRMR")
 tab.fit[1, ] = c("Overall model", round(fitMeasures(meas.invar.PAQ.cfa,
-                                                    c('chisq', 'df', 'pvalue',
-                                                   'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                   "rmsea.ci.upper", 'srmr')), digits = 3))
+                                                    c('chisq', 'df', "pvalue.scaled",
+                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
+                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
 
 data.invar = data %>%
   drop_na(PAQ)
@@ -1137,35 +1141,35 @@ mult.group.m = eqMI.main(model = meas.invar.PAQ,
 
 # male table
 tab.fit[2, ] = c("Male model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.configural.g1,
-                                                    c('chisq', 'df', 'pvalue',
-                                                   'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                   "rmsea.ci.upper", 'srmr')), digits = 3))
+                                                    c('chisq', 'df', "pvalue.scaled",
+                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
+                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
 # female table
 tab.fit[3, ] = c("Female model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.configural.g2,
-                                                    c('chisq', 'df', 'pvalue',
-                                                   'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                   "rmsea.ci.upper", 'srmr')), digits = 3))
+                                                    c('chisq', 'df', "pvalue.scaled",
+                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
+                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
 
 # Configure invariance 
 tab.fit[4, ] = c("Configural  model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.combine.groups,
-                                                    c('chisq', 'df', 'pvalue',
-                                                   'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                   "rmsea.ci.upper", 'srmr')), digits = 3))
+                                                    c('chisq', 'df', "pvalue.scaled",
+                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
+                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
 # Metric invariance 
 tab.fit[5, ] = c("Metric  model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.metric,
-                                                    c('chisq', 'df', 'pvalue',
-                                                   'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                   "rmsea.ci.upper", 'srmr')), digits = 3))
+                                                    c('chisq', 'df', "pvalue.scaled",
+                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
+                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
 # Scalar invariance 
 tab.fit[6, ] = c("Scalar  model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.scalar,
-                                                    c('chisq', 'df', 'pvalue',
-                                                   'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                   "rmsea.ci.upper", 'srmr')), digits = 3))
+                                                    c('chisq', 'df', "pvalue.scaled",
+                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
+                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
 # Strict (error) invariance
 tab.fit[7, ] = c("Strict  model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.strict.residuals,
-                                                    c('chisq', 'df', 'pvalue',
-                                                   'cfi',"tli",'rmsea',"rmsea.ci.lower",
-                                                   "rmsea.ci.upper", 'srmr')), digits = 3))
+                                                    c('chisq', 'df', "pvalue.scaled",
+                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
+                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
 
 mult.group.m$eqMI.stat # checking chi-square 
 
@@ -1174,7 +1178,7 @@ tab.fit = tab.fit %>%
   mutate(pvalue = as.numeric(pvalue)) %>% 
   mutate(pvalue = format_p(pvalue)) %>% 
   mutate(rmsea = paste0(rmsea," 90% CI (",rmsea.ci.lower,"-",rmsea.ci.upper,")")) %>% 
-  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower","rmsea.ci.upper"))) %>% view()
+  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower.scaled","rmsea.ci.upper"))) %>% view()
 ```
 
 ```{r echo=FALSE}
@@ -1183,7 +1187,7 @@ tab.fit %>%
   as_tibble() %>% 
      mutate_all(~(replace(., is.na(.), ""))) %>% 
   as_huxtable(add_colnames = F) %>% 
-  apa_table(col.names=c("Model","x2","df","p-value","CFI","TLI","RMSEA","SRMR"),
+  apa_table(col.names=c("Model","x2","df.scaled","p-value","CFI","tli.scaled","RMSEA","SRMR"),
           caption = "Measurement eqivalence of the PAQ between genders", 
           note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation, SRMR = Standardized Root Mean Square Residual, CI = confidence interval")
 
