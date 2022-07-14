@@ -11,3 +11,6 @@
 	helper = wincred
 [credential "https://gitlab.com"]
 	provider = generic
+[safe]
+	directory = /home/rstudio
+	directory = /home/rstudio
