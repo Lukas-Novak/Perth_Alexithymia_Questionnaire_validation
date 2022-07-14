@@ -553,7 +553,7 @@ modificationindices(PAQ.three.fac, sort. = T) # how can we improve our model
 fitmeasures(PAQ.three.fac) # chisq.scaled - robust one
 # exporting fit indexes
 mod.fit.indicies =
-  c("One factor model", as.table(fitMeasures(PAQ.three.fac)[c("chisq", "df", 'pvalue',
+  c("Three factor model", as.table(fitMeasures(PAQ.three.fac)[c("chisq", "df", 'pvalue',
                                                                            'cfi',"tli",'rmsea',"rmsea.ci.lower", 
                                                                            "rmsea.ci.upper", 'srmr')]) %>% 
       round(digits = 3)) %>%
@@ -566,18 +566,19 @@ dif.test.one.three.fac=lavaan::anova(PAQ.three.fac,PAQ.two.fac, method = "satorr
 ```
 
 ```{r CFA valenced - three factor model, include=FALSE}
-# one factor model 
-one.fac.mod="WE =~ PAQ_1 + PAQ_2 + PAQ_3 + PAQ_4 + PAQ_5 + PAQ_6 + PAQ_7 + PAQ_8 + PAQ_9"
-
+three.fac.mod.val="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21+ PAQ_24
+                   N_DAF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 + PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
+                   P_DAF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23 + PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
+                  "
 #when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.one.fac=sem(model = one.fac.mod, data = data, std.lv=T, ordered = T)
-one.fac.mod.sum=summary(PAQ.one.fac,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(PAQ.one.fac, standardized = T) # whill show standardized estimates and many other things
-modificationindices(PAQ.one.fac, sort. = T) # how can we improve our model
-fitmeasures(PAQ.one.fac) # chisq.scaled - robust one
+PAQ.three.fac.val=sem(model = three.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
+three.fac.val.mod.sum=summary(PAQ.three.fac.val,rsquare=T, standardized=T, fit.measures=T)
+parameterestimates(PAQ.three.fac.val, standardized = T) # whill show standardized estimates and many other things
+modificationindices(PAQ.three.fac.val, sort. = T) # how can we improve our model
+fitmeasures(PAQ.three.fac.val) # chisq.scaled - robust one
 # exporting fit indexes
 mod.fit.indicies =
-  c("One factor model", as.table(fitMeasures(PAQ.one.fac)[c("chisq", "df", 'pvalue',
+  c("Three factor model valenced", as.table(fitMeasures(PAQ.three.fac.val)[c("chisq", "df", 'pvalue',
                                                                            'cfi',"tli",'rmsea',"rmsea.ci.lower", 
                                                                            "rmsea.ci.upper", 'srmr')]) %>% 
       round(digits = 3)) %>%
@@ -585,8 +586,8 @@ mod.fit.indicies =
   rbind(mod.fit.indicies)
 
 
-one.fac.mod.cor.er.PAQ.resid=resid(PAQ.one.fac, "cor")
-dif.test.one.three.fac=lavaan::anova(PAQ.three.fac,PAQ.one.fac, method = "satorra.bentler.2010")
+one.fac.mod.cor.er.PAQ.resid=resid(PAQ.three.fac.val, "cor")
+dif.test.one.three.fac.val=lavaan::anova(PAQ.three.fac.val,PAQ.two.fac, method = "satorra.bentler.2010")
 ```
 
 ```{r CFA five factor model, include=FALSE}

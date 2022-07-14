@@ -5,3 +5,6 @@ git lg "edit of irt text"
 git stash
 git clean --f
 git lg "added list of next steps"
+git lg "two fac mod"
+git log "three fac mod"
+git lg "three fac mod"
