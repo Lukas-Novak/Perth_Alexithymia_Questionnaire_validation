@@ -472,13 +472,14 @@ tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
 
 tab.1 = tab.1 %>% 
   rename(Variable = key)
+
+tab.1
 ```
 
 ```{r}
 apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
           note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, RSPM = Raven's Progressive Matrices , CRT = Cognitive Reflection Test, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test") 
 ```
-
 
 Results of the Kruskal-Wallis test followed by the Games-Howell and the Dunn test revealed that there are significant differences in socio-demographic groups in the PAQ total and subscale scores: professional workers had significantly higher score in the PAQ total and Vigor, Absorption and Dedication subscales scores as compared with workers. Similarly, chief workers reported higher PAQ total score and also Dedication and Vigor subscale scores compared with workers (see Table 1). In terms of education, people with higher vocational school or university had significantly higher total and Absorption subscale score as compared with people with non graduation high school or lower education (Table 1). There were not other significant differences between socio-demographic groups. For means and standard deviations of the PAQ total and subscale score see online Supplementary table 1.
 
