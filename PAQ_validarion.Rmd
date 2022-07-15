@@ -701,22 +701,7 @@ bifac.fac.mod.cor.er.PAQ.resid=resid(PAQ.bifac.fac, "cor")
 dif.test.bifac.three.fac=lavaan::anova(PAQ.bifac.fac,PAQ.bifac.orth.fac)
 ```
 
-  Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explained data well (Table x). Incremental model fit indices suggested that one, two and three factor models did not fit data well (Table x). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)"[2] %>% format_p`. In this final solution, modification indices did not suggested meaningful improvements in                    
-  
-Modification indices did not suggested high change in $\chi^2$ in case of releasing constrains between PAQ items. Factor loadings ($\lambda$) in the three factor solution were high as were correlations between the three factors (see Figure 1). Correlation between residuals in manifest variables was low: *r* = `r round(max(resid(PAQ.three.fac, "cor")$cov), digits = 2)`. In the second step, two factor model was tested: results suggested that two-dimensional model yields lower model fit as compared to the original-three factor model (see Table 2). This was supported by the significant $\chi^2$ difference test with Satorra Bentler correction: $\chi^2$(`r dif.test.two.three.fac$"Df diff"[2]`) = `r dif.test.two.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.two.three.fac$"Pr(>Chisq)" [2] %>% format_p`. Factor loadings of the two factor model were high ranging from: `r round(min(select((filter(parameterestimates(PAQ.two.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` to `r round(max(select((filter(parameterestimates(PAQ.two.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)`. Finally, fit of unidimensional solution was assessed: overall, this model had the worst goodness of fit indices values and factor loadings ($\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.one.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` - `r round(max(select((filter(parameterestimates(PAQ.one.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)`) as compared with the two and the three factor model (see Table 2). The $\chi^2$ difference test suggested lower fit of unidimensional solution as compared with the three factor solution: $\chi^2$(`r dif.test.one.three.fac$"Df diff"[2]`) = `r dif.test.one.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.one.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the last step, hierarchical model of the PAQ was assessed: after model was fitted, CFA parameters yielded no change as compared with the original-three factor model suggesting that the original factor model would be more parsimonious solution. Taken together, this results supports superiority the original-three factor model over two and one factor solution in terms of fit with the data.
-  
-(ref:my-figure-caption) SEM plot of the PAQ three factor solution with factor loadings and item residuals.
-
-```{r my-figure, echo=FALSE, fig.cap="(ref:my-figure-caption)", message=FALSE, warning=FALSE}
-semPaths(PAQ.three.fac,layout = "tree2", whatLabels= "std",
-         residuals = T, thresholds = F,        
-         reorder = T, edge.label.cex= 1, fade=F, 
-         intercepts = F, rotation = 1, filetype = c("eps"), filename = "Figure.1",  
-         nCharNodes = 20,style = "OpenMx", edge.label.position = 0.62,
-         sizeLat = 9, sizeMan=8,edge.color="black")
-
-knitr::include_graphics("Figure.1.eps") # this does not show image into word document however 
-```
+  Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explained data well (Table x). Incremental model fit indices suggested that one, two and three factor models did not fit data well (Table x). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)"[2] %>% format_p`. In this final solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were satisfactory ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to large positive values: `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)`. Correlation between errors of manifest variables was low: *r* = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. 
   
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 #....................................................
@@ -724,22 +709,55 @@ knitr::include_graphics("Figure.1.eps") # this does not show image into word doc
 #....................................................
 mod.fit.indicies = mod.fit.indicies %>% 
   as_tibble(.name_repair = "unique") %>% 
-  mutate(rmsea = paste0(rmsea," 90% CI (",rmsea.ci.lower,"-",rmsea.ci.upper,")")) %>% 
-  mutate(pvalue = format_p(pvalue)) %>% 
+  mutate(rmsea = paste0(rmsea.scaled," (",rmsea.ci.lower.scaled,"-",rmsea.ci.upper.scaled,")")) %>% 
+  mutate("p-value" = format_p(pvalue.scaled)) %>% 
     rename(
-         "RMSEA" = "rmsea",
+         "RMSEA (90% CI)" = "rmsea",
          "Tested model" = "...1",
-         "CFI" = "cfi",
+         "CFI" = "cfi.scaled",
          "TLI" = "tli.scaled",
+         "df" = "df.scaled",
          "SRMR" = "srmr",
-         "p-value" = "pvalue",
-         "x2" = "chisq") %>% 
-  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower.scaled","rmsea.ci.upper")))
+         "x2" = "chisq.scaled") %>% 
+  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower.scaled","rmsea.ci.","rmsea.scaled","pvalue.scaled"))) 
 # PRINT TABLE
 mod.fit.indicies %>% 
- apa_table(caption = "Fit statistic of the models tested in CFA", span_text_columns = F,escape = TRUE,
+ apa_table(caption = "Fit indices of the tested models", span_text_columns = F,escape = TRUE,
            note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
 ```
+
+```{r factor loadings and internal consistency echo=FALSE, message=FALSE, warning=FALSE}
+PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
+PAQ.rel.tab = paste0("alpha=",round(PAQ.rel$output$cronbach.alpha,digits=2),
+                     "," 
+                     ," 95% CI[",round(PAQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2),
+                     "-",round(PAQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2),"]",
+                     "; ","omega=", round(PAQ.rel$output$omega.psych, digits=2))
+
+
+
+
+  parameterestimates(PAQ.bifac.fac, standardized = T) %>% 
+  filter(op %in% "=~") %>% 
+  select(lhs,op,rhs,std.all,pvalue) %>% 
+  pivot_wider(id_cols = rhs, names_from = lhs, values_from = c(std.all,pvalue)) %>% 
+  mutate(across(ends_with(c("_lat","_Alexithymia")), ~round(. ,digits = 2))) %>% 
+  mutate(across(starts_with("pvalue_"), ~format_p(.))) %>% 
+  mutate(std.all_G_EOT_lat = paste0(std.all_G_EOT_lat," (",pvalue_G_EOT_lat,")")) %>% 
+  mutate(std.all_N_DIF_lat = paste0(std.all_N_DIF_lat," (",pvalue_N_DIF_lat,")")) %>% 
+  mutate(std.all_P_DIF_lat = paste0(std.all_P_DIF_lat," (",pvalue_P_DIF_lat,")")) %>% 
+  mutate(std.all_N_DDF_lat = paste0(std.all_N_DDF_lat," (",pvalue_N_DDF_lat,")")) %>%  
+  mutate(std.all_P_DDF_lat = paste0(std.all_P_DDF_lat," (",pvalue_P_DDF_lat,")")) %>% 
+  mutate(std.all_Alexithymia = paste0(std.all_Alexithymia," (",pvalue_Alexithymia,")")) %>% 
+  mutate_all(~(replace(., str_detect(., "NA"), ""))) %>% 
+    select(!starts_with("pvalue")) %>% 
+  add_row(rhs = "Internal consistency", .before = 1) %>% 
+  rename_with(., ~str_replace(., "std.all_", "")) %>% 
+  rename_with(., ~str_replace(., "_lat", "")) %>% 
+  mutate(G_EOT = ifelse(rhs == "Internal consistency", "", G_EOT)) %>% 
+  mutate(Alexithymia = ifelse(rhs == "Internal consistency", PAQ.rel.tab, Alexithymia))
+```
+
 
 ## Item statistic and reliability
 ```{r internal consistency examination, message=FALSE, warning=FALSE, include=FALSE}
@@ -754,7 +772,6 @@ PAQ.rel.ded=ufs::scaleStructure(select(ends_with(c("PAQ_3", "PAQ_4", "PAQ_7")), 
 # PAQ Absorption
 PAQ.rel.abs=ufs::scaleStructure(select(ends_with(c("PAQ_6", "PAQ_8", "PAQ_9")), .data = data), digits = 2, poly = TRUE, samples = 5000)
 ```
-
 
 \newpage
 
