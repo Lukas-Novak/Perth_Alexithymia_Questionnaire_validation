@@ -86,7 +86,9 @@ packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs
            "flextable", # formating table in multi.group.com function
            "mirt", # IRT pack
            "latticeExtra", # needed for IRT
-           "lavaan" # CFA package
+           "lavaan", # CFA package
+           "corx", # correlations
+           "officer" # word documents
            )
 
 options("scipen" = 100, "digits" = 12) # suppress math annotation
@@ -438,7 +440,7 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 
 ### Item Response Theory approach  
 
-  Item Response Theory (IRT) approach was used to explore psychometric characteristics of the PAQ. Specifically, polytomous Graded Response IRT Model was used. In this model, two parameters of an item are estimated: a) discrimination/slope ($\alpha$) and b) difficulty ($\beta$). When difficulty parameter is hold constant, items having high slope parameters discriminates participants better in their latent trait ($\theta$) [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter > 2 is considered as best, 1 > as good and > 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines how well an item matches degrees of latent trait being studied [@Reeve_Fayers_2005]. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore performance of the PAQ subscales. **The Metropolis-Hastings Robbins-Monro (MHRM) algorithm was used to estimate IRT model.**       
+  Item Response Theory (IRT) approach was used to explore psychometric characteristics of the PAQ. Specifically, polytomous Graded Response IRT Model was used. In this model, two parameters of an item are estimated: a) discrimination/slope ($\alpha$) and b) difficulty ($\beta$). When difficulty parameter is hold constant, items having high slope parameters discriminates participants better in their latent trait ($\theta$) [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter > 2 is considered as best, 1 > as good and > 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines how well an item matches degrees of latent trait being studied [@Reeve_Fayers_2005]. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore performance of the PAQ subscales. The Broyden–Fletcher–Goldfarb–Shanno (BFGS) algorithm algorithm was used to estimate IRT model.       
   
 ### Convergent and divergent validity
 
@@ -484,7 +486,7 @@ apa_table(tab.1, caption = "Socio-demographic comparisson and group differences"
 Results of the Kruskal-Wallis test followed by the Games-Howell and the Dunn test revealed that there are significant differences in socio-demographic groups in the PAQ total and subscale scores: professional workers had significantly higher score in the PAQ total and Vigor, Absorption and Dedication subscales scores as compared with workers. Similarly, chief workers reported higher PAQ total score and also Dedication and Vigor subscale scores compared with workers (see Table 1). In terms of education, people with higher vocational school or university had significantly higher total and Absorption subscale score as compared with people with non graduation high school or lower education (Table 1). There were not other significant differences between socio-demographic groups. For means and standard deviations of the PAQ total and subscale score see online Supplementary table 1.
 
 
-## Confirmatory Factor analysis
+## Confirmatory Factor analysis, Internal consistency and item statistic
 ```{r Bartlett test and KMO, include=FALSE}
 # POLYCHORIC CORELATION MATRIX
 # PAQ 
@@ -701,7 +703,8 @@ bifac.fac.mod.cor.er.PAQ.resid=resid(PAQ.bifac.fac, "cor")
 dif.test.bifac.three.fac=lavaan::anova(PAQ.bifac.fac,PAQ.bifac.orth.fac)
 ```
 
-  Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explained data well (Table x). Incremental model fit indices suggested that one, two and three factor models did not fit data well (Table x). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)"[2] %>% format_p`. In this final solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were satisfactory ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to large positive values: `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)`. Correlation between errors of manifest variables was low: *r* = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. 
+  Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explained data well (Table x). Incremental model fit indices suggested that one, two and three factor models did not fit data well (Table x). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)"[2] %>% format_p`. In this final solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to large positive values: `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table x). Correlation between errors of manifest variables was low: *r* = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table x. Correlations between individual PAQ items, their means, standard deviations, item-total correlations, Skewness and kurtosis of PAQ items can be found in the supplementary table 1.     
+<!-- Model fit table -->  
   
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 #....................................................
@@ -726,51 +729,167 @@ mod.fit.indicies %>%
            note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
 ```
 
-```{r factor loadings and internal consistency echo=FALSE, message=FALSE, warning=FALSE}
-PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
-PAQ.rel.tab = paste0("alpha=",round(PAQ.rel$output$cronbach.alpha,digits=2),
-                     "," 
-                     ," 95% CI[",round(PAQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2),
-                     "-",round(PAQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2),"]",
-                     "; ","omega=", round(PAQ.rel$output$omega.psych, digits=2))
+<!-- Factor loading and internal consistency table -->
 
+```{r factor loadings and internal consistency, message=FALSE, warning=FALSE, echo=FALSE, include=FALSE}
+# total score
+#.............................................
+PAQ.rel.total=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
+PAQ.rel.alpha.total.tab = paste0(
+  "",
+  round(PAQ.rel.total$output$cronbach.alpha,digits=2),
+  "," 
+  ," 95% CI[",round(PAQ.rel.total$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2),
+  "-",round(PAQ.rel.total$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2),"]")
+PAQ.rel.omega.total.tab <- paste0("",round(PAQ.rel.total$output$omega.psych, digits=2))
+#.............................................
+# P_DDF
+#.............................................
+PAQ.rel.P_DDF=ufs::scaleStructure(select(ends_with(c("PAQ_4","PAQ_10","PAQ_16","PAQ_22")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
+PAQ.rel.alpha.P_DDF.tab = paste0(
+  "",
+  round(PAQ.rel.P_DDF$output$cronbach.alpha,digits=2),
+  "," 
+  ," 95% CI[",round(PAQ.rel.P_DDF$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2),
+  "-",round(PAQ.rel.P_DDF$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2),"]")
+PAQ.rel.omega.P_DDF.tab <- paste0("",round(PAQ.rel.P_DDF$output$omega.psych, digits=2))
+#.............................................
+#.............................................
+# N_DDF
+#.............................................
+PAQ.rel.N_DDF=ufs::scaleStructure(select(ends_with(c("PAQ_1","PAQ_7","PAQ_13","PAQ_19")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
+PAQ.rel.alpha.N_DDF.tab = paste0(
+  "",
+  round(PAQ.rel.N_DDF$output$cronbach.alpha,digits=2),
+  "," 
+  ," 95% CI[",round(PAQ.rel.N_DDF$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2),
+  "-",round(PAQ.rel.N_DDF$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2),"]")
+PAQ.rel.omega.N_DDF.tab <- paste0("",round(PAQ.rel.N_DDF$output$omega.psych, digits=2))
+#.............................................
+# P_DIF
+#.............................................
+PAQ.rel.P_DIF=ufs::scaleStructure(select(ends_with(c("PAQ_5","PAQ_11","PAQ_17","PAQ_23")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
+PAQ.rel.alpha.P_DIF.tab = paste0(
+  "",
+  round(PAQ.rel.P_DIF$output$cronbach.alpha,digits=2),
+  "," 
+  ," 95% CI[",round(PAQ.rel.P_DIF$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2),
+  "-",round(PAQ.rel.P_DIF$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2),"]")
+PAQ.rel.omega.P_DIF.tab <- paste0("",round(PAQ.rel.P_DIF$output$omega.psych, digits=2))
+#.............................................
+# N_DIF
+#.............................................
+PAQ.rel.N_DIF=ufs::scaleStructure(select(ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
+PAQ.rel.alpha.N_DIF.tab = paste0(
+  "",
+  round(PAQ.rel.N_DIF$output$cronbach.alpha,digits=2),
+  "," 
+  ," 95% CI[",round(PAQ.rel.N_DIF$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2),
+  "-",round(PAQ.rel.N_DIF$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2),"]")
+PAQ.rel.omega.N_DIF.tab <- paste0("",round(PAQ.rel.N_DIF$output$omega.psych, digits=2))
+#.............................................
+#.............................................
+# G_EOT
+#.............................................
+PAQ.rel.G_EOT=ufs::scaleStructure(select(ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
+PAQ.rel.alpha.G_EOT.tab = paste0(
+  "",
+  round(PAQ.rel.G_EOT$output$cronbach.alpha,digits=2),
+  "," 
+  ," 95% CI[",round(PAQ.rel.G_EOT$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2),
+  "-",round(PAQ.rel.G_EOT$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2),"]")
+PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, digits=2))
+#.............................................
 
-
-
-  parameterestimates(PAQ.bifac.fac, standardized = T) %>% 
-  filter(op %in% "=~") %>% 
-  select(lhs,op,rhs,std.all,pvalue) %>% 
-  pivot_wider(id_cols = rhs, names_from = lhs, values_from = c(std.all,pvalue)) %>% 
-  mutate(across(ends_with(c("_lat","_Alexithymia")), ~round(. ,digits = 2))) %>% 
-  mutate(across(starts_with("pvalue_"), ~format_p(.))) %>% 
-  mutate(std.all_G_EOT_lat = paste0(std.all_G_EOT_lat," (",pvalue_G_EOT_lat,")")) %>% 
-  mutate(std.all_N_DIF_lat = paste0(std.all_N_DIF_lat," (",pvalue_N_DIF_lat,")")) %>% 
-  mutate(std.all_P_DIF_lat = paste0(std.all_P_DIF_lat," (",pvalue_P_DIF_lat,")")) %>% 
-  mutate(std.all_N_DDF_lat = paste0(std.all_N_DDF_lat," (",pvalue_N_DDF_lat,")")) %>%  
-  mutate(std.all_P_DDF_lat = paste0(std.all_P_DDF_lat," (",pvalue_P_DDF_lat,")")) %>% 
-  mutate(std.all_Alexithymia = paste0(std.all_Alexithymia," (",pvalue_Alexithymia,")")) %>% 
-  mutate_all(~(replace(., str_detect(., "NA"), ""))) %>% 
+  tab.loadings <- parameterestimates(PAQ.bifac.fac, standardized = T) %>% 
+    filter(op %in% "=~") %>% 
+    select(lhs,op,rhs,std.all,pvalue) %>% 
+    pivot_wider(id_cols = rhs, names_from = lhs, values_from = c(std.all,pvalue)) %>% 
+    mutate(across(ends_with(c("_lat","_Alexithymia")), ~round(. ,digits = 2))) %>% 
+    mutate(across(starts_with("pvalue_"), ~format_p(.))) %>% 
+    mutate(std.all_G_EOT_lat = paste0(std.all_G_EOT_lat," (",pvalue_G_EOT_lat,")")) %>% 
+    mutate(std.all_N_DIF_lat = paste0(std.all_N_DIF_lat," (",pvalue_N_DIF_lat,")")) %>% 
+    mutate(std.all_P_DIF_lat = paste0(std.all_P_DIF_lat," (",pvalue_P_DIF_lat,")")) %>% 
+    mutate(std.all_N_DDF_lat = paste0(std.all_N_DDF_lat," (",pvalue_N_DDF_lat,")")) %>%  
+    mutate(std.all_P_DDF_lat = paste0(std.all_P_DDF_lat," (",pvalue_P_DDF_lat,")")) %>% 
+    mutate(std.all_Alexithymia = paste0(std.all_Alexithymia," (",pvalue_Alexithymia,")")) %>% 
+    mutate_all(~(replace(., str_detect(., "NA"), ""))) %>% 
     select(!starts_with("pvalue")) %>% 
-  add_row(rhs = "Internal consistency", .before = 1) %>% 
+  add_row(rhs = "Omega reliability", .before = 1) %>% 
+  add_row(rhs = "Alpha reliability", .before = 1) %>% 
   rename_with(., ~str_replace(., "std.all_", "")) %>% 
   rename_with(., ~str_replace(., "_lat", "")) %>% 
-  mutate(G_EOT = ifelse(rhs == "Internal consistency", "", G_EOT)) %>% 
-  mutate(Alexithymia = ifelse(rhs == "Internal consistency", PAQ.rel.tab, Alexithymia))
+    # reliability
+  mutate(Alexithymia = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.total.tab, Alexithymia)) %>% 
+  mutate(Alexithymia = ifelse(rhs == "Omega reliability", PAQ.rel.omega.total.tab, Alexithymia)) %>% 
+  mutate(P_DDF = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.P_DDF.tab, P_DDF)) %>% 
+  mutate(P_DDF = ifelse(rhs == "Omega reliability", PAQ.rel.omega.P_DDF.tab, P_DDF)) %>% 
+  mutate(N_DDF = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.N_DDF.tab, N_DDF)) %>% 
+  mutate(N_DDF = ifelse(rhs == "Omega reliability", PAQ.rel.omega.N_DDF.tab, N_DDF)) %>% 
+  mutate(P_DIF = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.P_DIF.tab, P_DIF)) %>% 
+  mutate(P_DIF = ifelse(rhs == "Omega reliability", PAQ.rel.omega.P_DIF.tab, P_DIF)) %>% 
+  mutate(N_DIF = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.N_DIF.tab, N_DIF)) %>% 
+  mutate(N_DIF = ifelse(rhs == "Omega reliability", PAQ.rel.omega.N_DIF.tab, N_DIF)) %>% 
+  mutate(G_EOT = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.G_EOT.tab, G_EOT)) %>% 
+  mutate(G_EOT = ifelse(rhs == "Omega reliability", PAQ.rel.omega.G_EOT.tab, G_EOT)) 
+  
 ```
 
+```{r echo=FALSE}
+tab.loadings %>% 
+ apa_table(caption = "Factor loadings of the PAQ items and internal consistency", span_text_columns = F,escape = TRUE,
+           note = "Alexithymia = stands for general alexithymia factor,
+           N_DIF = Negative-Difficulty identifying feelings,
+           P_DIF = Positive-Difficulty identifying feelings,
+           N_DDF = Negative-Difficulty describing feelings,
+           P_DDF = Positive-Difficulty describing feelings,
+           G_EOT = General-Externally orientated thinking")
+```
 
-## Item statistic and reliability
-```{r internal consistency examination, message=FALSE, warning=FALSE, include=FALSE}
-# PAQ total
-PAQ.rel.tot=ufs::scaleStructure(select(ends_with(c("PAQ_1", "PAQ_2","PAQ_3","PAQ_4",
-                                              "PAQ_5", "PAQ_6", "PAQ_7", "PAQ_8",
-                                              "PAQ_9")), .data = data), digits = 2, poly = TRUE, samples = 5000)
-# PAQ Vigor
-PAQ.rel.vig=ufs::scaleStructure(select(ends_with(c("PAQ_1", "PAQ_2", "PAQ_5")), .data = data), digits = 2, poly = TRUE, samples = 5000)
-# PAQ Dedication 
-PAQ.rel.ded=ufs::scaleStructure(select(ends_with(c("PAQ_3", "PAQ_4", "PAQ_7")), .data = data), digits = 2, poly = TRUE, samples = 5000)
-# PAQ Absorption
-PAQ.rel.abs=ufs::scaleStructure(select(ends_with(c("PAQ_6", "PAQ_8", "PAQ_9")), .data = data), digits = 2, poly = TRUE, samples = 5000)
+<!-- Item statistic -->
+
+```{r item statistic table, message=FALSE, warning=FALSE, include=FALSE}
+# item statistic calculation
+ITC.PAQ=psych::alpha(x = select((starts_with(c("PAQ_"))),.data = data.PAQ))
+skew.kurt.PAQ=describe(x = select(data.PAQ, starts_with(c("PAQ_"))))
+
+# selecting ITC item-total correlation
+ITC=round(ITC.PAQ$item.stats$r.cor,digits = 2)
+# selecting skewness
+Skewness=round(skew.kurt.PAQ$skew,digits = 2)
+# selecting kurtosis
+kurtosis=round(skew.kurt.PAQ$kurtosis, digits = 2)
+
+iter.cor.teq.fin.data=corx(select(data.PAQ,(starts_with(c("PAQ_")))), 
+                           method = "spearman", triangle = "lower", describe = c(M = mean, SD = sd),
+                           stars = c(0.05, 0.01, 0.001),note = "M = mean, SD = standard devation")
+
+Supplementary_table_1 <- iter.cor.teq.fin.data$apa %>% 
+  as_tibble(rownames = "Items") %>% 
+  mutate(ITC = ITC,
+         Skewness = Skewness,
+         kurtosis = kurtosis) %>% 
+  flextable::flextable() %>%
+  flextable::footnote(i = 1, j = 1:2,
+                      value = flextable::as_paragraph(( c("SD = standard deviation, M = mean, 
+                                                          ITC = Item-total correlation, * p < 0.05; ** p < 0.01; *** p < 0.001"))),
+                      ref_symbols = "") %>%
+  flextable::set_caption(c("The PAQ item statistic and their item intercorrelations")) %>%
+  flextable::width(width = 1.5) %>%
+  flextable::font(fontname = "Times New Roman", part = "all")
+```
+
+```{r creating word document from correlation table, include=FALSE}
+# ................................... the function below can be run when all tables are created
+# setting page parameters
+sect_properties <- prop_section(
+  page_size = page_size(orient = "landscape",
+    width = 35, height = 15),
+  type = "continuous",
+  page_margins = page_mar())
+
+flextable::save_as_docx(Supplementary_table_1,
+                        path = "Supplementary_materials/Supplementary_table_1.docx", pr_section = sect_properties)
 ```
 
 \newpage
@@ -802,6 +921,101 @@ PAQ.rel.abs=ufs::scaleStructure(select(ends_with(c("PAQ_6", "PAQ_8", "PAQ_9")), 
 # https://osf.io/w7gb2?view_only=2569e9fdc74844c99e717f70c4e62d2d
 # https://www.researchgate.net/publication/360997533_Measurement_Invariance_of_the_Short_Dark_Tetrad_Across_Cultures_and_Genders
 # https://osf.io/kc9jx/?view_only=2569e9fdc74844c99e717f70c4e62d2d
+
+## Item-specific discrimination parameter ----
+
+N_DIF_2p.mod <- mirt.model("PAQ_= 1 - 4")
+fit_N_DIF_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))),
+                    model = N_DIF_2p.mod,
+                    itemtype = "gpcm",
+                    SE = TRUE)
+
+
+pokus.mod = "N_DIF =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20"
+pok.mod.sem <- cfa(pokus.mod, data = select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))), estimator = "MLR")
+summary(pok.mod.sem)
+modificationindices(pok.mod.sem)
+
+
+plot(fit_N_DIF_2p, type = "trace",theta_lim = c(-3,3)) 
+
+for (i in 1:fit_N_DIF_2p@Data$nitems) {
+ps=itemplot(fit_N_DIF_2p, i, type = "infoSE",theta_lim = c(-3,3))
+print(ps)
+}
+
+coef(fit_N_DIF_2p, IRTpars = TRUE, printSE = TRUE)
+
+
+
+# Check model fit and assumptions
+# Overall fit
+M2(fit_N_DIF_2p, type = "M2*")
+M2(fit_N_DIF_2p, type = "C2")
+#' M2(14) = 69.51, p < .001, RMSEA = .08 [.06, .10], SRMSR = .06, CFI = .93
+# We used C2 instead of M2* due to lack of degrees of freedom.
+
+# Local independence
+mirt::residuals(fit_N_DIF_2p, type = "Q3")
+#r>0.2 suggest dependance (https://ir.nctu.edu.tw/bitstream/11536/21112/1/000314336300022.pdf)
+mirt::residuals(fit_N_DIF_2p, type = "LD", df.p = T)
+
+# Comparison of model fits
+anova(fit_SD4M_1p, fit_SD4M_2p) # suggests superiority of the 2-parameter model
+
+# Plot of category probability functions for each item
+p1_M_CP <- itemplot(fit_SD4M_2p, 1, par.settings = standard.theme(color = FALSE))
+p2_M_CP <- itemplot(fit_SD4M_2p, 2, par.settings = standard.theme(color = FALSE))
+p3_M_CP <- itemplot(fit_SD4M_2p, 3, par.settings = standard.theme(color = FALSE))
+p4_M_CP <- itemplot(fit_SD4M_2p, 4, par.settings = standard.theme(color = FALSE))
+p5_M_CP <- itemplot(fit_SD4M_2p, 5, par.settings = standard.theme(color = FALSE))
+p6_M_CP <- itemplot(fit_SD4M_2p, 6, par.settings = standard.theme(color = FALSE))
+p7_M_CP <- itemplot(fit_SD4M_2p, 7, par.settings = standard.theme(color = FALSE))
+
+SD4M_2p_cat_prob <- c(
+  Item1 = p1_M_CP, Item2 = p2_M_CP, Item3 = p3_M_CP, Item4 = p4_M_CP,
+  Item5 = p5_M_CP, Item6 = p6_M_CP, Item7 = p7_M_CP, layout = c(2, 4))
+update(SD4M_2p_cat_prob, main = "Category Probability Functions (SD4-Machiavellianism)")
+
+# Plot item information and standard errors
+
+p1_M_SE <- itemplot(fit_SD4M_2p, 1, type = "infoSE", par.settings = standard.theme(color = FALSE))
+p2_M_SE <- itemplot(fit_SD4M_2p, 2, type = "infoSE", par.settings = standard.theme(color = FALSE))
+p3_M_SE <- itemplot(fit_SD4M_2p, 3, type = "infoSE", par.settings = standard.theme(color = FALSE))
+p4_M_SE <- itemplot(fit_SD4M_2p, 4, type = "infoSE", par.settings = standard.theme(color = FALSE))
+p5_M_SE <- itemplot(fit_SD4M_2p, 5, type = "infoSE", par.settings = standard.theme(color = FALSE))
+p6_M_SE <- itemplot(fit_SD4M_2p, 6, type = "infoSE", par.settings = standard.theme(color = FALSE))
+p7_M_SE <- itemplot(fit_SD4M_2p, 7, type = "infoSE", par.settings = standard.theme(color = FALSE))
+
+SD4M_2p_itinf <- c(Item1 = p1_M_SE, Item2 = p2_M_SE, Item3 = p3_M_SE,
+                   Item4 = p4_M_SE, Item5 = p5_M_SE, Item6 = p6_M_SE,
+                   Item7 = p7_M_SE, layout = c(2, 4))
+update(SD4M_2p_itinf, main = "Item Information and Standard Errors per Item (SD4-Machiavellianism)")
+
+update(plot(fit_SD4M_2p, type = "infoSE"),
+       main = "Test Information and Standard Errors for Entire Scale (SD4-Machiavellianism)")
+
+# Plot Reliability Function
+update(plot(fit_SD4M_2p, type = "rxx", main = "Reliability Function (SD4-Machiavellianism)"))
+
+# Expected Total Score Against Latent Trait
+update(plot(fit_SD4M_2p, type = "score",
+            main = "Expected Total Score (SD4-Machiavellianism)"))
+
+# Narcissism ----
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # create IRT model
 mod1 <- (mirt(data = data.PAQ %>%  dplyr::select(starts_with("PAQ_")) %>%
@@ -931,74 +1145,6 @@ plot(mod1, type='infotrace', which.item = c(1,2,3),
 # plot of scale information function and conditional standard errors
 plot(mod1, type = 'info', theta_lim = c(-3, 3), main="")
 ```
-
-
-
-## Item statistic
-
-```{r item statistic table, message=FALSE, warning=FALSE, include=FALSE}
-# there is need to drop NAs before calculation of polychoric correlations (i.e. for extraction of p-values to poly correlations) but in order to make results of previous code compatible, there is need to do this in the procedures above
-data.no.na = data %>% 
-  filter(!is.na(PAQ))
-
-# item statistic calculation
-ITC.PAQ=psych::alpha(x = select((starts_with(c("PAQ_1", "PAQ_2","PAQ_3","PAQ_4",
-                                              "PAQ_5", "PAQ_6", "PAQ_7", "PAQ_8",
-                                              "PAQ_9"))),.data = data.no.na))
-skew.kurt.PAQ=describe(x = select(data.no.na, starts_with(c("PAQ_1", "PAQ_2","PAQ_3","PAQ_4",
-                                              "PAQ_5", "PAQ_6", "PAQ_7", "PAQ_8",
-                                              "PAQ_9"))))
-
-# calculating polychoric correlations 
-PAQ.cz.polych = polychoric(select((starts_with(c("PAQ_1", "PAQ_2","PAQ_3","PAQ_4",
-                                              "PAQ_5", "PAQ_6", "PAQ_7", "PAQ_8",
-                                              "PAQ_9"))), .data = data.no.na), smooth = T) # polychoric correlation procedure
-PAQ.cz.polych$rho[upper.tri(PAQ.cz.polych$rho)] <- NA # replacing the same values in matrix with na
-
-# extract p values to poly correlations 
-library(correlation)
-library(gtools)
-p.val.polych=cor_to_p(cor(select(starts_with(c("PAQ_1", "PAQ_2","PAQ_3","PAQ_4",
-                                              "PAQ_5", "PAQ_6", "PAQ_7", "PAQ_8",
-                                              "PAQ_9")),.data = data.no.na)), n = nrow(data.no.na),method = "polychoric")$p
-
-# p-values to stars
-stars.to.cor = p.val.polych %>% stars.pval()
-# two digits 
-PAQ.cz.polych$rho = PAQ.cz.polych$rho %>% round(digits = 2) 
-# paste p-values
-poly.mat.star <- matrix(paste(PAQ.cz.polych$rho, stars.to.cor, sep=""), ncol=ncol(p.val.polych)) 
-# adding colnames to poly cor table
-rownames(poly.mat.star) <- colnames(p.val.polych) 
-# pasting colnames and rownames to cor table
-colnames(poly.mat.star) <- paste(colnames(p.val.polych), "", sep="") 
-# remove upper triangular and 1 diagonal
-poly.mat.star[upper.tri(poly.mat.star, diag = FALSE)] <- "" 
-# adding 1 on the diagonal
-poly.mat.star[upper.tri(poly.mat.star, diag = FALSE)] <- "" 
-# removing stars from 1 at the diagonal
-diag(poly.mat.star)=str_replace_all(diag(poly.mat.star), "[:punct:]", replacement = "")
-
-# selecting mean,
-M=round(ITC.PAQ$item.stats$mean,digits = 2)
-# selecting SD
-SD=round(ITC.PAQ$item.stats$sd,digits = 2)
-# selecting ITC item-total correlation
-ITC=round(ITC.PAQ$item.stats$r.cor,digits = 2)
-# selecting skewness
-Skewness=round(skew.kurt.PAQ$skew,digits = 2)
-# selecting kurtosis
-kurtosis=round(skew.kurt.PAQ$kurtosis, digits = 2)
-
-# combine all
-PAQ.items.des=cbind(poly.mat.star,M,SD,ITC,Skewness,kurtosis) 
-PAQ.items.des = PAQ.items.des %>% 
-  as_tibble() %>% 
-  mutate("M(SD)" = paste0("",M," (",SD,")")) %>% 
-  select(!c("M","SD"))
-```
-
-  Internal consistency of the PAQ total score was excellent: Cronbach's $\alpha$ = `r round(PAQ.rel.tot$output$cronbach.alpha,digits=2)` 95% CI[`r round(PAQ.rel.tot$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(PAQ.rel.tot$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel.tot$output$omega.psych, digits=2 )` 95% CI[`r round(PAQ.rel.tot$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(PAQ.rel.tot$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. When assessing the internal consistency of the PAQ subcales, the highest values yielded Dedication subscale: Cronbach's $\alpha$ = `r round(PAQ.rel.ded$output$cronbach.alpha,digits=2)` 95% CI[`r round(PAQ.rel.ded$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(PAQ.rel.ded$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel.ded$output$omega.psych, digits=2 )` 95% CI[`r round(PAQ.rel.ded$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(PAQ.rel.ded$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`] followed by the Vigor subscale: Cronbach's $\alpha$ = `r round(PAQ.rel.vig$output$cronbach.alpha,digits=2)` 95% CI[`r round(PAQ.rel.vig$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(PAQ.rel.vig$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel.vig$output$omega.psych, digits=2 )` 95% CI[`r round(PAQ.rel.vig$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(PAQ.rel.vig$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. The lowest internal consistency was observed in the Absorption factor: Cronbach's $\alpha$ = `r round(PAQ.rel.abs$output$cronbach.alpha,digits=2)` 95% CI[`r round(PAQ.rel.abs$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(PAQ.rel.abs$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel.abs$output$omega.psych, digits=2 )` 95% CI[`r round(PAQ.rel.abs$intermediate[["omega.ordinal.ci"]]$ci.lower, digits = 2)` - `r round(PAQ.rel.abs$intermediate[["omega.ordinal.ci"]]$ci.upper, digits = 2)`]. The Table 3 illustrates statistics of PAQ items. In general, correlations between these items and item-total correlations were high. The lowest item-total correlation had item 9.    
 
 ```{r echo=FALSE}
 # creating table 
