@@ -1567,6 +1567,123 @@ dev.off()
 #........................
 ```
 
+```{r iterm-response theory PAQ_TOTAL, include=FALSE}
+#..............................................................................................................................
+# PAQ_TOTAL
+#..............................................................................................................................
+#...............................................
+# Fixed a1 parameter
+#...............................................
+#..............................................
+PAQ_TOTAL_1p.mod <- mirt.model("PAQ_= 1 - 8
+                           CONSTRAIN = (1-8, a1)")
+fit_PAQ_TOTAL_1p <- mirt(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))),
+                     model = PAQ_TOTAL_1p.mod,
+                     SE = TRUE)
+
+# check model assumptions
+#................................................................................................................................
+## Unidimensionality
+#................................................................................................................................
+fa.parallel(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))), plot = F) # unidimensionality is supported
+#................................................................................................................................
+## Local independence
+#................................................................................................................................
+# Based on recommendation of Marais (2013):
+t(mirt::residuals(fit_PAQ_TOTAL_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_PAQ_TOTAL_1p, type = "Q3")))] %>%
+  mean() %>%
+  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence.
+
+#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.
+
+# however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is.
+
+mirt::residuals(fit_PAQ_TOTAL_1p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here.
+#................................................................................................................................
+# Monotonicity
+#................................................................................................................................
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+#................................................................................................................................
+# Exploration of the results
+#.....................................
+summary(fit_PAQ_TOTAL_1p)
+coef(fit_PAQ_TOTAL_1p, IRTpars = TRUE, printSE = TRUE)
+# model fit
+M2(fit_PAQ_TOTAL_1p, type = "M2*")
+M2(fit_PAQ_TOTAL_1p, type = "C2")
+#................................................................................................................................
+#...............................................
+# Released a1 parameter
+#...............................................
+#..............................................
+PAQ_TOTAL_2p.mod <- mirt.model("PAQ_= 1 - 4")
+fit_PAQ_TOTAL_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))),
+                     model = PAQ_TOTAL_2p.mod,
+                     SE = TRUE)
+
+# Exploration of the results
+#.....................................
+summary(fit_PAQ_TOTAL_2p)
+coef(fit_PAQ_TOTAL_2p, IRTpars = TRUE, printSE = TRUE) # PAQ_14 = highest a parameter (3.831)
+# model fit
+M2(fit_PAQ_TOTAL_2p, type = "M2*")
+M2(fit_PAQ_TOTAL_2p, type = "C2")
+#................................................................................................................................
+# Model comparison
+#................................................................................................................................
+# Comparison of model fits
+mirt::anova(fit_PAQ_TOTAL_1p, fit_PAQ_TOTAL_2p) # suggests superiority of the 2-parameter model
+#............................................................................................
+#............................................................................................
+#Ploting the results
+#............................................................................................
+#............................................................................................
+
+# trace lines:
+
+# for each item individually
+# for (i in 1:fit_PAQ_TOTAL_2p@Data$nitems) {
+# ps=itemplot(fit_PAQ_TOTAL_2p, i, type = "trace",theta_lim = c(-3,3))
+# print(ps)
+# }
+
+## information about probability of response categories in  an individual items
+PAQ_TOTAL_IPF_plot=plot(fit_PAQ_TOTAL_2p, type = "trace",theta_lim = c(-3,3))
+PAQ_TOTAL_IPF_plot
+
+# saving trace lines (item probability functions) of items from the PAQ_TOTAL subscale
+dir.create("./IRT_plots/PAQ_TOTAL",recursive = T)
+PAQ_TOTAL_IPF_plot=plot(fit_PAQ_TOTAL_2p, type = "trace",theta_lim = c(-3,3))
+png("./IRT_plots/PAQ_TOTAL/PAQ_TOTAL_IPF_plot.png", width = 1024, height = 768)
+print(PAQ_TOTAL_IPF_plot)
+dev.off()
+#..................................
+# test information and standard error
+#................................
+
+# for each item individually
+# for (i in 1:fit_PAQ_TOTAL_2p@Data$nitems) {
+# ps=itemplot(fit_PAQ_TOTAL_2p, i, type = "infoSE",theta_lim = c(-3,3))
+# print(ps)
+# }
+
+## information provided by the PAQ_TOTAL subscale and standard error
+PAQ_TOTAL_TI_plot=plot(fit_PAQ_TOTAL_2p, type = "infoSE",theta_lim = c(-3,3))
+PAQ_TOTAL_TI_plot
+
+# saving test information of the PAQ_TOTAL subscale
+PAQ_TOTAL_TI_plot=plot(fit_PAQ_TOTAL_2p, type = "infoSE",theta_lim = c(-3,3))
+png("./IRT_plots/PAQ_TOTAL/PAQ_TOTAL_TI_plot.png", width = 1024, height = 768)
+print(PAQ_TOTAL_TI_plot)
+dev.off()
+#............................................................................................
+# ploting reliablity
+# plot(fit_PAQ_TOTAL_2p, type = 'rxx', theta_lim = c(-3, 3),
+#      main="" )
+#............................................................................................
+#........................
+```
+
 ## Item Response Theory results
   Discrimination of the KMSSm items was overall high, with highest value in the item 1 (Table 3). In terms of difficulty parameters, KMSSm items generally covered space of latent trait ranging approximately form - 2 SD from the middle of $\theta$ up to + 0.5 (Table 3). Suggesting more coverage of underlying construct in people with generally lower degree of satisfaction in partnership. Item information function plot suggested that the item 1 assessed the satisfaction in relationship with the highest precision. On contrary, item 2 was least informative (Figure 3). Scale information function suggested that the scale as a whole provides the most information in individuals with below average relationship satisfaction. In individuals with higher degree of marital satisfaction, the scale provides the least information (Figure 4). 
   

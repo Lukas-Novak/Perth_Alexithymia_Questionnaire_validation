@@ -161,7 +161,8 @@ Start-Sleep -Seconds 20
 # -WindowStyle Minimized
 
 Write-Host "Pulling the last published image"
-docker pull lukasjirinovak/paqvalidation:latest  -Wait
+docker pull lukasjirinovak/paqvalidation:latest
+Start-Sleep -Seconds 10
 
 Write-Host "Local server"
 Start-Process http://localhost:8787
