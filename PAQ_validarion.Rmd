@@ -935,7 +935,10 @@ pokus.mod = "N_DIF =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20"
 pok.mod.sem <- cfa(pokus.mod, data = select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))), estimator = "MLR")
 summary(pok.mod.sem)
 modificationindices(pok.mod.sem)
+resid(pok.mod.sem, "cor")
 
+ds <- fa(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))),nfactors = 4,fm = "ml")
+plot(ds$values,type = "b")
 
 plot(fit_N_DIF_2p, type = "trace",theta_lim = c(-3,3)) 
 
@@ -955,10 +958,76 @@ M2(fit_N_DIF_2p, type = "C2")
 #' M2(14) = 69.51, p < .001, RMSEA = .08 [.06, .10], SRMSR = .06, CFI = .93
 # We used C2 instead of M2* due to lack of degrees of freedom.
 
+
+# Assumptions of IRT can be fond here: https://doi.org/10.1186/s40359-021-00609-3
+
+
+##############################################################.
+#Inspection of local independence
+###############################################################.
+# Local 
+
+# - it is essential to inspect local independence as it strongly affects the results (Monseur et al., 2011, Reise & Revicki, 2015)
+# - it can be diagnosed in polytomous items via various ways: 
+#    1) examination of residual correlation matrix produced by the single factor CFA: "High residual
+#     correlations (greater than 0.2) are flagged and considered for possible local dependence (Reise &       Revicki 2015, p. 346)." For more references supporting this approach see Vindbjerg et al., (2021)
+# - via inspection of modification indices - see Reise & Revicki, 2015, p. 346
+# - IRT-based tests of local dependence can be used e.g. Yen’s (1984) Q3 statistic (Reise & Revicki,         2015). 
+#    - it is quite problematic to determine a single cut-off for Q3 statistic for local independance
+#    - this cut-off depends on a number of factors (Christensen et al., 2019) such as sample size etc (http://publicifsv.sund.ku.dk/~kach/Q3/critical_values_Yens_Q3.html)
+#    - despite this simulation study (Christensen et al., 2017) recommended the following:
+#     "critical value appears to be reasonably stable around a value of 0.2 above the average 
+#     correlation. Within the parameter ranges that were tested, any residual correlation >0.2 above  
+#      the average correlation would appear to indicate LD, and any residual correlation of independent #      items at a value >0.3 above the average would seem unlikely (p. 192)."
+#    - It is critical to note that one of the most gold standard approaches seems to be recommendation #      the Marais (2013), who suggest to relate residual correlations between pair of items to mean 
+#      residual correlations. Put simply, by subtracting  the mean from each residual correlation 
+#      before it is assessed see Vindbjerg et al., (2021).  
+
+#  - Chen and Thissen Local dependency text: LD x2 statistic see more details in Zarate et al., (2021)
+#    - "As the reported values are standardized X2 s, item pairs with values larger than 3.0 may need 
+#       to be examined further for possible local dependence              
+#       (https://www.vpgcentral.com/wp-content/uploads/2015/07/flexMIRTUserManual3.0.pdf)
+#     - Example from an article: "The assumption of local independency, was tested by means of the LD #       X2 statistic (Chen and Thissen 1997). Standardized X2 values
+#       above 10 indicate violation of the local independency assumption" (Harmsen et al., 2019, p.7)
+
+
+
+# Solutions:
+# - when local independance assumption is not met, it is possible to use non-parametric IRT models (Dirlik, 2019) which are not that much strict with respect to local independence. It is implemented in R programming environement in the R package mudfold (Balafas & Krijnen, 2020) for binary data.
+# - removing problematic items (Reise & Revicki, 2015)
+
+
+# References:
+# Monseur, C., Baye, A., Lafontaine, D., & Quittre, V. (2011). PISA test format assessment and the local independence assumption. IERI Monographs Series. Issues and Methodologies in Large-Scale assessments., 4. https://orbi.uliege.be/handle/2268/103137
+# Balafas, S. E., Krijnen, W. P., Post, W. J., & Wit, E. C. (2020). mudfold: An R Package for Nonparametric IRT Modelling of Unfolding Processes. The R Journal, 12(1), 49-75.
+# Dirlik, E. M. (2019). The Comparison of Item Parameters Estimated from Parametric and Nonparametric Item Response Theory Models in Case of the Violance of Local Independence Assumption. International Journal of Progressive Education, 15(4), 229-240.
+# Reise, S. P., & Revicki, D. A. (Eds.). (2015). Handbook of item response theory modeling: Applications to typical performance assessment. Routledge/Taylor & Francis Group.
+# Christensen, K. B., Makransky, G., & Horton, M. (2017). Critical values for Yen’s Q 3: Identification of local dependence in the Rasch model using residual correlations. Applied psychological measurement, 41(3), 178-194.
+# Zarate, D., Marmara, J., Potoczny, C., Hosking, W., & Stavropoulos, V. (2021). Body Appreciation Scale (BAS-2): measurement invariance across genders and item response theory examination. BMC psychology, 9(1), 1-15.
+# Marais, I. (2013). Local dependence. Rasch models in health, 111-130. https://doi.org/10.1002/9781118574454.ch7
+# Harmsen, R., Helms-Lorenz, M., Maulana, R., van Veen, K., & van Veldhoven, M. (2019). Measuring general and specific stress causes and stress responses among beginning secondary school teachers in the Netherlands. International Journal of Research & Method in Education, 42(1), 91-108.
+
+
+
+
+
 # Local independence
 mirt::residuals(fit_N_DIF_2p, type = "Q3")
-#r>0.2 suggest dependance (https://ir.nctu.edu.tw/bitstream/11536/21112/1/000314336300022.pdf)
+
+t(mirt::residuals(fit_N_DIF_2p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_N_DIF_2p, type = "Q3")))] %>% mean() %>% round(digits = 2)
+
+# there seems to be problems with colal dependace with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be localy independant.  
+
+# however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". Moreover, when more accurate local dependence diagnostic method is used (i.e. x2 - f Chen and Thissen, 1997), values are ok. 
+
 mirt::residuals(fit_N_DIF_2p, type = "LD", df.p = T)
+
+
+
+
+
+
+
 
 # Comparison of model fits
 anova(fit_SD4M_1p, fit_SD4M_2p) # suggests superiority of the 2-parameter model
