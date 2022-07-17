@@ -440,7 +440,7 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 
 ### Item Response Theory approach  
 
-  Item Response Theory (IRT) approach was used to explore psychometric characteristics of the PAQ. Specifically, polytomous Graded Response IRT Model was used. In this model, two parameters of an item are estimated: a) discrimination/slope ($\alpha$) and b) difficulty ($\beta$). When difficulty parameter is hold constant, items having high slope parameters discriminates participants better in their latent trait ($\theta$) [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter > 2 is considered as best, 1 > as good and > 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines how well an item matches degrees of latent trait being studied [@Reeve_Fayers_2005]. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore performance of the PAQ subscales. The Broyden–Fletcher–Goldfarb–Shanno (BFGS) algorithm algorithm was used to estimate IRT model.       
+  Item Response Theory (IRT) approach was used to explore psychometric characteristics of the PAQ. Assumptions of the IRT such as local independence and monotonicity were explored using LD x2 statistic (Chen and Thissen 1997 https://doi.org/10.2307/1165285) and via function developed by Van der Ark (2007 https://www.jstatsoft.org/article/view/v020i11). The Generalized Partial Credit IRT Model was used. In this model, two parameters of an item are estimated: a) discrimination/slope ($\alpha$) and b) difficulty ($\beta$). When difficulty parameter is hold constant, items having high slope parameters discriminates participants better in their latent trait ($\theta$) [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter > 2 is considered as best, 1 > as good and > 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines how well an item matches degrees of latent trait being studied [@Reeve_Fayers_2005]. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore performance of the PAQ subscales. The Broyden–Fletcher–Goldfarb–Shanno (BFGS) algorithm algorithm was used to estimate IRT model.       
   
 ### Convergent and divergent validity
 
@@ -894,74 +894,7 @@ flextable::save_as_docx(Supplementary_table_1,
 
 \newpage
 
-```{r iterm-response theory, include=FALSE}
-#[§§§§§§§§§§§§§§§§§§§§§§§§§§§§
-# Technical info    
-#[§§§§§§§§§§§§§§§§§§§§§§§§§§§§
-
-#[############################################################x
-# the link below ilustrates basics of the IRT for graded responses (scales): 
-# https://bookdown.org/bean_jerry/using_r_for_social_work_research/item-response-theory.html
-#[############################################################x
-
-#[############################################################x
-# the link below depicts more advanced info about IRT and focused on IRT approach to reliable change index important in clinical research - it also consists of mathematical formulas of IRT models in tex format: 
-# https://osf.io/x3gn7/
-#[############################################################x
-
-#[############################################################x
-# under this link, there can be found manual to the graphical representation of the "mirt" objects
-# https://rdrr.io/cran/mirt/man/plot-method.html
-#[############################################################x
-#[#############################################################################################################################x
-
-
-# mirt example
-
-# https://osf.io/w7gb2?view_only=2569e9fdc74844c99e717f70c4e62d2d
-# https://www.researchgate.net/publication/360997533_Measurement_Invariance_of_the_Short_Dark_Tetrad_Across_Cultures_and_Genders
-# https://osf.io/kc9jx/?view_only=2569e9fdc74844c99e717f70c4e62d2d
-
-## Item-specific discrimination parameter ----
-
-N_DIF_2p.mod <- mirt.model("PAQ_= 1 - 4")
-fit_N_DIF_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))),
-                    model = N_DIF_2p.mod,
-                    itemtype = "gpcm",
-                    SE = TRUE)
-
-
-pokus.mod = "N_DIF =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20"
-pok.mod.sem <- cfa(pokus.mod, data = select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))), estimator = "MLR")
-summary(pok.mod.sem)
-modificationindices(pok.mod.sem)
-resid(pok.mod.sem, "cor")
-
-ds <- fa(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))),nfactors = 4,fm = "ml")
-plot(ds$values,type = "b")
-
-plot(fit_N_DIF_2p, type = "trace",theta_lim = c(-3,3)) 
-
-for (i in 1:fit_N_DIF_2p@Data$nitems) {
-ps=itemplot(fit_N_DIF_2p, i, type = "infoSE",theta_lim = c(-3,3))
-print(ps)
-}
-
-coef(fit_N_DIF_2p, IRTpars = TRUE, printSE = TRUE)
-
-
-
-# Check model fit and assumptions
-# Overall fit
-M2(fit_N_DIF_2p, type = "M2*")
-M2(fit_N_DIF_2p, type = "C2")
-#' M2(14) = 69.51, p < .001, RMSEA = .08 [.06, .10], SRMSR = .06, CFI = .93
-# We used C2 instead of M2* due to lack of degrees of freedom.
-
-
-# Assumptions of IRT can be fond here: https://doi.org/10.1186/s40359-021-00609-3
-
-
+```{r few words about local independance, eval=FALSE, include=FALSE}
 ##############################################################.
 #Inspection of local independence
 ###############################################################.
@@ -987,7 +920,8 @@ M2(fit_N_DIF_2p, type = "C2")
 #    - "As the reported values are standardized X2 s, item pairs with values larger than 3.0 may need 
 #       to be examined further for possible local dependence              
 #       (https://www.vpgcentral.com/wp-content/uploads/2015/07/flexMIRTUserManual3.0.pdf)
-#     - Example from an article: "The assumption of local independency, was tested by means of the LD #       X2 statistic (Chen and Thissen 1997). Standardized X2 values
+#     - Example from an article: "The assumption of local independency, was tested by means of the LD 
+#       X2 statistic (Chen and Thissen 1997). Standardized X2 values
 #       above 10 indicate violation of the local independency assumption" (Harmsen et al., 2019, p.7)
 
 
@@ -1006,142 +940,280 @@ M2(fit_N_DIF_2p, type = "C2")
 # Zarate, D., Marmara, J., Potoczny, C., Hosking, W., & Stavropoulos, V. (2021). Body Appreciation Scale (BAS-2): measurement invariance across genders and item response theory examination. BMC psychology, 9(1), 1-15.
 # Marais, I. (2013). Local dependence. Rasch models in health, 111-130. https://doi.org/10.1002/9781118574454.ch7
 # Harmsen, R., Helms-Lorenz, M., Maulana, R., van Veen, K., & van Veldhoven, M. (2019). Measuring general and specific stress causes and stress responses among beginning secondary school teachers in the Netherlands. International Journal of Research & Method in Education, 42(1), 91-108.
+```
 
+```{r iterm-response theory N_DIF, include=FALSE}
+#[§§§§§§§§§§§§§§§§§§§§§§§§§§§§
+# Technical info    
+#[§§§§§§§§§§§§§§§§§§§§§§§§§§§§
 
+#[############################################################x
+# the link below ilustrates basics of the IRT for graded responses (scales): 
+# https://bookdown.org/bean_jerry/using_r_for_social_work_research/item-response-theory.html
+#[############################################################x
 
+#[############################################################x
+# the link below depicts more advanced info about IRT and focused on IRT approach to reliable change index important in clinical research - it also consists of mathematical formulas of IRT models in tex format: 
+# https://osf.io/x3gn7/
+#[############################################################x
 
+#[############################################################x
+# under this link, there can be found manual to the graphical representation of the "mirt" objects
+# https://rdrr.io/cran/mirt/man/plot-method.html
+#[############################################################x
+#[#############################################################################################################################x
 
-# Local independence
-mirt::residuals(fit_N_DIF_2p, type = "Q3")
+#[############################################################x
+# example of IRT modelling with polytomous items
+# https://osf.io/w7gb2?view_only=2569e9fdc74844c99e717f70c4e62d2d
+#[############################################################x
+#[#############################################################################################################################x
+# Assumptions of IRT can be fond here: https://doi.org/10.1186/s40359-021-00609-3 and also here: https://doi.org/10.1007%2Fs40271-013-0041-0
+#..............................................................................................................................
+# N_DIF
+#..............................................................................................................................
+#...............................................
+# Fixed a1 parameter
+#...............................................
+#..............................................
+N_DIF_1p.mod <- mirt.model("PAQ_= 1 - 4
+                           CONSTRAIN = (1-4, a1)")
+fit_N_DIF_1p <- mirt(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))),
+                    model = N_DIF_1p.mod,
+                    SE = TRUE)
 
-t(mirt::residuals(fit_N_DIF_2p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_N_DIF_2p, type = "Q3")))] %>% mean() %>% round(digits = 2)
+# check model assumptions
+#................................................................................................................................
+## Unidimensionality
+#................................................................................................................................
+fa.parallel(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))), plot = F) # unidimensionality is supported
+#................................................................................................................................
+## Local independence
+#................................................................................................................................
+# Based on recommendation of Marais (2013):
+t(mirt::residuals(fit_N_DIF_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_N_DIF_1p, type = "Q3")))] %>%
+  mean() %>%
+  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence. 
 
-# there seems to be problems with colal dependace with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be localy independant.  
+#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.  
 
-# however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". Moreover, when more accurate local dependence diagnostic method is used (i.e. x2 - f Chen and Thissen, 1997), values are ok. 
+# however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is. 
 
-mirt::residuals(fit_N_DIF_2p, type = "LD", df.p = T)
+mirt::residuals(fit_N_DIF_1p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here. 
+#................................................................................................................................
+# Monotonicity
+#................................................................................................................................
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+#................................................................................................................................
+# Exploration of the results
+#.....................................
+summary(fit_N_DIF_1p)
+coef(fit_N_DIF_1p, IRTpars = TRUE, printSE = TRUE) 
+# model fit
+M2(fit_N_DIF_1p, type = "M2*")
+M2(fit_N_DIF_1p, type = "C2")
+#................................................................................................................................
+#...............................................
+# Released a1 parameter
+#...............................................
+#..............................................
+N_DIF_2p.mod <- mirt.model("PAQ_= 1 - 4")
+fit_N_DIF_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))),
+                     model = N_DIF_2p.mod,
+                     SE = TRUE)
 
-
-
-
-
-
-
-
+# Exploration of the results
+#.....................................
+summary(fit_N_DIF_2p)
+coef(fit_N_DIF_2p, IRTpars = TRUE, printSE = TRUE) # PAQ_14 = highest a parameter (3.831)
+# model fit
+M2(fit_N_DIF_2p, type = "M2*")
+M2(fit_N_DIF_2p, type = "C2")
+#................................................................................................................................
+# Model comparison
+#................................................................................................................................
 # Comparison of model fits
-anova(fit_SD4M_1p, fit_SD4M_2p) # suggests superiority of the 2-parameter model
+mirt::anova(fit_N_DIF_1p, fit_N_DIF_2p) # suggests superiority of the 2-parameter model
+#............................................................................................
+#............................................................................................
+#Ploting the results
+#............................................................................................
+#............................................................................................
 
-# Plot of category probability functions for each item
-p1_M_CP <- itemplot(fit_SD4M_2p, 1, par.settings = standard.theme(color = FALSE))
-p2_M_CP <- itemplot(fit_SD4M_2p, 2, par.settings = standard.theme(color = FALSE))
-p3_M_CP <- itemplot(fit_SD4M_2p, 3, par.settings = standard.theme(color = FALSE))
-p4_M_CP <- itemplot(fit_SD4M_2p, 4, par.settings = standard.theme(color = FALSE))
-p5_M_CP <- itemplot(fit_SD4M_2p, 5, par.settings = standard.theme(color = FALSE))
-p6_M_CP <- itemplot(fit_SD4M_2p, 6, par.settings = standard.theme(color = FALSE))
-p7_M_CP <- itemplot(fit_SD4M_2p, 7, par.settings = standard.theme(color = FALSE))
+# trace lines:
 
-SD4M_2p_cat_prob <- c(
-  Item1 = p1_M_CP, Item2 = p2_M_CP, Item3 = p3_M_CP, Item4 = p4_M_CP,
-  Item5 = p5_M_CP, Item6 = p6_M_CP, Item7 = p7_M_CP, layout = c(2, 4))
-update(SD4M_2p_cat_prob, main = "Category Probability Functions (SD4-Machiavellianism)")
+# for each item individually 
+# for (i in 1:fit_N_DIF_2p@Data$nitems) {
+# ps=itemplot(fit_N_DIF_2p, i, type = "trace",theta_lim = c(-3,3))
+# print(ps)
+# }
 
-# Plot item information and standard errors
-
-p1_M_SE <- itemplot(fit_SD4M_2p, 1, type = "infoSE", par.settings = standard.theme(color = FALSE))
-p2_M_SE <- itemplot(fit_SD4M_2p, 2, type = "infoSE", par.settings = standard.theme(color = FALSE))
-p3_M_SE <- itemplot(fit_SD4M_2p, 3, type = "infoSE", par.settings = standard.theme(color = FALSE))
-p4_M_SE <- itemplot(fit_SD4M_2p, 4, type = "infoSE", par.settings = standard.theme(color = FALSE))
-p5_M_SE <- itemplot(fit_SD4M_2p, 5, type = "infoSE", par.settings = standard.theme(color = FALSE))
-p6_M_SE <- itemplot(fit_SD4M_2p, 6, type = "infoSE", par.settings = standard.theme(color = FALSE))
-p7_M_SE <- itemplot(fit_SD4M_2p, 7, type = "infoSE", par.settings = standard.theme(color = FALSE))
-
-SD4M_2p_itinf <- c(Item1 = p1_M_SE, Item2 = p2_M_SE, Item3 = p3_M_SE,
-                   Item4 = p4_M_SE, Item5 = p5_M_SE, Item6 = p6_M_SE,
-                   Item7 = p7_M_SE, layout = c(2, 4))
-update(SD4M_2p_itinf, main = "Item Information and Standard Errors per Item (SD4-Machiavellianism)")
-
-update(plot(fit_SD4M_2p, type = "infoSE"),
-       main = "Test Information and Standard Errors for Entire Scale (SD4-Machiavellianism)")
-
-# Plot Reliability Function
-update(plot(fit_SD4M_2p, type = "rxx", main = "Reliability Function (SD4-Machiavellianism)"))
-
-# Expected Total Score Against Latent Trait
-update(plot(fit_SD4M_2p, type = "score",
-            main = "Expected Total Score (SD4-Machiavellianism)"))
-
-# Narcissism ----
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# create IRT model
-mod1 <- (mirt(data = data.PAQ %>%  dplyr::select(starts_with("PAQ_")) %>%
-                drop_na(), 5, # dropping NAs 
-              verbose = FALSE,
-              itemtype = "graded",
-              SE = TRUE,
-              removeEmptyRows = TRUE,
-              SE.type = "MHRM"))
-
-M2(mod1, type = "C2", calcNULL = FALSE)
-
-
-# summary(mod1)
-# factor loadings and communalities, were high
-
-# itemfit(mod1)
-# all items were fitting nicely, the lowest fit had the item 2
-
-# IRT parameters
-mod1.par <- coef(mod1, simplify = TRUE, IRTpars = T)
-
-# trace lines for KMSS items individually
-itemplot(mod1, item = 17, type = "trace",theta_lim = c(-3,3))
-
-# trace lines for all KMSS items
-plot(mod1, type = "trace") 
-#.....................................................................................
 ## information about probability of response categories in  an individual items
-plot(mod1, type='trace', which.item = c(1,2,3), facet_items=T,
-     as.table = TRUE, auto.key=list(points=F, lines=T, columns=4, space = 'top', cex = .8),
-              theta_lim = c(-3, 3),
-     main = "")
+N_DIF_IPF_plot=plot(fit_N_DIF_2p, type = "trace",theta_lim = c(-3,3))
+N_DIF_IPF_plot
 
+# saving trace lines (item probability functions) of items from the N_DIF subscale
+dir.create("IRT_plots/N_DIF",recursive = T)
+N_DIF_IPF_plot=plot(fit_N_DIF_2p, type = "trace",theta_lim = c(-3,3))
+png("./IRT_plots/N_DIF/N_DIF_IPF_plot.png", width = 1024, height = 768)
+print(N_DIF_IPF_plot)
+dev.off()
+#..................................
+# test information and standard error
+#................................
+
+# for each item individually 
+# for (i in 1:fit_N_DIF_2p@Data$nitems) {
+# ps=itemplot(fit_N_DIF_2p, i, type = "infoSE",theta_lim = c(-3,3))
+# print(ps)
+# }
+
+## information provided by the N_DIF subscale and standard error 
+N_DIF_TI_plot=plot(fit_N_DIF_2p, type = "infoSE",theta_lim = c(-3,3))
+N_DIF_TI_plot
+
+# saving test information of the N_DIF subscale
+N_DIF_TI_plot=plot(fit_N_DIF_2p, type = "infoSE",theta_lim = c(-3,3))
+png("./IRT_plots/N_DIF/N_DIF_TI_plot.png", width = 1024, height = 768)
+print(N_DIF_TI_plot)
+dev.off()
+#............................................................................................
+# ploting reliablity
+# plot(fit_N_DIF_2p, type = 'rxx', theta_lim = c(-3, 3), 
+#      main="" )
+#............................................................................................
+
+# notes
+#..............................
+# for traceline:
 # Figure x depicts option response function curve. X-axis depicts latent trait (satisfaction in a partnership - $\theta$). Y-axis reflects probability of endorsing one of the response option of the Likert scale.
+#..............................
 
-## plot theta values against test score
-plot(mod1, type = 'score', theta_lim = c(-3, 3), main = "")
+#........................
+# for better plot:
+# SD4M_2p_cat_prob <- c(
+#   Item1 = p1_M_CP, Item2 = p2_M_CP, Item3 = p3_M_CP, Item4 = p4_M_CP,
+#   Item5 = p5_M_CP, Item6 = p6_M_CP, Item7 = p7_M_CP, layout = c(2, 4))
+# update(SD4M_2p_cat_prob, main = "Category Probability Functions (SD4-Machiavellianism)")
+#........................
+```
+<!--  PAQ_14 = highest a parameter (3.831), response 4 almost never head a peak and in PAQ_2 was almost flet -->
 
+```{r iterm-response theory P_DIF, include=FALSE}
+#..............................................................................................................................
+# P_DIF
+#..............................................................................................................................
+#...............................................
+# Fixed a1 parameter
+#...............................................
+#..............................................
+P_DIF_1p.mod <- mirt.model("PAQ_= 1 - 4
+                           CONSTRAIN = (1-4, a1)")
+fit_P_DIF_1p <- mirt(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))),
+                    model = P_DIF_1p.mod,
+                    SE = TRUE)
 
-plot(mod1, type = 'infoSE', theta_lim = c(-3, 3), 
-     main="")
+# check model assumptions
+#................................................................................................................................
+## Unidimensionality
+#................................................................................................................................
+fa.parallel(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))), plot = F) # unidimensionality is supported
+#................................................................................................................................
+## Local independence
+#................................................................................................................................
+# Based on recommendation of Marais (2013):
+t(mirt::residuals(fit_P_DIF_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_P_DIF_1p, type = "Q3")))] %>%
+  mean() %>%
+  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence. 
 
-plot(mod1, type = 'rxx', theta_lim = c(-3, 3), 
-     main="" )
-#.....................................................................................
-#.....................................................................................
-#.....................................................................................
-# Alternative package 
-#,...................
-# dat.to.ltm = data.2 %>%  dplyr::select(starts_with("KMSS_")) %>% drop_na()
-# model.ltm = ltm::grm(data = dat.to.ltm,IRT.param = T)
-# plot(model.ltm, type = "ICC", legend = T, lwd = 2, cx = "topright", cex = 1.4)
-# plot(model.ltm, type = "IIC", legend = T, lwd = 2, cx = "topright", cex = 1.4)
-#.....................................................................................
-#.....................................................................................
-#.....................................................................................
+#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.  
+
+# however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is. 
+
+mirt::residuals(fit_P_DIF_1p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here. 
+#................................................................................................................................
+# Monotonicity
+#................................................................................................................................
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+#................................................................................................................................
+# Exploration of the results
+#.....................................
+summary(fit_P_DIF_1p)
+coef(fit_P_DIF_1p, IRTpars = TRUE, printSE = TRUE) 
+# model fit
+M2(fit_P_DIF_1p, type = "M2*")
+M2(fit_P_DIF_1p, type = "C2")
+#................................................................................................................................
+#...............................................
+# Released a1 parameter
+#...............................................
+#..............................................
+P_DIF_2p.mod <- mirt.model("PAQ_= 1 - 4")
+fit_P_DIF_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))),
+                     model = P_DIF_2p.mod,
+                     SE = TRUE)
+
+# Exploration of the results
+#.....................................
+summary(fit_P_DIF_2p)
+coef(fit_P_DIF_2p, IRTpars = TRUE, printSE = TRUE) # PAQ_14 = highest a parameter (3.831)
+# model fit
+M2(fit_P_DIF_2p, type = "M2*")
+M2(fit_P_DIF_2p, type = "C2")
+#................................................................................................................................
+# Model comparison
+#................................................................................................................................
+# Comparison of model fits
+mirt::anova(fit_P_DIF_1p, fit_P_DIF_2p) # suggests superiority of the 2-parameter model
+#............................................................................................
+#............................................................................................
+#Ploting the results
+#............................................................................................
+#............................................................................................
+
+# trace lines:
+
+# for each item individually 
+# for (i in 1:fit_P_DIF_2p@Data$nitems) {
+# ps=itemplot(fit_P_DIF_2p, i, type = "trace",theta_lim = c(-3,3))
+# print(ps)
+# }
+
+## information about probability of response categories in  an individual items
+P_DIF_IPF_plot=plot(fit_P_DIF_2p, type = "trace",theta_lim = c(-3,3))
+P_DIF_IPF_plot
+
+# saving trace lines (item probability functions) of items from the P_DIF subscale
+dir.create("IRT_plots/P_DIF",recursive = T)
+P_DIF_IPF_plot=plot(fit_P_DIF_2p, type = "trace",theta_lim = c(-3,3))
+png("./IRT_plots/P_DIF/P_DIF_IPF_plot.png", width = 1024, height = 768)
+print(P_DIF_IPF_plot)
+dev.off()
+#..................................
+# test information and standard error
+#................................
+
+# for each item individually 
+# for (i in 1:fit_P_DIF_2p@Data$nitems) {
+# ps=itemplot(fit_P_DIF_2p, i, type = "infoSE",theta_lim = c(-3,3))
+# print(ps)
+# }
+
+## information provided by the P_DIF subscale and standard error 
+P_DIF_TI_plot=plot(fit_P_DIF_2p, type = "infoSE",theta_lim = c(-3,3))
+P_DIF_TI_plot
+
+# saving test information of the P_DIF subscale
+P_DIF_TI_plot=plot(fit_P_DIF_2p, type = "infoSE",theta_lim = c(-3,3))
+png("./IRT_plots/P_DIF/P_DIF_TI_plot.png", width = 1024, height = 768)
+print(P_DIF_TI_plot)
+dev.off()
+#............................................................................................
+# ploting reliablity
+# plot(fit_P_DIF_2p, type = 'rxx', theta_lim = c(-3, 3), 
+#      main="" )
+#............................................................................................
+#........................
 ```
 
 ## Item Response Theory results
