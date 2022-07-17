@@ -80,7 +80,7 @@ editor_options:
 ---
 
 ```{r setup, include = FALSE}
-packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs","GPArotation","gt",
+packages=c("psych","tidyverse","dplyr","papaja","janitor","Routliers","car","ufs","GPArotation","gt",
            "markdown", # to create a report
            "broom","rstatix","insight", # multi.group.com functio
            "flextable", # formating table in multi.group.com function
@@ -89,6 +89,7 @@ packages=c("psych","dplyr","tidyverse","papaja","janitor","Routliers","car","ufs
            "lavaan", # CFA package
            "corx", # correlations
            "officer" # word documents
+           #"mokken" # monotonickity assumption (mokken package as the latter requires MASS) thus it will not be loaded
            )
 
 options("scipen" = 100, "digits" = 12) # suppress math annotation
@@ -888,6 +889,7 @@ sect_properties <- prop_section(
   type = "continuous",
   page_margins = page_mar())
 
+if(length(list.dirs("./Supplementary_materials")) == 0) dir.create("Supplementary_materials")
 flextable::save_as_docx(Supplementary_table_1,
                         path = "Supplementary_materials/Supplementary_table_1.docx", pr_section = sect_properties)
 ```
@@ -993,9 +995,9 @@ fa.parallel(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20"))), p
 # Based on recommendation of Marais (2013):
 t(mirt::residuals(fit_N_DIF_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_N_DIF_1p, type = "Q3")))] %>%
   mean() %>%
-  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence. 
+  round(digits = 2) # average dependence between residuals is > 2 which seems to suggest local dependence. 
 
-#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.  
+#There seems to be problems with local dependence with item 20 and 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.  
 
 # however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is. 
 
@@ -1003,14 +1005,14 @@ mirt::residuals(fit_N_DIF_1p, type = "LD", df.p = T) # the standardized x2 value
 #................................................................................................................................
 # Monotonicity
 #................................................................................................................................
-mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_20")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, If there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
 #................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_N_DIF_1p)
 coef(fit_N_DIF_1p, IRTpars = TRUE, printSE = TRUE) 
 # model fit
-M2(fit_N_DIF_1p, type = "M2*")
+#M2(fit_N_DIF_1p, type = "M2*")
 M2(fit_N_DIF_1p, type = "C2")
 #................................................................................................................................
 #...............................................
@@ -1027,7 +1029,7 @@ fit_N_DIF_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_2","PAQ_8","PAQ_14","PAQ_
 summary(fit_N_DIF_2p)
 coef(fit_N_DIF_2p, IRTpars = TRUE, printSE = TRUE) # PAQ_14 = highest a parameter (3.831)
 # model fit
-M2(fit_N_DIF_2p, type = "M2*")
+#M2(fit_N_DIF_2p, type = "M2*")
 M2(fit_N_DIF_2p, type = "C2")
 #................................................................................................................................
 # Model comparison
@@ -1053,7 +1055,7 @@ N_DIF_IPF_plot=plot(fit_N_DIF_2p, type = "trace",theta_lim = c(-3,3))
 N_DIF_IPF_plot
 
 # saving trace lines (item probability functions) of items from the N_DIF subscale
-dir.create("IRT_plots/N_DIF",recursive = T)
+if(length(list.dirs("./IRT_plots/N_DIF"))==0) dir.create("IRT_plots/N_DIF",recursive = T)
 N_DIF_IPF_plot=plot(fit_N_DIF_2p, type = "trace",theta_lim = c(-3,3))
 png("./IRT_plots/N_DIF/N_DIF_IPF_plot.png", width = 1024, height = 768)
 print(N_DIF_IPF_plot)
@@ -1098,7 +1100,7 @@ dev.off()
 #........................
 ```
 <!--  PAQ_14 ("When I’m feeling bad, I get confused about
-what emotion it is.") = highest a parameter (3.831), response 4 almost never head a peak and in PAQ_2 was almost flet -->
+what emotion it is.") = highest a parameter (3.831), response 4 almost never head a peak and in PAQ_2 was almost flet. Hardest item was PAQ_2 (b6 = 2.589) easiest was PAQ_20 (b6 = 1.827) -->
 
 ```{r iterm-response theory P_DIF, include=FALSE}
 #..............................................................................................................................
@@ -1118,16 +1120,16 @@ fit_P_DIF_1p <- mirt(select(data.PAQ, ends_with(c("PAQ_5","PAQ_11","PAQ_17","PAQ
 #................................................................................................................................
 ## Unidimensionality
 #................................................................................................................................
-fa.parallel(select(data.PAQ, ends_with(c("PAQ_5","PAQ_11","PAQ_17","PAQ_23"))), plot = F) # unidimensionality is supported
+fa.parallel(select(data.PAQ, ends_with(c("PAQ_5","PAQ_11","PAQ_17","PAQ_23"))), plot = F) # unidimensionality is supported by pca
 #................................................................................................................................
 ## Local independence
 #................................................................................................................................
 # Based on recommendation of Marais (2013):
 t(mirt::residuals(fit_P_DIF_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_P_DIF_1p, type = "Q3")))] %>%
   mean() %>%
-  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence. 
+  round(digits = 2) # average dependence between residuals is > 2 which seems to suggest local dependence. 
 
-#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.  
+#There seems to be problems with local dependence with item 20 and 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.  
 
 # however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is. 
 
@@ -1135,14 +1137,14 @@ mirt::residuals(fit_P_DIF_1p, type = "LD", df.p = T) # the standardized x2 value
 #................................................................................................................................
 # Monotonicity
 #................................................................................................................................
-mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_5","PAQ_11","PAQ_17","PAQ_23")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_5","PAQ_11","PAQ_17","PAQ_23")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, If there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
 #................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_P_DIF_1p)
 coef(fit_P_DIF_1p, IRTpars = TRUE, printSE = TRUE) 
 # model fit
-M2(fit_P_DIF_1p, type = "M2*")
+#M2(fit_P_DIF_1p, type = "M2*")
 M2(fit_P_DIF_1p, type = "C2")
 #................................................................................................................................
 #...............................................
@@ -1153,13 +1155,18 @@ P_DIF_2p.mod <- mirt.model("PAQ_= 1 - 4")
 fit_P_DIF_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_5","PAQ_11","PAQ_17","PAQ_23"))),
                      model = P_DIF_2p.mod,
                      SE = TRUE)
-
+#................................................................................................................................
+## Local independence
+#................................................................................................................................
+# Based on recommendation of Marais (2013):
+mirt::residuals(fit_P_DIF_1p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here. 
+#...............................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_P_DIF_2p)
-coef(fit_P_DIF_2p, IRTpars = TRUE, printSE = TRUE) # PAQ_14 = highest a parameter (3.831)
+coef(fit_P_DIF_2p, IRTpars = TRUE, printSE = TRUE) 
 # model fit
-M2(fit_P_DIF_2p, type = "M2*")
+#M2(fit_P_DIF_2p, type = "M2")
 M2(fit_P_DIF_2p, type = "C2")
 #................................................................................................................................
 # Model comparison
@@ -1174,7 +1181,7 @@ mirt::anova(fit_P_DIF_1p, fit_P_DIF_2p) # suggests superiority of the 2-paramete
 
 # trace lines:
 
-# for each item individually 
+# for each item individually
 # for (i in 1:fit_P_DIF_2p@Data$nitems) {
 # ps=itemplot(fit_P_DIF_2p, i, type = "trace",theta_lim = c(-3,3))
 # print(ps)
@@ -1216,6 +1223,7 @@ dev.off()
 #............................................................................................
 #........................
 ```
+<!--  PAQ_17 = highest a parameter (4.841), response 4 almost never head a peak. Hardest item was PAQ_11 (b6 = 2.957), easiest was PAQ_5 (b6 = 2.221) -->
 
 ```{r iterm-response theory N_DDF, include=FALSE}
 #..............................................................................................................................
@@ -1242,9 +1250,9 @@ fa.parallel(select(data.PAQ, ends_with(c("PAQ_1","PAQ_7","PAQ_13","PAQ_19"))), p
 # Based on recommendation of Marais (2013):
 t(mirt::residuals(fit_N_DDF_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_N_DDF_1p, type = "Q3")))] %>%
   mean() %>%
-  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence. 
+  round(digits = 2) # average dependence between residuals is > 2 which seems to suggest local dependence. 
 
-#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.  
+#There seems to be problems with local dependence with item 20 and 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.  
 
 # however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is. 
 
@@ -1252,14 +1260,14 @@ mirt::residuals(fit_N_DDF_1p, type = "LD", df.p = T) # the standardized x2 value
 #................................................................................................................................
 # Monotonicity
 #................................................................................................................................
-mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_1","PAQ_7","PAQ_13","PAQ_19")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_1","PAQ_7","PAQ_13","PAQ_19")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, If there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
 #................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_N_DDF_1p)
 coef(fit_N_DDF_1p, IRTpars = TRUE, printSE = TRUE) 
 # model fit
-M2(fit_N_DDF_1p, type = "M2*")
+#M2(fit_N_DDF_1p, type = "M2*")
 M2(fit_N_DDF_1p, type = "C2")
 #................................................................................................................................
 #...............................................
@@ -1270,13 +1278,17 @@ N_DDF_2p.mod <- mirt.model("PAQ_= 1 - 4")
 fit_N_DDF_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_1","PAQ_7","PAQ_13","PAQ_19"))),
                      model = N_DDF_2p.mod,
                      SE = TRUE)
-
+#................................................................................................................................
+## Local independence
+#................................................................................................................................
+mirt::residuals(fit_N_DDF_2p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here. 
+#................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_N_DDF_2p)
-coef(fit_N_DDF_2p, IRTpars = TRUE, printSE = TRUE) # PAQ_14 = highest a parameter (3.831)
+coef(fit_N_DDF_2p, IRTpars = TRUE, printSE = TRUE)
 # model fit
-M2(fit_N_DDF_2p, type = "M2*")
+#M2(fit_N_DDF_2p, type = "M2*")
 M2(fit_N_DDF_2p, type = "C2")
 #................................................................................................................................
 # Model comparison
@@ -1333,6 +1345,8 @@ dev.off()
 #............................................................................................
 #........................
 ```
+<!--  PAQ_19 = highest a parameter (4.096), response 4 functioned in this subscale well - it always had a peak. Hardest item was PAQ_19 (b6 = 1.632), easiest was PAQ_7 (b6 = 1.542) -->
+
 ```{r iterm-response theory P_DDF, include=FALSE}
 #..............................................................................................................................
 # P_DDF
@@ -1358,9 +1372,9 @@ fa.parallel(select(data.PAQ, ends_with(c("PAQ_4","PAQ_10","PAQ_16","PAQ_22"))), 
 # Based on recommendation of Marais (2013):
 t(mirt::residuals(fit_P_DDF_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_P_DDF_1p, type = "Q3")))] %>%
   mean() %>%
-  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence.
+  round(digits = 2) # average dependence between residuals is > 2 which seems to suggest local dependence.
 
-#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.
+#There seems to be problems with local dependence with item 20 and 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.
 
 # however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is.
 
@@ -1368,14 +1382,14 @@ mirt::residuals(fit_P_DDF_1p, type = "LD", df.p = T) # the standardized x2 value
 #................................................................................................................................
 # Monotonicity
 #................................................................................................................................
-mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_4","PAQ_10","PAQ_16","PAQ_22")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_4","PAQ_10","PAQ_16","PAQ_22")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, If there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
 #................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_P_DDF_1p)
 coef(fit_P_DDF_1p, IRTpars = TRUE, printSE = TRUE)
 # model fit
-M2(fit_P_DDF_1p, type = "M2*")
+#M2(fit_P_DDF_1p, type = "M2*")
 M2(fit_P_DDF_1p, type = "C2")
 #................................................................................................................................
 #...............................................
@@ -1386,13 +1400,17 @@ P_DDF_2p.mod <- mirt.model("PAQ_= 1 - 4")
 fit_P_DDF_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_4","PAQ_10","PAQ_16","PAQ_22"))),
                      model = P_DDF_2p.mod,
                      SE = TRUE)
-
+#................................................................................................................................
+## Local independence
+#................................................................................................................................
+mirt::residuals(fit_P_DDF_2p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here.
+#................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_P_DDF_2p)
-coef(fit_P_DDF_2p, IRTpars = TRUE, printSE = TRUE) # PAQ_14 = highest a parameter (3.831)
+coef(fit_P_DDF_2p, IRTpars = TRUE, printSE = TRUE) 
 # model fit
-M2(fit_P_DDF_2p, type = "M2*")
+#M2(fit_P_DDF_2p, type = "M2*")
 M2(fit_P_DDF_2p, type = "C2")
 #................................................................................................................................
 # Model comparison
@@ -1449,6 +1467,7 @@ dev.off()
 #............................................................................................
 #........................
 ```
+<!--  PAQ_16 = highest a parameter (4.488), response 4 almost never head a peak. Hardest item was PAQ_10 (b6 = 2.156), easiest was PAQ_4 (b6 = 1.920) -->
 
 ```{r iterm-response theory G_EOT, include=FALSE}
 #..............................................................................................................................
@@ -1468,48 +1487,49 @@ fit_G_EOT_1p <- mirt(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_1
 #................................................................................................................................
 ## Unidimensionality
 #................................................................................................................................
-fa.parallel(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))), plot = F) # unidimensionality is supported
+fa.parallel(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))), plot = F) # unidimensionality is supported as pca recommended 1 factor
 #................................................................................................................................
 ## Local independence
 #................................................................................................................................
 # Based on recommendation of Marais (2013):
 t(mirt::residuals(fit_G_EOT_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_G_EOT_1p, type = "Q3")))] %>%
   mean() %>%
-  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence.
-
-#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.
-
-# however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is.
-
-mirt::residuals(fit_G_EOT_1p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here.
+  round(digits = 2) # average dependence between residuals is < 2 which does not support local dependance 
 #................................................................................................................................
 # Monotonicity
 #................................................................................................................................
-mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, If there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
 #................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_G_EOT_1p)
 coef(fit_G_EOT_1p, IRTpars = TRUE, printSE = TRUE)
 # model fit
-M2(fit_G_EOT_1p, type = "M2*")
+#M2(fit_G_EOT_1p, type = "M2*")
 M2(fit_G_EOT_1p, type = "C2")
 #................................................................................................................................
 #...............................................
 # Released a1 parameter
 #...............................................
 #..............................................
-G_EOT_2p.mod <- mirt.model("PAQ_= 1 - 4")
+G_EOT_2p.mod <- mirt.model("PAQ_= 1 - 8")
 fit_G_EOT_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))),
                      model = G_EOT_2p.mod,
                      SE = TRUE)
-
+#................................................................................................................................
+## Local independence
+#................................................................................................................................
+# Based on recommendation of Marais (2013):
+t(mirt::residuals(fit_G_EOT_2p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_G_EOT_2p, type = "Q3")))] %>%
+  mean() %>%
+  round(digits = 2) # average dependence between residuals is < 2 which does not support local dependance 
+#................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_G_EOT_2p)
 coef(fit_G_EOT_2p, IRTpars = TRUE, printSE = TRUE) # PAQ_14 = highest a parameter (3.831)
 # model fit
-M2(fit_G_EOT_2p, type = "M2*")
+#M2(fit_G_EOT_2p, type = "M2*")
 M2(fit_G_EOT_2p, type = "C2")
 #................................................................................................................................
 # Model comparison
@@ -1566,6 +1586,7 @@ dev.off()
 #............................................................................................
 #........................
 ```
+<!--  PAQ_18 = highest a parameter (2.867), response 4 almost almost never head a peak. Hardest item was PAQ_21 (b6 = 2.913), easiest was PAQ_15 (b6 = 2.240) -->
 
 ```{r iterm-response theory PAQ_TOTAL, include=FALSE}
 #..............................................................................................................................
@@ -1575,52 +1596,82 @@ dev.off()
 # Fixed a1 parameter
 #...............................................
 #..............................................
-PAQ_TOTAL_1p.mod <- mirt.model("PAQ_= 1 - 8
-                           CONSTRAIN = (1-8, a1)")
-fit_PAQ_TOTAL_1p <- mirt(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))),
+
+# alternative bi-factor model without correlated factor, this solution was not tested for the following reasones:
+# 1) this factor model did not have a support in the CFA results
+# 2) the aim of the IRT analysis was to examine how subscales of the PAQ function separately
+
+# PAQ_TOTAL_1p.mod <- mirt.model("PAQ_= 1 - 24
+#                                N_DIF = 2,8,14,20 
+#                                P_DIF = 5,11,17,23
+#                                N_DDF = 1,7,13,19
+#                                P_DDF = 4,10,16,22
+#                                G_EOT = 3,6,9,12,15,18,21,24
+#                                # note:
+#                                #COV = N_DIF*P_DIF*N_DDF*P_DDF # factors can not be correlated,
+#                                #otherwise variance covariance m is ont positive definitive
+#                                "
+#                                )
+
+PAQ_TOTAL_1p.mod <- mirt.model("PAQ_= 1 - 24
+                           CONSTRAIN = (1-24, a1)")
+fit_PAQ_TOTAL_1p <- mirt(select(data.PAQ, ends_with(c("PAQ_1", "PAQ_2", "PAQ_3", "PAQ_4", "PAQ_5", "PAQ_6", "PAQ_7", 
+                               "PAQ_8", "PAQ_9", "PAQ_10", "PAQ_11", "PAQ_12", "PAQ_13", "PAQ_14", 
+                               "PAQ_15", "PAQ_16", "PAQ_17", "PAQ_18", "PAQ_19", "PAQ_20", "PAQ_21", 
+                               "PAQ_22", "PAQ_23", "PAQ_24"))),
                      model = PAQ_TOTAL_1p.mod,
-                     SE = TRUE)
+                     SE = TRUE,
+                     technical=list(NCYCLES=2000))
 
 # check model assumptions
 #................................................................................................................................
 ## Unidimensionality
 #................................................................................................................................
-fa.parallel(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))), plot = F) # unidimensionality is supported
+fa.parallel(select(data.PAQ, ends_with(c("PAQ_1", "PAQ_2", "PAQ_3", "PAQ_4", "PAQ_5", "PAQ_6", "PAQ_7", 
+                               "PAQ_8", "PAQ_9", "PAQ_10", "PAQ_11", "PAQ_12", "PAQ_13", "PAQ_14", 
+                               "PAQ_15", "PAQ_16", "PAQ_17", "PAQ_18", "PAQ_19", "PAQ_20", "PAQ_21", 
+                               "PAQ_22", "PAQ_23", "PAQ_24"))), plot = F) # unidimensionality is NOT supported nfactors is 5 and ncomponents is 3
 #................................................................................................................................
 ## Local independence
 #................................................................................................................................
 # Based on recommendation of Marais (2013):
 t(mirt::residuals(fit_PAQ_TOTAL_1p, type = "Q3"))[lower.tri(t(mirt::residuals(fit_PAQ_TOTAL_1p, type = "Q3")))] %>%
   mean() %>%
-  round(digits = 2) # avarage dependence between residuals is > 2 which seems to suggest local dependence.
-
-#There seems to be problems with local dependence with item 20 amd 14 which is understandable as these items have similar meaning and as Reise and Revicki (2015) suggests, items with similar meaning tend not to be locally independent.
-
-# however this might be no problem as the Marais (2013) suggest that "residual correlations are difficult to directly interpret confidently when there are fewer than 20 items (in Christensen et al., 2017, p. 5)". However we aimed to check this via measure which might not be that sensitive as the Q3 is.
+  round(digits = 2) # average dependence between residuals is < 2 which seems to suggest local INdependence.
 
 mirt::residuals(fit_PAQ_TOTAL_1p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here.
 #................................................................................................................................
 # Monotonicity
 #................................................................................................................................
-mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24")))) %>% summary() # values in the "zsig" column indicate that there is no significant violation of the monotonicity assumption (in all items there is 0 value, of there would be values => 1, than monotonicity assumption is violated). Thus we are ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
+mokken::check.monotonicity(X = select(data.PAQ, ends_with(c("PAQ_1", "PAQ_2", "PAQ_3", "PAQ_4", "PAQ_5", "PAQ_6", "PAQ_7", 
+                               "PAQ_8", "PAQ_9", "PAQ_10", "PAQ_11", "PAQ_12", "PAQ_13", "PAQ_14", 
+                               "PAQ_15", "PAQ_16", "PAQ_17", "PAQ_18", "PAQ_19", "PAQ_20", "PAQ_21", 
+                               "PAQ_22", "PAQ_23", "PAQ_24")))) %>% summary() # values in the "zsig" column indicate that there is significant violation of the monotonicity assumption (in all items there is 0 value, If there would be values => 1, than monotonicity assumption is violated). Thus we are NOT ok here. More details can be found here: https://doi.org/10.18637/jss.v020.i11
 #................................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_PAQ_TOTAL_1p)
 coef(fit_PAQ_TOTAL_1p, IRTpars = TRUE, printSE = TRUE)
 # model fit
-M2(fit_PAQ_TOTAL_1p, type = "M2*")
+#M2(fit_PAQ_TOTAL_1p, type = "M2*")
 M2(fit_PAQ_TOTAL_1p, type = "C2")
 #................................................................................................................................
 #...............................................
 # Released a1 parameter
 #...............................................
 #..............................................
-PAQ_TOTAL_2p.mod <- mirt.model("PAQ_= 1 - 4")
-fit_PAQ_TOTAL_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"))),
+PAQ_TOTAL_2p.mod <- mirt.model("PAQ_= 1 - 24")
+fit_PAQ_TOTAL_2p <- mirt(select(data.PAQ, ends_with(c("PAQ_1", "PAQ_2", "PAQ_3", "PAQ_4", "PAQ_5", "PAQ_6", "PAQ_7", 
+                               "PAQ_8", "PAQ_9", "PAQ_10", "PAQ_11", "PAQ_12", "PAQ_13", "PAQ_14", 
+                               "PAQ_15", "PAQ_16", "PAQ_17", "PAQ_18", "PAQ_19", "PAQ_20", "PAQ_21", 
+                               "PAQ_22", "PAQ_23", "PAQ_24"))),
                      model = PAQ_TOTAL_2p.mod,
-                     SE = TRUE)
-
+                     SE = TRUE,  technical=list(NCYCLES=2000))
+#................................................................................................................................
+## Local independence
+#................................................................................................................................
+mirt::residuals(fit_PAQ_TOTAL_2p, type = "LD", df.p = T) # the standardized x2 values below 10 (upper part of correlation matrix in output) indicate no violation of the local independence assumption" (Harmsen et al., 2019, p.7). Thus we are ok here.
+#...............................................................................................................................
 # Exploration of the results
 #.....................................
 summary(fit_PAQ_TOTAL_2p)
@@ -1683,6 +1734,8 @@ dev.off()
 #............................................................................................
 #........................
 ```
+
+<!--  PAQ_17 = highest a parameter (3.175), response 4 almost never head a peak. Hardest item was PAQ_9 (b6 = 4.246), easiest was PAQ_13 (b6 = 1.743) -->
 
 ## Item Response Theory results
   Discrimination of the KMSSm items was overall high, with highest value in the item 1 (Table 3). In terms of difficulty parameters, KMSSm items generally covered space of latent trait ranging approximately form - 2 SD from the middle of $\theta$ up to + 0.5 (Table 3). Suggesting more coverage of underlying construct in people with generally lower degree of satisfaction in partnership. Item information function plot suggested that the item 1 assessed the satisfaction in relationship with the highest precision. On contrary, item 2 was least informative (Figure 3). Scale information function suggested that the scale as a whole provides the most information in individuals with below average relationship satisfaction. In individuals with higher degree of marital satisfaction, the scale provides the least information (Figure 4). 
@@ -1859,9 +1912,9 @@ reges.2=lm(PAQ ~ SPSQ_S, data = data.PAQ)
 reges.2 %>% summary()
 reges.2.apa=apa_print(reges.2)
 
-repmod::rob.pvals(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ)) 
+#repmod::rob.pvals(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ)) 
 
-stargazer::stargazer(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ),type = "text",ci = T)
+stargazer::stargazer(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ),type = "text", ci = T)
 texreg::texreg(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ))
 
 # ploting adjusted associations if needed
@@ -1871,14 +1924,14 @@ texreg::texreg(MASS::rlm(PAQ ~ SPSQ + BFI_N, data = data.PAQ))
 ```{r The 2. REGRESSION-SPSQ + BFI_N, include=FALSE}
 reges.1.neuro=lm(PAQ ~ SPSQ + BFI_N, data = data.PAQ)
 reges.1.neuro %>% summary()
-reges.1.apa.neuro=apa_print(reges.1)
+reges.1.apa.neuro=apa_print(reges.1.neuro)
 
 reges.2.neuro=lm(PAQ ~ SPSQ_S + BFI_N, data = data.PAQ)
 reges.2.neuro %>% summary()
 reges.2.apa.neuro=apa_print(reges.2.neuro)
 ```
 
-On contrary to our hypothesis (Hx), there was no relationship between between either SPSQ total score and PAQ: `r reges.1.apa$full_result$SPSQ` or between SPSQ sensory subcale score and PAQ: `r reges.2.apa$full_result$SPSQ`. Moreover, this relationship remained significant after we controlled for neuroticism in SPSQ total score `r reges.1.apa.neuro$full_result$SPSQ` and also in SPSQ sensory subsale score: `r reges.2.apa.neuro$full_result$SPSQ_S`.  
+  On contrary to our hypothesis (Hx), there was no relationship between between either SPSQ total score and PAQ: `r reges.1.apa$full_result$SPSQ` or between SPSQ sensory subcale score and PAQ: `r reges.2.apa$full_result$SPSQ`. However, this relationship become significant after we controlled for neuroticism in SPSQ total score `r reges.1.apa.neuro$full_result$SPSQ`. In sensory subscale this relationship was non-significant although p-value was fairly close to significance threshold: `r reges.2.apa.neuro$full_result$SPSQ_S`.  
 
 ## Invariance testing and factor loadings 
 
