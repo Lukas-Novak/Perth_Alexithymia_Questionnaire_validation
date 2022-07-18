@@ -704,7 +704,7 @@ bifac.fac.mod.cor.er.PAQ.resid=resid(PAQ.bifac.fac, "cor")
 dif.test.bifac.three.fac=lavaan::anova(PAQ.bifac.fac,PAQ.bifac.orth.fac)
 ```
 
-  Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explained data well (Table x). Incremental model fit indices suggested that one, two and three factor models did not fit data well (Table x). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)"[2] %>% format_p`. In this final solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to large positive values: `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table x). Correlation between errors of manifest variables was low: *r* = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table x. Correlations between individual PAQ items, their means, standard deviations, item-total correlations, Skewness and kurtosis of PAQ items can be found in the supplementary table 1.     
+  Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data are appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explained data well (Table x). Incremental model fit indices suggested that one, two and three factor models did not fit data well (Table x). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)"[2] %>% format_p`. In this final solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to large positive values: `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table x). These negative factor loadings were however non-significnat. Moreover, several items had a non-significant loading to general alexithymia factor. Correlation between errors of manifest variables was low: *r* = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table x. Correlations between individual PAQ items, their means, standard deviations, item-total correlations, Skewness and kurtosis of PAQ items can be found in the supplementary table 1.     
 <!-- Model fit table -->  
   
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
@@ -1597,8 +1597,8 @@ dev.off()
 #...............................................
 #..............................................
 
-# alternative bi-factor model without correlated factor, this solution was not tested for the following reasones:
-# 1) this factor model did not have a support in the CFA results
+# alternative bi-factor model without correlated factor, this solution was not tested for the following reasons:
+# 1) as factor can not be allowed to correlate, this factor model did not have a support in the CFA results
 # 2) the aim of the IRT analysis was to examine how subscales of the PAQ function separately
 
 # PAQ_TOTAL_1p.mod <- mirt.model("PAQ_= 1 - 24
@@ -1609,7 +1609,7 @@ dev.off()
 #                                G_EOT = 3,6,9,12,15,18,21,24
 #                                # note:
 #                                #COV = N_DIF*P_DIF*N_DDF*P_DDF # factors can not be correlated,
-#                                #otherwise variance covariance m is ont positive definitive
+#                                #otherwise variance covariance m is not positive definitive
 #                                "
 #                                )
 
@@ -1734,15 +1734,44 @@ dev.off()
 #............................................................................................
 #........................
 ```
-
 <!--  PAQ_17 = highest a parameter (3.175), response 4 almost never head a peak. Hardest item was PAQ_9 (b6 = 4.246), easiest was PAQ_13 (b6 = 1.743) -->
 
+
 ## Item Response Theory results
+<!-- The five factor solution was used to IRT because single factor model is problematic as it does not have a sufficient model fit and in bi-factor solution the general alexithymia factor had large number of items with non-sgnificant loadings. Also we could not test bi-factor model in the IRT because than variance-covariance matrix would become non-positive definitive. Thus we selected for IRT analysis factor solution, which was supported by CFA.   -->
+  Results revealed that PAQ items had a good discrimination across the five subscales. With respect to difficulty parameter, PAQ items generally covered parts of a latent trait ranging from -2.5 SD from the middle of $\theta$ up to +2 SD. This suggest that the PAQ subscales primarily measures in individuals with avarage and below average degree of latent trait.          
+  
+```{r plot }
+# for (i in str_subset(str_subset(ls(), "fit_"), "_2p")) {
+#  coef.extract = mget(str_subset(str_subset(ls(), "fit_"), "_2p"))
+#  coef.mod[[i]] = coef(coef.extract[[i]], simplify = TRUE, IRTpars = T)
+#  print(i)
+#  print(coef.mod[[i]])
+# }
+
+# for better plot:
+PAQ_2p_cat_prob <- c(
+  G_EOT = G_EOT_TI_plot,
+  N_DDF = N_DDF_TI_plot,
+  N_DIF = N_DIF_TI_plot, 
+  P_DDF = P_DDF_TI_plot,
+  P_DIF = P_DIF_TI_plot, layout = c(2, 3))
+update(PAQ_2p_cat_prob, main = "Category Probability Functions (SD4-Machiavellianism)")
+```
+
+  
   Discrimination of the KMSSm items was overall high, with highest value in the item 1 (Table 3). In terms of difficulty parameters, KMSSm items generally covered space of latent trait ranging approximately form - 2 SD from the middle of $\theta$ up to + 0.5 (Table 3). Suggesting more coverage of underlying construct in people with generally lower degree of satisfaction in partnership. Item information function plot suggested that the item 1 assessed the satisfaction in relationship with the highest precision. On contrary, item 2 was least informative (Figure 3). Scale information function suggested that the scale as a whole provides the most information in individuals with below average relationship satisfaction. In individuals with higher degree of marital satisfaction, the scale provides the least information (Figure 4). 
+  
+
   
 \newpage  
   
 ```{r echo=FALSE}
+paq.sort.order <- c("IRT Parameters/response options","PAQ_1", "PAQ_2", "PAQ_3", "PAQ_4", "PAQ_5", "PAQ_6", "PAQ_7", 
+"PAQ_8", "PAQ_9", "PAQ_10", "PAQ_11", "PAQ_12", "PAQ_13", "PAQ_14", 
+"PAQ_15", "PAQ_16", "PAQ_17", "PAQ_18", "PAQ_19", "PAQ_20", "PAQ_21", 
+"PAQ_22", "PAQ_23", "PAQ_24")
+
 # table with response frequency
 irt.tab.1=data.PAQ %>%
   pivot_longer(cols = c("PAQ_1", "PAQ_2", "PAQ_3", "PAQ_4", "PAQ_5", "PAQ_6", "PAQ_7", 
@@ -1761,28 +1790,60 @@ irt.tab.1=data.PAQ %>%
   as_tibble(rownames = NA) %>% 
   rownames_to_column()
 
+tab.freq <- coef(fit_PAQ_TOTAL_2p, simplify = TRUE, IRTpars = T) # PAQ_14 = highest a parameter (3.831)
+
 # extracting IRT parameters
-irt.tab2=IRT_parms$items %>%
+irt.tab2=tab.freq$items %>%
   as.data.frame() %>% 
   as_tibble(rownames = NA) %>%
   rownames_to_column() %>% 
   arrange(rowname)
 
 # joining tables together
-full_join(irt.tab2,irt.tab.1) %>%
+first.part <-  full_join(irt.tab2,irt.tab.1) %>%
   mutate_if(is.numeric, round,2) %>% 
   rename("Strongly disagree" = `1`,
-         "---" = `2`,
-         "---" = `3`,
+         NA1 = `2`,
+         NA2 = `3`,
          "Neither agree nor disagree" = `4`,
-         "---" = `5`,
-         "---" = `6`,
+         NA3 = `5`,
+         NA4= `6`,
          "Strongly agree" = `7`,
-         "IRT Parameters/response options" = rowname) %>%
+         "IRT Parameters/response options" = rowname)  %>% 
   t() %>% as.data.frame() %>%
   rownames_to_column(var = ) %>% 
   janitor::row_to_names(row_number = 1) %>% 
   remove_rownames() %>% 
+   relocate(paq.sort.order) %>% 
+  add_row() %>% 
+  select(1:13) 
+
+first.part <- rbind(names(first.part), first.part)
+colnames(first.part) <- 1:length(first.part)
+
+second.part <- full_join(irt.tab2,irt.tab.1) %>%
+  mutate_if(is.numeric, round,2) %>% 
+  rename("Strongly disagree" = `1`,
+         NA1 = `2`,
+         NA2 = `3`,
+         "Neither agree nor disagree" = `4`,
+         NA3 = `5`,
+         NA4= `6`,
+         "Strongly agree" = `7`,
+         "IRT Parameters/response options" = rowname)  %>% 
+  t() %>% as.data.frame() %>%
+  rownames_to_column(var = ) %>% 
+  janitor::row_to_names(row_number = 1) %>% 
+    remove_rownames() %>% 
+   relocate(paq.sort.order) %>% 
+  remove_rownames() %>% select(1,14:24)
+
+second.part <- rbind(names(second.part), second.part) 
+colnames(second.part) <- 1:length(second.part)
+
+bind_rows(first.part,second.part) %>% 
+  mutate_all(~replace(., is.na(.), "")) %>% 
+  mutate_all(~replace(., str_detect(., "NA"), "---")) %>% 
   apa_table(caption = "Treshold (b) parameters, item discrimination (a) and freqeuncy of responses of PAQ",
             note = "PAQ = Perth Alexithymia Questionnaire")
 ```
@@ -2030,6 +2091,9 @@ tab.fit %>%
 
 
 # Discussion
+
+## Factor structure
+ Results of the CFA supported the bifactor solution of the Czech version of the PAQ. These results are consistent with previous studies, in which bifactor model of the PAQ was also supported (REFERENCE). Our results however indicated that in bifactor solution some items had non-significant loading to the general alexithymia factor. This suggest that some items are no longer related to general alexithymia factor after the effect of individual factors is taken into account. This finding seems to provide arguments for scoring the PAQ based on individual factors rather than based on summ of all PAQ items.       
 
 ## Implications for theory
 
