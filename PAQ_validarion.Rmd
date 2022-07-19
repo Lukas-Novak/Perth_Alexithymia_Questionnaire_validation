@@ -453,7 +453,7 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 
 ## Socio-demographic results
 
-```{r}
+```{r include=FALSE}
 # apa_theme <- function (ft)  {
 #   ft %>%
 #     flextable::font(fontname = "Times New Roman", part = "all") %>% 
@@ -897,6 +897,8 @@ flextable::save_as_docx(Supplementary_table_1,
 ```
 
 \newpage
+
+## Item Response Theory results
 
 ```{r few words about local independance, eval=FALSE, include=FALSE}
 ##############################################################.
@@ -1590,7 +1592,7 @@ dev.off()
 ```
 <!--  PAQ_18 = highest a parameter (2.867), response 4 almost almost never head a peak. Hardest item was PAQ_21 (b6 = 2.913), easiest was PAQ_15 (b6 = 2.240) -->
 
-```{r iterm-response theory PAQ_TOTAL, include=FALSE}
+```{r iterm-response theory PAQ_TOTAL, eval=FALSE, include=FALSE}
 #..............................................................................................................................
 # PAQ_TOTAL
 #..............................................................................................................................
@@ -1738,31 +1740,21 @@ dev.off()
 ```
 <!--  PAQ_17 = highest a parameter (3.175), response 4 almost never head a peak. Hardest item was PAQ_9 (b6 = 4.246), easiest was PAQ_13 (b6 = 1.743) -->
 
-
-## Item Response Theory results
 <!-- The five factor solution was used to IRT because single factor model is problematic as it does not have a sufficient model fit and in bi-factor solution the general alexithymia factor had large number of items with non-sgnificant loadings. Also we could not test bi-factor model in the IRT because than variance-covariance matrix would become non-positive definitive. Thus we selected for IRT analysis factor solution, which was supported by CFA.   -->
-  Results revealed that PAQ items had a good discrimination across the five subscales. With respect to difficulty parameter, PAQ items generally covered parts of a latent trait ranging from -2.5 SD from the middle of $\theta$ up to +2 SD. This suggest that the PAQ subscales primarily measures in individuals with average and below average degree of latent trait. 
+  Results revealed that PAQ items had a good discrimination across the five subscales. The highest discrimination parameter was found in item PAQ_17. With respect to difficulty parameter, PAQ items generally covered parts of a latent trait ranging from -2.5 SD from the middle of $\theta$ up to +2 SD. This suggest that the PAQ subscales primarily measures in individuals with average and below average degree of latent trait. 
   
   Discrimination of the KMSSm items was overall high, with highest value in the item 1 (Table 3). In terms of difficulty parameters, KMSSm items generally covered space of latent trait ranging approximately form - 2 SD from the middle of $\theta$ up to + 0.5 (Table 3). Suggesting more coverage of underlying construct in people with generally lower degree of satisfaction in partnership. Item information function plot suggested that the item 1 assessed the satisfaction in relationship with the highest precision. On contrary, item 2 was least informative (Figure 3). Scale information function suggested that the scale as a whole provides the most information in individuals with below average relationship satisfaction. In individuals with higher degree of marital satisfaction, the scale provides the least information (Figure 4). 
   
   
-```{r}
-
-# results='asis'
-
+```{r results='asis'}
 coef.mod =  list()
-
 for (i in str_subset(str_subset(ls(), "fit_"), "_2p")) {
  coef.extract = mget(str_subset(str_subset(ls(), "fit_"), "_2p"))
  coef.mod[[i]] = coef(coef.extract[[i]], simplify = TRUE, IRTpars = T)
  coef.mod[[i]]$means <- NULL
  coef.mod[[i]]$cov <- NULL
  coef.mod[[i]]$items <- round(coef.mod[[i]]$items, digits = 3)
- #print(i)
- #print(coef.mod[[i]])
- print(knitr::kable(coef.mod[[i]]$items, caption = i))
- #coef.mod[[i]]=knitr::kable(coef.mod[[i]]$items, caption = i)
- #print(apa_table(coef.mod[[i]]$items,caption = i, note = i))
+ #print(knitr::kable(coef.mod[[i]]$items, caption = i)) # if this will be unchecked than it will be printed into present word document
 }
 
 # for better plot:
@@ -1774,24 +1766,38 @@ PAQ_2p_cat_prob <- c(
   P_DIF = P_DIF_TI_plot, layout = c(2, 3))
 update(PAQ_2p_cat_prob, main = "Category Probability Functions (SD4-Machiavellianism)")
 
-
-
-long.tab = reshape2::melt(coef.mod) %>% as_tibble()
+# creating tibble from a list to prepare for flextable
+long.tab = reshape2::melt(coef.mod) %>%
+  as_tibble()
 long.tab.wide = long.tab %>% 
   pivot_wider(names_from = c(Var2), values_from = value) %>%
-  select(!L2) %>% 
   rename(Item = Var1,
-         Subscale = L1)
+         Subscale = L1) %>% 
+  mutate(Subscale = str_replace_all(Subscale, c("fit_" = "", "_2p" = ""))) %>% 
+  mutate(Dups = duplicated(Subscale)) %>% 
+  mutate(Subscale = ifelse(Dups == TRUE, "", Subscale)) %>% 
+  select(!c(L2,Dups))
 ```
 
-```{r}
-# if(length(list.dirs("./Supplementary_materials")) == 0) dir.create("Supplementary_materials")
-# flextable::save_as_docx(coef.mod$fit_G_EOT_2p,
-#                         path = "Supplementary_materials/Supplementary_table_2.docx", pr_section = sect_properties)
+```{r writing the table with item parameters}
+# setting page parameters
+sect_properties2 <- prop_section(
+  page_size = page_size(orient = "landscape",
+    width = 15, height = 13),
+  type = "continuous",
+  page_margins = page_mar())
 
-arsenal::write2word(coef.mod, paste0(getwd(),"/Supplementary_materials/Supplementary_table_2.docx"),quiet = TRUE,
-                    reference_docx =  paste0(getwd(),"/Supplementary_materials/word_template/template.docx")
-                    )
+Supplementary_table_2 <- long.tab.wide %>% 
+  flextable::flextable() %>%
+  flextable::footnote(i = 1, j = 1:2,
+                      value = flextable::as_paragraph((c("Note: N_DIF = Negative-Difficulty identifying feelings, P_DIF = Positive-Difficulty identifying feelings, N_DDF = Negative-Difficulty describing feelings, P_DDF = Positive-Difficulty describing feelings, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, N_DAF = Negative-Difficulty appraising feelings, P_DAF = Positive-Difficulty appraising feelings, G_DAF = General-Difficulty appraising feelings, PAQ = Perth Alexithymia Questionnaire, a = discrimination parameter, b = difficulty parameter"))),
+                      ref_symbols = "") %>%
+  flextable::set_caption(c("The PAQ item difficulty and discrimination parameters")) %>%
+  flextable::width(width = 1.5) %>%
+  flextable::font(fontname = "Times New Roman", part = "all")
+
+flextable::save_as_docx(Supplementary_table_2,
+                        path = "Supplementary_materials/Supplementary_table_2.docx", pr_section = sect_properties2)
 ```
 
 

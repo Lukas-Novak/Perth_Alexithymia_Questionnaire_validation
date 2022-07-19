@@ -11,3 +11,4 @@ git lg "three fac mod"
 git lg "after send of another results version to Anet"
 git stash
 git clean -f
+git lg "prior to remove arsenal pcg and write2word func"
