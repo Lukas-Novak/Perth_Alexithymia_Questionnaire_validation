@@ -1738,12 +1738,13 @@ dev.off()
 #............................................................................................
 #........................
 ```
-<!--  PAQ_17 = highest a parameter (3.175), response 4 almost never head a peak. Hardest item was PAQ_9 (b6 = 4.246), easiest was PAQ_13 (b6 = 1.743) -->
 
 <!-- The five factor solution was used to IRT because single factor model is problematic as it does not have a sufficient model fit and in bi-factor solution the general alexithymia factor had large number of items with non-sgnificant loadings. Also we could not test bi-factor model in the IRT because than variance-covariance matrix would become non-positive definitive. Thus we selected for IRT analysis factor solution, which was supported by CFA.   -->
-  Results revealed that PAQ items had a good discrimination across the five subscales. The highest discrimination parameter was found in item PAQ_17. With respect to difficulty parameter, PAQ items generally covered parts of a latent trait ranging from -2.5 SD from the middle of $\theta$ up to +2 SD. This suggest that the PAQ subscales primarily measures in individuals with average and below average degree of latent trait. 
+  Results revealed that PAQ items had a good discrimination across the five subscales. The highest discrimination parameter was found in item 17 ("*When I’m feeling good, I get confused about what emotion it is*"). With respect to difficulty parameter, hardest item was the item 9 ("*When I’m feeling good, I can’t make sense of those feelings*"). The PAQ items generally covered parts of a latent trait ranging from -2.5 SD from the middle of $\theta$ up to +2 SD. This suggest that the PAQ subscales primarily measures in individuals with average and below average degree of latent trait. 
   
-  Discrimination of the KMSSm items was overall high, with highest value in the item 1 (Table 3). In terms of difficulty parameters, KMSSm items generally covered space of latent trait ranging approximately form - 2 SD from the middle of $\theta$ up to + 0.5 (Table 3). Suggesting more coverage of underlying construct in people with generally lower degree of satisfaction in partnership. Item information function plot suggested that the item 1 assessed the satisfaction in relationship with the highest precision. On contrary, item 2 was least informative (Figure 3). Scale information function suggested that the scale as a whole provides the most information in individuals with below average relationship satisfaction. In individuals with higher degree of marital satisfaction, the scale provides the least information (Figure 4). 
+  
+  
+ Item information function plot suggested that the item 1 assessed the satisfaction in relationship with the highest precision. On contrary, item 2 was least informative (Figure 3). Scale information function suggested that the scale as a whole provides the most information in individuals with below average relationship satisfaction. In individuals with higher degree of marital satisfaction, the scale provides the least information (Figure 4). 
   
   
 ```{r results='asis'}
@@ -1777,6 +1778,31 @@ long.tab.wide = long.tab %>%
   mutate(Dups = duplicated(Subscale)) %>% 
   mutate(Subscale = ifelse(Dups == TRUE, "", Subscale)) %>% 
   select(!c(L2,Dups))
+
+# print figures into word document
+# sample.doc <- read_docx()
+# sample.doc <- body_add_img(sample.doc, src = "IRT_plots/P_DDF/P_DDF_IPF_plot.png", width = 5, height = 5 )
+# sample.doc <- body_add_img(sample.doc, src = "IRT_plots/P_DDF/P_DDF_TI_plot.png", width = 5, height = 5 )
+# print(sample.doc, target = "sample.docx")
+
+plot(fit_P_DIF_2p, type='trace', which.item = 3, facet_items=T,as.table = TRUE, auto.key=list(points=T, lines=F, 
+                                                                                              columns=4,
+                                                                                              space = 'bottom',
+                                                                                              text = c("1",
+                                                                                                       "2",
+                                                                                                       "3",
+                                                                                                       "4",
+                                                                                                       "5",
+                                                                                                       "6",
+                                                                                                       "7"),
+                                                                                              #space = 'top',
+                                                                                              cex = .8),
+     theta_lim = c(-3, 3),
+     main = "")
+
+itemplot(fit_P_DIF_2p,item = "PAQ_17", type = "infotrace",theta_lim = c(-3,3), combine = 7, auto.key = list(space = 'right')
+         #, main = ""
+         )
 ```
 
 ```{r writing the table with item parameters}
@@ -1800,11 +1826,6 @@ flextable::save_as_docx(Supplementary_table_2,
                         path = "Supplementary_materials/Supplementary_table_2.docx", pr_section = sect_properties2)
 ```
 
-
-  Discrimination of the KMSSm items was overall high, with highest value in the item 1 (Table 3). In terms of difficulty parameters, KMSSm items generally covered space of latent trait ranging approximately form - 2 SD from the middle of $\theta$ up to + 0.5 (Table 3). Suggesting more coverage of underlying construct in people with generally lower degree of satisfaction in partnership. Item information function plot suggested that the item 1 assessed the satisfaction in relationship with the highest precision. On contrary, item 2 was least informative (Figure 3). Scale information function suggested that the scale as a whole provides the most information in individuals with below average relationship satisfaction. In individuals with higher degree of marital satisfaction, the scale provides the least information (Figure 4). 
-  
-
-  
 \newpage  
   
 ```{r echo=FALSE}
