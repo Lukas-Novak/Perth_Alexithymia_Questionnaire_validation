@@ -2006,14 +2006,19 @@ tab.1 = tab.1 %>%
 tab.1
 ```
 
-```{r manova, include=FALSE}
+```{r manova, eval=FALSE, include=FALSE}
+# there does not seems that there would be a large difference between PAQ subscales with respect to gender differences 
+#library(ggpubr)
 ggboxplot(data.PAQ, x = "Gender", y = c("PAQ","G_DIF", "G_DDF", "G_EOT"), 
   merge = TRUE, palette = "ggplot2")
-
 
 res.man <- manova(cbind(PAQ, G_DIF, G_DDF, G_EOT) ~ Gender, data = data.PAQ)
 summary.aov(res.man)
 # https://gaopinghuang0.github.io/2017/11/20/MANOVA-notes-and-R-code
+
+res.man <- glm(Gender ~  G_DIF + G_DDF * G_EOT, family = "binomial", data = data.PAQ)
+summary(res.man)
+
 
 # First we need to restructure the data into long format:
 ocdMelt <- data.PAQ %>% 
