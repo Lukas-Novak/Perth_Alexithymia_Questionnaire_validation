@@ -451,44 +451,6 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
   
 # Results
 
-## Socio-demographic results
-
-```{r include=FALSE}
-# apa_theme <- function (ft)  {
-#   ft %>%
-#     flextable::font(fontname = "Times New Roman", part = "all") %>% 
-#     flextable::fontsize(size = 12, part = "all") %>% 
-#     flextable::align(align = "left", part = "all") %>% 
-#     flextable::align(align = "left", part = "header") %>% 
-#     flextable::rotate(rotation = "lrtb", align = "top", part = "body") %>% 
-#     flextable::border_remove() %>% 
-#     flextable::hline_top(border = officer::fp_border(width = 1), part = "all") %>% 
-#     flextable::hline_bottom(border = officer::fp_border(width = 1), part = "all") %>% 
-#     flextable::autofit()
-# }
-
-source("Packages/mult.g.comp.R")
-tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
-            groups = c("economical_status",
-                       "Gender",
-                       "education",
-                       "family_status",
-                       "faith"))
-
-tab.1 = tab.1 %>% 
-  rename(Variable = key)
-
-tab.1
-```
-
-```{r}
-apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
-          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, RSPM = Raven's Progressive Matrices , CRT = Cognitive Reflection Test, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test") 
-```
-
-Results of the Kruskal-Wallis test followed by the Games-Howell and the Dunn test revealed that there are significant differences in socio-demographic groups in the PAQ total and subscale scores: professional workers had significantly higher score in the PAQ total and Vigor, Absorption and Dedication subscales scores as compared with workers. Similarly, chief workers reported higher PAQ total score and also Dedication and Vigor subscale scores compared with workers (see Table 1). In terms of education, people with higher vocational school or university had significantly higher total and Absorption subscale score as compared with people with non graduation high school or lower education (Table 1). There were not other significant differences between socio-demographic groups. For means and standard deviations of the PAQ total and subscale score see online Supplementary table 1.
-
-
 ## Confirmatory Factor analysis, Internal consistency and item statistic
 ```{r Bartlett test and KMO, include=FALSE}
 # POLYCHORIC CORELATION MATRIX
@@ -1103,6 +1065,22 @@ dev.off()
 # update(SD4M_2p_cat_prob, main = "Category Probability Functions (SD4-Machiavellianism)")
 #........................
 ```
+
+```{r alternative way how to plot item information, eval=FALSE, include=FALSE}
+# Item information trace lines - all items
+plot(fit_N_DIF_2p, type='infotrace', which.item = c(1,2,3,4),
+     facet_items=F, 
+     as.table = TRUE, 
+     auto.key=list(points=F,
+                   lines=T,
+                   columns=1,
+                   space = 'inside',
+                   cex = 0.8,
+                    x = .1, y = .9, corner = c(0, 1)), 
+     theta_lim = c(-5, 5), 
+     main="")
+```
+
 <!--  PAQ_14 ("When I’m feeling bad, I get confused about
 what emotion it is.") = highest a parameter (3.831), response 4 almost never head a peak and in PAQ_2 was almost flet. Hardest item was PAQ_2 (b6 = 2.589) easiest was PAQ_20 (b6 = 1.827) -->
 
@@ -1739,6 +1717,10 @@ dev.off()
 #........................
 ```
 
+```{r zip Item response function and item information function plots, include=FALSE}
+zip(zipfile = 'Supplementary_materials/Supplementary material 1', files = 'IRT_plots')
+```
+
 <!-- The five factor solution was used to IRT because single factor model is problematic as it does not have a sufficient model fit and in bi-factor solution the general alexithymia factor had large number of items with non-sgnificant loadings. Also we could not test bi-factor model in the IRT because than variance-covariance matrix would become non-positive definitive. Thus we selected for IRT analysis factor solution, which was supported by CFA.   -->
   
 ### IRT analysis of individual items
@@ -1779,12 +1761,8 @@ itemplot(fit_P_DIF_2p,item = "PAQ_11", type = "infotrace",theta_lim = c(-4,4), c
 (ref:my-figure2-caption) depicts option response function curves (blue lines) and item information function curve (pink line) of the item 11. X-axis depicts degree of latent trait (Difficulty in describing feelings - $\theta$) in Z-scores. Left side of Y-axis reflects probability of endorsing one of the response option of the Likert scale. Each blue line represent response option on the Likert scale ranging from "strongly disagree" (left solid line) to "strongly agree" (right solid line). Right side of Y-axis indicates degree of measurement precision based on what part of latent trait is being measured. 
 
 ### IRT analysis of PAQ subscales
-  Relatively high degree of  The PAQ items generally covered parts of a latent trait ranging from -1.0 SD from the middle of $\theta$ up to +2 SD. This suggest that the PAQ subscales primarily measures alexithymia in individuals with average and below average degree of latent trait. 
   
-  test information function
-  
-  
-  
+  As indicated by figure x, precision of a measurement across PAQ subscales was highest between -1.0 SD from the middle of $\theta$ up to +3 SD approximately. This suggest that the PAQ subscales primarily measures alexithymia in individuals with average and above average degree of alexithymia facets. In general, P_DIF subscale was measuring with the highest precision of all PAQ subscales (Figure x). 
   
 ```{r my-figure3, echo=FALSE, fig.cap="(ref:my-figure3-caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 # for better plot:
@@ -1794,10 +1772,9 @@ PAQ_2p_cat_prob <- c(
   N_DIF = N_DIF_TI_plot, 
   P_DDF = P_DDF_TI_plot,
   P_DIF = P_DIF_TI_plot, layout = c(2, 3))
-update(PAQ_2p_cat_prob, main = "Category Probability Functions (SD4-Machiavellianism)")
+update(PAQ_2p_cat_prob, main = "Category Probability Functions of the PAQ subscales")
 ```
-
-(ref:my-figure3-caption) depicts option response function curves (blue lines) and item information function curve (pink line) of the item 11. X-axis depicts degree of latent trait (Difficulty in describing feelings - $\theta$) in Z-scores. Left side of Y-axis reflects probability of endorsing one of the response option of the Likert scale. Each blue line represent response option on the Likert scale ranging from "strongly disagree" (left solid line) to "strongly agree" (right solid line). Right side of Y-axis indicates degree of measurement precision based on what part of latent trait is being measured. 
+(ref:my-figure3-caption) depicts test information function of the PAQ subscales. The x-axis represents degree of a latent trait i.e. individual facets of alexithymia ($\theta$) standardized to Z - scores. The left side of y-axis depicts degree of precision/information ($I(\theta)$) achieved during measurement of different parts of a latent trait. The right side of y-axis represents standard error of measurement of alexithymia facets. 
 
 <!-- Writing table with a and b parameters -->
   
@@ -1853,8 +1830,6 @@ flextable::save_as_docx(Supplementary_table_2,
 ```
 
 \newpage  
-
-- je třeba doplnit odkaz na supp tab 1  
   
 ```{r include=FALSE}
 # paq.sort.order <- c("IRT Parameters/response options","PAQ_1", "PAQ_2", "PAQ_3", "PAQ_4", "PAQ_5", "PAQ_6", "PAQ_7", 
@@ -1999,44 +1974,63 @@ item.perc.tab <- bind_rows(first.part,second.part) %>%
 item.perc.tab %>% 
   apa_table(caption = "Freqeuncy of responses in the individual items in the PAQ",
             note = "PAQ = Perth Alexithymia Questionnaire")
-  
-```
-  
-  
-(ref:my-figure-caption1) Items information function plot of the three KMSSm items: X-axis represents degree of relationship satisfaction (latent variable) standardized to Z - scores. Y-asis depicts level of information/precision (defined by discrimination and threshold parameters) of individual items - Sample 2 (*n* = `r nrow(data.2)`).
-
-```{r my-Figure3, echo=FALSE, fig.cap="(ref:my-figure-caption111)", echo=FALSE}
-# Item information trace lines - all items
-plot(mod1, type='infotrace', which.item = c(1,2,3),
-     facet_items=F, 
-     as.table = TRUE, 
-     auto.key=list(points=F,
-                   lines=T,
-                   columns=1,
-                   space = 'inside',
-                   cex = 1.1,
-                    x = .6, y = .8, corner = c(0, 1)), 
-     theta_lim = c(-3, 3), 
-     main="")
 ```
 
-(ref:my-figure-caption222) Scale information function of the modified version of the KMSSm - Sample 2 (n = 946). X-axis represents degree of relationship satisfaction (latenet variable) standartized in Z - scores. Y-asis depicts level of information/precision (defined by discrimination and threshold parameters) provided by the scale.
+## Socio-demographic results and group differences between males and females in alexithymia
 
-```{r my-figure222, echo=FALSE, fig.cap="(ref:my-figure-caption222)", echo=FALSE}
-# plot of scale information function and conditional standard errors
-plot(mod1, type = 'info', theta_lim = c(-3, 3), main="")
+```{r include=FALSE}
+# apa_theme <- function (ft)  {
+#   ft %>%
+#     flextable::font(fontname = "Times New Roman", part = "all") %>% 
+#     flextable::fontsize(size = 12, part = "all") %>% 
+#     flextable::align(align = "left", part = "all") %>% 
+#     flextable::align(align = "left", part = "header") %>% 
+#     flextable::rotate(rotation = "lrtb", align = "top", part = "body") %>% 
+#     flextable::border_remove() %>% 
+#     flextable::hline_top(border = officer::fp_border(width = 1), part = "all") %>% 
+#     flextable::hline_bottom(border = officer::fp_border(width = 1), part = "all") %>% 
+#     flextable::autofit()
+# }
+
+source("Packages/mult.g.comp.R")
+tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
+            groups = c("economical_status",
+                       "Gender",
+                       "education",
+                       "family_status",
+                       "faith"))
+
+tab.1 = tab.1 %>% 
+  rename(Variable = key)
+
+tab.1
 ```
 
-```{r echo=FALSE}
-# creating table 
-PAQ.items.des %>% 
-  as_tibble(rownames = NA) %>% 
-     mutate_all(~(replace(., is.na(.), ""))) %>% 
-  as_huxtable(add_colnames = F) %>% 
-  apa_table(
-          caption = "Item statistic and Polychoric correlations between the PAQ items", 
-          note = "* p < 0.05; ** p < 0.01; *** p < 0.001, M = Mean, SD = Standard Deviation, ITC = Item-total correlation corrected for scale reliability and item overlap")
+```{r manova, include=FALSE}
+ggboxplot(data.PAQ, x = "Gender", y = c("PAQ","G_DIF", "G_DDF", "G_EOT"), 
+  merge = TRUE, palette = "ggplot2")
+
+
+res.man <- manova(cbind(PAQ, G_DIF, G_DDF, G_EOT) ~ Gender, data = data.PAQ)
+summary.aov(res.man)
+# https://gaopinghuang0.github.io/2017/11/20/MANOVA-notes-and-R-code
+
+# First we need to restructure the data into long format:
+ocdMelt <- data.PAQ %>% 
+  select(G_DIF, G_DDF, G_EOT, Gender) %>% 
+  pivot_longer(cols = c(G_DIF, G_DDF, G_EOT), names_to = "names", values_to = "val")
+
+# plot
+ggplot(ocdMelt, aes(x = names, y = val, color = Gender))+ geom_boxplot() + labs(x='Group', y='Score', color='Outcome_Measure')
 ```
+
+  Differences between socio-demographic groups in PAQ total and subscales score are presented in Table 1. Results of the Wilcoxon test indicated that in line with our hypothesis (H2) males had significantly higher PAQ total score as compared with females (Table 1). In accordance with our hypothesis (H2b) males had significantly higher generalized difficulty in describing feelings as compared with females. Welsh test revealed that congruently with our hypothesis (H2c) males had significantly higher generalized externally oriented thinking as compared with females. On contrary to (H2a) no significant difference between males and females in generalized difficulty in identifying feelings was found. The MANOVA results suggested that difference between males and females was highest in generalized externally oriented thinking as compared with other PAQ subscales. There were no other significant differences between socio-demographic groups in alexithymia.
+
+```{r}
+apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
+          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, RSPM = Raven's Progressive Matrices , CRT = Cognitive Reflection Test, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test") 
+```
+
 
 ## Correlational analysis
 
@@ -2069,57 +2063,10 @@ iter.cor.teq.fin.data$apa = iter.cor.teq.fin.data$apa %>%
 
 ```{r echo=FALSE}
 apa_table(iter.cor.teq.fin.data$apa, caption = "Correaltion matrix of the PAQ subscales, TEQ, personality characteristics and socio-demographic indicators",
-          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; SD = standard deviation, M = mean, N_DIF = Negative-Difficulty identifying feelings, P_DIF = Positive-Difficulty identifying feelings, N_DDF = Negative-Difficulty describing feelings, P_DDF = Positive-Difficulty describing feelings, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, N_DAF = Negative-Difficulty appraising feelings, P_DAF = Positive-Difficulty appraising feelings, G_DAF = General-Difficulty appraising feelings, PAQ = Perth Alexithymia Questionnaire, OASIS = Overall Anxiety Severity and Impairment Scale, ODSIS = Overall Depression Severity and Impairment Scale") 
+          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; SD = standard deviation, M = mean, N_DIF = Negative-Difficulty identifying feelings, P_DIF = Positive-Difficulty identifying feelings, N_DDF = Negative-Difficulty describing feelings, P_DDF = Positive-Difficulty describing feelings, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, N_DAF = Negative-Difficulty appraising feelings, P_DAF = Positive-Difficulty appraising feelings, G_DAF = General-Difficulty appraising feelings, PAQ = Perth Alexithymia Questionnaire, OASIS = Overall Anxiety Severity and Impairment Scale, ODSIS = Overall Depression Severity and Impairment Scale, TEQ = Toronto Empathy Questionnaire, BFI_N = Big Five Invenvory - Neuroticism subscale") 
 ```
 
 \newpage
-
-## Group differences between males and females in alexithymia
-
-- je třeba u testování socio-demografických rozdílů říci, že nevyšel vztah mezi G_DIF a pohlavím, páč to nemáme v tabulce 1 zanesené. 
-
-
-In line with our hypothesis (H2), males had significantly higher PAQ total score as compared with females (Figure 1). 
-
-```{r my-figure1, echo=FALSE, fig.cap="(ref:my-figure1-caption)", fig.height=6, fig.width=8.5, message=FALSE, warning=FALSE}
-data.PAQ %>% 
-ggstatsplot::ggbetweenstats(x = Gender, "PAQ", p.adjust.method = "bonferroni", messages = T)
-```
-
-On contrary to (H2a) no significant difference between males and females in generalized difficulty in identifying feelings was found (Figure 2). 
-
-```{r my-figure2, echo=FALSE, fig.cap="(ref:my-figure2-caption)", fig.height=6, fig.width=8.5, message=FALSE, warning=FALSE}
-data.PAQ %>% 
-ggstatsplot::ggbetweenstats(x = Gender, "G_DIF", p.adjust.method = "bonferroni", messages = T)
-```
-
-In accordance with our hypothesis (H2b) males had significantly higher generalized difficulty in describing feelings as compared with females (Figure 3) 
-
-```{r my-figure3, echo=FALSE, fig.cap="(ref:my-figure3-caption)", fig.height=6, fig.width=8.5, message=FALSE, warning=FALSE}
-data.PAQ %>% 
-ggstatsplot::ggbetweenstats(x = Gender, "G_DDF", p.adjust.method = "bonferroni", messages = T)
-```
-
-Congruently with our hypothesis (H2c) males had significantly higher generalized externally oriented thinking as compared with females (Figure 4). Taken together, difference between males and females in generalized externally oriented thinking was the highest as compared with other PAQ subscales. 
-
-```{r my-figure4, echo=FALSE, fig.cap="(ref:my-figure4-caption)", fig.height=6, fig.width=8.5, message=FALSE, warning=FALSE}
-data.PAQ %>% 
-ggstatsplot::ggbetweenstats(x = Gender, "G_EOT", p.adjust.method = "bonferroni", messages = T)
-```
-
-```{r manova, include=FALSE}
-res.man <- manova(cbind(PAQ, G_DIF, G_DDF, G_EOT) ~ Gender, data = data.PAQ)
-summary.aov(res.man)
-# https://gaopinghuang0.github.io/2017/11/20/MANOVA-notes-and-R-code
-
-# First we need to restructure the data into long format:
-ocdMelt <- data.PAQ %>% 
-  select(G_DIF, G_DDF, G_EOT, Gender) %>% 
-  pivot_longer(cols = c(G_DIF, G_DDF, G_EOT), names_to = "names", values_to = "val")
-
-# plot
-ggplot(ocdMelt, aes(x = names, y = val, color = Gender))+ geom_boxplot() + labs(x='Group', y='Score', color='Outcome_Measure')
-```
 
 ## Regression analysis 
 ```{r The 1. REGRESSION-SPSQ, include=FALSE}

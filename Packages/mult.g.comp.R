@@ -90,7 +90,7 @@
 #' @export
 #......................................................
 
-mult.g.comp = function(df,outcome.var,groups) {
+mult.g.comp = function(df,outcome.var,groups,desc.stat = NULL) {
   {
     desc.tab = function(groups, outcome.var, df) {
       factors.dat = df %>% select(where(is.factor)) %>% names()
