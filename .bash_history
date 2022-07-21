@@ -12,3 +12,5 @@ git lg "after send of another results version to Anet"
 git stash
 git clean -f
 git lg "prior to remove arsenal pcg and write2word func"
+git lg "added_IRT_results"
+git pull
