@@ -2216,15 +2216,19 @@ On contrary to our hypothesis (H4), there was no relationship between between ei
 
 # Discussion
 
-It was also revealed that
+  It was also revealed that bi-factor structure fitted best with the data. Moreover, results of the IRT suggested that the PAQ subscales measures with relatively high degree of precision in participants with above average degree of alexithymia. Measurement invariance testing indicated that the PAQ measures alexithymia invariantly between people who are single and in partnership.  
 
-## Factor structure
+## Psychometric analysis
 
-Results of the CFA supported the bifactor solution of the Czech version of the PAQ. These results are consistent with previous studies, in which bifactor model of the PAQ was also supported [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018]. Our results however indicated that in bifactor solution some items had non-significant loading to the general alexithymia factor. This suggest that some items are no longer related to general alexithymia factor after the effect of individual factors is taken into account. This finding seems to provide arguments for scoring the PAQ based on individual factors rather than based on sum of all PAQ items.
+  Results of the CFA supported the bifactor solution of the Czech version of the PAQ. These results are consistent with previous studies, in which bifactor model of the PAQ was also supported [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018]. Our results however indicated that in bifactor solution some items had non-significant loading to the general alexithymia factor. This suggest that some items are no longer related to general alexithymia factor after the effect of individual factors is taken into account. This finding seems to provide arguments for scoring the PAQ based on individual factors rather than based on sum of all PAQ items.
+
+Our findings indicated that the highest precision of measurement is reached in individuals which above average degree of alexithymia. This finding can not be compared with previous studies, as this is the first study examining the PAQ psychometric properties using the IRT. This findings seems to suggest that especially in individuals with below average degree of alexithymia the PAQ assesses with higher degree of measurement error. Due to this measurement error, it is possible that some differences in alexithymia between e.g. socio-demographic groups were not observed. On the other hand, due to relatively high statistical power and high discrimination ability of the PAQ items, it does not seems to be likely that absence of difference between socio-demographic groups (except for gender) would be primary caused by low precision of measurement. Rather, factors associated with our study sample composition (e.g. homogeneity of participants) might play a main role.          
 
 ## Implications for theory
 
 **Implications for research and practice**
+
+  Our findings seems to imply that researchers using PAQ scores as a dichotomizated variables should take into account the fact that subcales scores are more inaccurate in respondents with below average degree of the alexithymia facets. Dichotomization of the PAQ score might result in relatively high degree of noice and thus in decreased ability of a dichotomized variable to detect an effect. The degree of noice can be especially high in situations, when cut-off score distinguishing respondents on "high" and "low" in alexithymia is based on a on lower quntailes.      
 
 # Supplementary material
 
