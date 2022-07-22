@@ -1,0 +1,13 @@
+%>%	pipe
+apa_matrix	apa_matrix
+check_classes	check_classes
+corx	corx
+digits	digits
+get_cor	get_cor
+partial_matrix	partial_matrix
+par_matrix	par_matrix
+plot.corx	plot.corx
+plot_mds	plot_mds
+print.corx	print.corx
+star_matrix	star_matrix
+to_clipboard	to_clipboard
