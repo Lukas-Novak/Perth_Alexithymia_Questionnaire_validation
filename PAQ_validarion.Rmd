@@ -807,39 +807,6 @@ tab.loadings %>%
            N_DDF = Negative-Difficulty describing feelings,
            P_DDF = Positive-Difficulty describing feelings,
            G_EOT = General-Externally orientated thinking")
-
-
-#......................................................................
-# Building automatic regression
-#......................................................................
-# - next step is to either add column across lists allowing to calculate Bonferroni correction for each analysis in a list or:
-# - convert list to data frame or tibble object and do remaining operations there (as in the function below where a and b parameters are extracted from individual models)
-
-# pokus.var = c("N_DIF","P_DIF","N_DDF","OASIS")
-# indep.var = c("TEQ")
-# dat = "data.PAQ"
-# models= list()
-
-
-# for (dep.var in  pokus.var) {
-#   data.func = get(dat)
-# models[[dep.var]] <- lm(data.func[[dep.var]] ~ data.func[[indep.var]], data =data.func)
-# models[[dep.var]] <- summary(models[[dep.var]])
-# models[[dep.var]] <- models[[dep.var]]$coefficients
-# models[[dep.var]] <- models[[dep.var]] %>%
-#   as_tibble(rownames = "NA") %>%
-#   mutate_all(~(replace(., str_detect(., "data.func"), "TEQ"))) %>%
-#   filter(if_any(everything(.),  ~str_detect(., indep.var)))
-# models[[dep.var]]$adj_pval <- as.numeric(models[[dep.var]]$`Pr(>|t|)`)/length(pokus.var)
-# models[[dep.var]]$adj <-  c(adj_pval[[1]],6)
-
-# models = models %>% 
-# map(~mutate(.,subtr(adj_pval*5)))
-# 
-# models <- models %>% 
-#   mutate(across(ends_with("adj_pval"), ~abs(adj_pval/5)))
-print(models)
-}
 ```
 
 <!-- Item statistic -->
@@ -1879,7 +1846,7 @@ itemplot(fit_P_DIF_2p,item = "PAQ_17", type = "infotrace",theta_lim = c(-4,4), c
 #      main = "")
 ```
 
-(ref:my-figure1-caption) depicts option response function curves (blue lines) and item information function curve (pink line) of the item 17. X-axis depicts degree of latent trait (Difficulty in describing feelings - $\theta$) in Z-scores. Left side of Y-axis reflects probability of endorsing one of the response option of the Likert scale. Each blue line represent response option on the Likert scale ranging from "strongly disagree" (left solid line) to "strongly agree" (right solid line). Right side of Y-axis indicates degree of measurement precision based on what part of latent trait is being measured.
+(ref:my-figure1-caption) depicts option response function curves (blue lines) and item information function curve (pink line) of the item 17. The x-axis depicts degree of latent trait (Difficulty in describing feelings - $\theta$) in Z-scores. Left side of Y-axis reflects probability of endorsing one of the response option of the Likert scale. Each blue line represent response option on the Likert scale ranging from "strongly disagree" (left solid line) to "strongly agree" (right solid line). Right side of Y-axis indicates degree of measurement precision based on what part of latent trait is being measured.
 
 With respect to difficulty parameter, hardest item was the item 11 ("*Usually, I try to avoid thinking about what I'm feeling.*"). As compared with item 17, item 11 was able to measure similar construct (i.e. difficulty in describing feelings) in individuals with higher degree of the latent trait. Thus, this was the only item of the PAQ assessing very high degree of alexithymia (Figure 2). Option response functions and item information functions for all PAQ items are presented in Supplementary material 1.
 
@@ -2094,10 +2061,13 @@ second.part <- irt.tab.1 %>%
 second.part <- rbind(names(second.part), second.part)
 colnames(second.part) <- 1:length(second.part)
 
-item.perc.tab <- bind_rows(first.part,second.part) %>%
+item.perc.tab <-  bind_rows(first.part,second.part) %>%
   mutate_all(~replace(., is.na(.), "")) %>%
   mutate_all(~replace(., str_detect(., "NA"), "---")) %>% 
-  janitor::row_to_names(row_number = 1)
+  janitor::row_to_names(row_number = 1) %>% 
+   as_tibble(rownames = "rm") %>% 
+   select(-rm)
+  
   # apa_table(caption = "Treshold (b) parameters, item discrimination (a) and freqeuncy of responses of PAQ",
   #           note = "PAQ = Perth Alexithymia Questionnaire")
 ```
@@ -2134,8 +2104,6 @@ tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
 
 tab.1 = tab.1 %>% 
   rename(Variable = key)
-
-tab.1
 ```
 
 ```{r manova, eval=FALSE, include=FALSE}
@@ -2252,7 +2220,7 @@ It was also revealed that
 
 ## Factor structure
 
-Results of the CFA supported the bifactor solution of the Czech version of the PAQ. These results are consistent with previous studies, in which bifactor model of the PAQ was also supported (REFERENCE). Our results however indicated that in bifactor solution some items had non-significant loading to the general alexithymia factor. This suggest that some items are no longer related to general alexithymia factor after the effect of individual factors is taken into account. This finding seems to provide arguments for scoring the PAQ based on individual factors rather than based on sum of all PAQ items.
+Results of the CFA supported the bifactor solution of the Czech version of the PAQ. These results are consistent with previous studies, in which bifactor model of the PAQ was also supported [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018]. Our results however indicated that in bifactor solution some items had non-significant loading to the general alexithymia factor. This suggest that some items are no longer related to general alexithymia factor after the effect of individual factors is taken into account. This finding seems to provide arguments for scoring the PAQ based on individual factors rather than based on sum of all PAQ items.
 
 ## Implications for theory
 
