@@ -46,7 +46,6 @@ abstract: |
   
   One sentence clearly stating the **general problem** being addressed by  this particular study.
   
-  Results: 
   
   
   One sentence summarizing the main result (with the words "**here we show**" or their equivalent).
@@ -58,6 +57,7 @@ abstract: |
   Two or three sentences to provide a **broader perspective**, readily comprehensible to a scientist in any discipline.
   
   
+  Results: 
   <!-- https://tinyurl.com/ybremelq -->
 keywords          : "keywords"
 wordcount         : "X"
@@ -870,7 +870,7 @@ flextable::save_as_docx(Supplementary_table_1,
 
 ## Invariance testing
 
-  Results of measurement invariance testing are presented in Table x. It was revealed that between configure, metric, scalar and strict model  $\Delta$ in CFI was \< 0.01 and in RMSEA < 0.015. Taken together, these results suggests that the PAQ assess alexithymia equivalently in those who are in relationship and those who are not.
+  Results of measurement invariance testing are presented in Table 3. It was revealed that between configure, metric, scalar and strict model  $\Delta$ in CFI was \< 0.01 and $\Delta$ in RMSEA < 0.015. Taken together, these results suggests that the PAQ assess alexithymia equivalently in those who are in relationship and those who are not.
 
 ```{r family_status invariance, include=FALSE}
 # we also tested, whether bi-factor solution is also invariant; it was revealed that it is fully invariant
@@ -1187,10 +1187,9 @@ plot(fit_N_DIF_2p, type='infotrace', which.item = c(1,2,3,4),
      main="")
 ```
 
-```{=html}
 <!--  PAQ_14 ("When I’m feeling bad, I get confused about
 what emotion it is.") = highest a parameter (3.831), response 4 almost never head a peak and in PAQ_2 was almost flet. Hardest item was PAQ_2 (b6 = 2.589) easiest was PAQ_20 (b6 = 1.827) -->
-```
+
 ```{r iterm-response theory P_DIF, include=FALSE}
 #..............................................................................................................................
 # P_DIF
@@ -1832,11 +1831,11 @@ dev.off()
 zip(zipfile = 'Supplementary_materials/Supplementary material 1', files = 'IRT_plots')
 ```
 
-<!-- The five factor solution was used to IRT because single factor model is problematic as it does not have a sufficient model fit and in bi-factor solution the general alexithymia factor had large number of items with non-sgnificant loadings. Also we could not test bi-factor model in the IRT because than variance-covariance matrix would become non-positive definitive. Thus we selected for IRT analysis factor solution, which was supported by CFA.   -->
+<!-- The five factor solution was used to IRT because single factor model is problematic as it does not have a sufficient model fit and in bi-factor solution the general alexithymia factor had large number of items with non-significant loadings. Also we could not test bi-factor model in the IRT because than variance-covariance matrix would become non-positive definitive. Thus we selected for IRT analysis factor solution, which was supported by CFA.   -->
 
 ### IRT analysis of individual items
 
-Results revealed that PAQ items had a good discrimination across the five subscales. The highest discrimination parameter was found in item 17 ("*When I'm feeling good, I get confused about what emotion it is*"). Figure 1 depicts option response function and the information function of the item 17: high precision of measurement is reached primarily in individuals with above average degree of difficulty in describing feelings. Discrimination parameters for all PAQ item are presented in Supplementary Table 1.
+Results revealed that PAQ items had a good discrimination across the five subscales. The highest discrimination parameter was found in item 17 ("*When I'm feeling good, I get confused about what emotion it is*"). The Figure 2 depicts option response function and the information function of the item 17: high precision of measurement is reached primarily in individuals with above average degree of difficulty in describing feelings. Discrimination parameters for all PAQ item are presented in Supplementary Table 1.
 
 ```{r my-figure2, echo=FALSE, fig.cap="(ref:my-figure2-caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 itemplot(fit_P_DIF_2p,item = "PAQ_17", type = "infotrace",theta_lim = c(-4,4), combine = 7, auto.key = list(space = 'right')
@@ -1860,7 +1859,7 @@ itemplot(fit_P_DIF_2p,item = "PAQ_17", type = "infotrace",theta_lim = c(-4,4), c
 
 (ref:my-figure2-caption) depicts option response function curves (blue lines) and item information function curve (pink line) of the item 17. The x-axis depicts degree of latent trait (Difficulty in describing feelings - $\theta$) in Z-scores. Left side of Y-axis reflects probability of endorsing one of the response option of the Likert scale. Each blue line represent response option on the Likert scale ranging from "strongly disagree" (left solid line) to "strongly agree" (right solid line). Right side of Y-axis indicates degree of measurement precision based on what part of latent trait is being measured.
 
-With respect to difficulty parameter, hardest item was the item 11 ("*Usually, I try to avoid thinking about what I'm feeling.*"). As compared with item 17, item 11 was able to measure similar construct (i.e. difficulty in describing feelings) in individuals with higher degree of the latent trait. Thus, this was the only item of the PAQ assessing very high degree of alexithymia (Figure 2). Option response functions and item information function curves for all PAQ items are presented in Supplementary material 1.
+  With respect to difficulty parameter, hardest item was the item 11 (“Usually, I try to avoid thinking about what I’m feeling.”). Unlike the item 17, item 11 was able to measure similar construct (i.e. difficulty in describing feelings) in individuals with higher degree of the latent trait. Taken together, this was the only item of the PAQ with ability to measure very high degree of difficulty in describing feelings (Figure 3). Option response functions and item information function curves for all PAQ items are presented in Supplementary material 1.
 
 ```{r my-figure3, echo=FALSE, fig.cap="(ref:my-figure3-caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 itemplot(fit_P_DIF_2p,item = "PAQ_11", type = "infotrace",theta_lim = c(-4,4), combine = 7, auto.key = list(space = 'right')
@@ -1872,7 +1871,7 @@ itemplot(fit_P_DIF_2p,item = "PAQ_11", type = "infotrace",theta_lim = c(-4,4), c
 
 ### IRT analysis of PAQ subscales
 
-As indicated by figure x, precision of a measurement across PAQ subscales was highest between -1.0 SD from the middle of $\theta$ up to +3 SD approximately. This suggest that the PAQ subscales primarily measures alexithymia in individuals with average and above average degree of alexithymia facets. In general, P_DIF subscale was measuring with the highest precision of all PAQ subscales (Figure x).
+As indicated by figure 4, precision of a measurement across PAQ subscales was highest between -1.0 SD from the middle of θ up to +3 SD approximately. The P_DIF subscale was measuring with the highest precision of all PAQ subscales (Figure 4). Taken together, the PAQ subscales provides highly reliable measurement in individuals with average and above average degree of alexithymia (Figure 4). Response frequencies to all PAQ items are presented in Supplementary table 3.
 
 ```{r my-figure4, echo=FALSE, fig.cap="(ref:my-figure4-caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 # for better plot:
@@ -1882,7 +1881,7 @@ PAQ_2p_cat_prob <- c(
   N_DIF = N_DIF_TI_plot, 
   P_DDF = P_DDF_TI_plot,
   P_DIF = P_DIF_TI_plot, layout = c(2, 3))
-update(PAQ_2p_cat_prob, main = "Category Probability Functions of the PAQ subscales")
+update(PAQ_2p_cat_prob, main = "Information function of the PAQ subscales")
 ```
 
 (ref:my-figure4-caption) depicts test information function of the PAQ subscales. The x-axis represents degree of a latent trait i.e. individual facets of alexithymia ($\theta$) standardized to Z - scores. The left side of y-axis depicts degree of precision/information ($I(\theta)$) achieved during measurement of different parts of a latent trait. The right side of y-axis represents standard error of measurement of alexithymia facets.
@@ -2085,9 +2084,24 @@ item.perc.tab <-  bind_rows(first.part,second.part) %>%
 ```
 
 ```{r echo=FALSE}
-item.perc.tab %>% 
-  apa_table(caption = "Freqeuncy of responses in the individual items in the PAQ",
-            note = "PAQ = Perth Alexithymia Questionnaire")
+# setting page parameters
+sect_properties3 <- prop_section(
+  page_size = page_size(orient = "landscape",
+    width = 25, height = 12),
+  type = "continuous",
+  page_margins = page_mar())
+
+Supplementary_table_3 <- item.perc.tab %>% 
+  flextable::flextable() %>%
+  flextable::footnote(i = 1, j = 1:2,
+                      value = flextable::as_paragraph((c("Note: PAQ = Perth Alexithymia Questionnaire"))),
+                      ref_symbols = "") %>%
+  flextable::set_caption(c("Frequency of responses in the individual items in the PAQ")) %>%
+  flextable::width(width = 1.5) %>%
+  flextable::font(fontname = "Times New Roman", part = "all")
+
+flextable::save_as_docx(Supplementary_table_3,
+                        path = "Supplementary_materials/Supplementary_table_3.docx", pr_section = sect_properties3)
 ```
 
 ## Socio-demographic results and group differences between males and females in alexithymia
@@ -2141,16 +2155,16 @@ ocdMelt <- data.PAQ %>%
 ggplot(ocdMelt, aes(x = names, y = val, color = Gender))+ geom_boxplot() + labs(x='Group', y='Score', color='Outcome_Measure')
 ```
 
-Differences between socio-demographic groups in PAQ total and subscales score are presented in Table 1. Results of the Wilcoxon test indicated that in line with our hypothesis (H2) males had significantly higher PAQ total score as compared with females (Table 1). In accordance with our hypothesis (H2b) males had significantly higher generalized difficulty in describing feelings as compared with females. Welsh test revealed that congruently with our hypothesis (H2c) males had significantly higher generalized externally oriented thinking as compared with females. On contrary to (H2a) no significant difference between males and females in generalized difficulty in identifying feelings was found. The MANOVA results suggested that difference between males and females was highest in generalized externally oriented thinking as compared with other PAQ subscales. There were no other significant differences between socio-demographic groups in alexithymia.
+  Differences between socio-demographic groups in PAQ total and subscales score are presented in Table 4. Results of the Wilcoxon test indicated that in line with our hypothesis (H2) males had significantly higher PAQ total score as compared with females (Table 1). In accordance with our hypothesis (H2b) males had significantly higher generalized difficulty in describing feelings as compared with females. Welsh test revealed that congruently with our hypothesis (H2c) males had significantly higher generalized externally oriented thinking as compared with females. On contrary to (H2a) no significant difference between males and females in generalized difficulty in identifying feelings was found. Difference between males and females was highest in generalized externally oriented thinking as compared with other PAQ subscales. There were no other significant differences between socio-demographic groups in alexithymia.
 
 ```{r}
 apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
-          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, RSPM = Raven's Progressive Matrices , CRT = Cognitive Reflection Test, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test") 
+          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, PAQ = Perth Alexithymia Questionnaire, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test, t values represents results of Welch’s test") 
 ```
 
 ## Correlational analysis
 
-Results of the correlation analysis are presented in table x. Spearman correlation coefficient indicated that in contrast to H1, there was no significant relationship between the PAQ total score and empathy. It was also revealed that in contrast with our hypotheses (H1a), there was no significant correlation between generalized difficulty in identifying feelings (G_DIF) and empathy. On contrary with our hypothesis (H1b) no significant correlation was observed between generalized difficulty in describing feelings (G_DDF) and empathy. Finally in line with our hypothesis (H1c), a significant-negative correlation between generalized external oriented thinking (G_EOT) and empathy was found.
+  Results of the correlation analysis are presented in table 5. Spearman correlation coefficient indicated that in line with our hypothesis (H1c), a significant-negative correlation between generalized external oriented thinking (G_EOT) and empathy was found. Congruently with our hypotheses (H5,H6,H7) we found significant-positive relationship between alexithymia and depression, anxiety and neuroticism respectively. However, in contrast to our hypothesis, there was no significant relationship between the PAQ total score (H1), generalized difficulty in identifying feelings (H1a), generalized difficulty in describing feelings (H1b) and empathy.
 
 ```{r correlation table, include=FALSE}
 variab.cor.data=data.PAQ[, c("TEQ","PAQ","OASIS","ODSIS","G_DAF",
@@ -2224,11 +2238,11 @@ reges.2.neuro %>% summary()
 reges.2.apa.neuro=apa_print(reges.2.neuro)
 ```
 
-On contrary to our hypothesis (H4), there was no relationship between between either SPSQ total score and PAQ: `r reges.1.apa$full_result$SPSQ` or between SPSQ sensory subcale score and PAQ: `r reges.2.apa$full_result$SPSQ`. However, this relationship become significant after we controlled for neuroticism in SPSQ total score `r reges.1.apa.neuro$full_result$SPSQ`. In sensory subscale this relationship was non-significant although p-value was fairly close to significance threshold: `r reges.2.apa.neuro$full_result$SPSQ_S`.
+  On contrary to our hypothesis (H4), there was no relationship between between either SPSQ total score and PAQ total score: `r reges.1.apa$full_result$SPSQ` or between SPSQ sensory subscale score and PAQ total score: `r reges.2.apa$full_result$SPSQ`. However, after neuroticism was taken into account, this relationship become significant in SPSQ total score `r reges.1.apa.neuro$full_result$SPSQ`.In SPSQ sensory subscale, this relationship remained non-significant although p-value was fairly close to significance threshold: `r reges.2.apa.neuro$full_result$SPSQ_S`.
 
 # Discussion
 
-  It was also revealed that bi-factor structure fitted best with the data. Moreover, results of the IRT suggested that the PAQ subscales measures with relatively high degree of precision in participants with above average degree of alexithymia. Measurement invariance testing indicated that the PAQ measures alexithymia invariantly between people who are single and in partnership.  
+  It was also revealed that bi-factor structure fitted best with the data. Moreover, results of the IRT suggested that the PAQ subscales measures with relatively high degree of precision in participants with above average degree of alexithymia. Measurement invariance testing indicated that the PAQ measures alexithymia invariantly between people who are single and in partnership.
 
 ## Psychometric analysis
 
@@ -2238,7 +2252,7 @@ Our findings indicated that the highest precision of measurement is reached in i
 
 ## Implications for theory
 
-**Implications for research and practice**
+**Implications for research**
 
 Our findings seem to imply that researchers using PAQ scores as a dichotomizated variables should take into account the fact that subcales scores are more inaccurate in respondents with below average degree of the alexithymia facets. Dichotomization of the PAQ score might result in relatively high degree of noise in variable resulting from dichotomization. This higher degree of random noise might in turn decrease ability of a dichotomized variable to detect an effect. The degree of noise can be especially high in situations, when cut-off score distinguishing respondents on “high” and “low” in alexithymia is based on a on lower quantiles of a scale scores.
 
