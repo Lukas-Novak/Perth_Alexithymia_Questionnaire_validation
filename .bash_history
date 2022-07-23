@@ -15,3 +15,4 @@ git lg "prior to remove arsenal pcg and write2word func"
 git lg "added_IRT_results"
 git pull
 git lg "after play with regression"
+git lg "fix of typos"

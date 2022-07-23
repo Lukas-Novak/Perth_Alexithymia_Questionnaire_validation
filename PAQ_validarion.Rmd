@@ -661,7 +661,7 @@ modificationindices(PAQ.bifac.fac, sort. = T) # how can we improve our model
 fitmeasures(PAQ.bifac.fac) # chisq.scaled - robust bifac
 # exporting fit indexes
 mod.fit.indicies =
-  c("Bifactor factor model", as.table(fitMeasures(PAQ.bifac.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
+  c("Modified bifactor factor model", as.table(fitMeasures(PAQ.bifac.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
                                                                            "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
                                                                            "rmsea.ci.upper.scaled", 'srmr')]) %>% 
       round(digits = 3)) %>%
@@ -700,7 +700,7 @@ mod.fit.indicies %>%
            note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
 ```
 
-In this final solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to a large positive values: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2). Negative factor loadings were however non-significant. Correlation between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
+In this modified bi-factor solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to a large positive values: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2). Negative factor loadings were however non-significant. Correlation between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
 
 <!-- Factor loading and internal consistency table -->
 
@@ -779,13 +779,13 @@ PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, dig
     select(lhs,op,rhs,std.all,pvalue) %>% 
     pivot_wider(id_cols = rhs, names_from = lhs, values_from = c(std.all,pvalue)) %>% 
     mutate(across(ends_with(c("_lat","_Alexithymia")), ~round(. ,digits = 2))) %>% 
-    mutate(across(starts_with("pvalue_"), ~format_p(.))) %>% 
-    mutate(std.all_G_EOT_lat = paste0(std.all_G_EOT_lat," (",pvalue_G_EOT_lat,")")) %>% 
-    mutate(std.all_N_DIF_lat = paste0(std.all_N_DIF_lat," (",pvalue_N_DIF_lat,")")) %>% 
-    mutate(std.all_P_DIF_lat = paste0(std.all_P_DIF_lat," (",pvalue_P_DIF_lat,")")) %>% 
-    mutate(std.all_N_DDF_lat = paste0(std.all_N_DDF_lat," (",pvalue_N_DDF_lat,")")) %>%  
-    mutate(std.all_P_DDF_lat = paste0(std.all_P_DDF_lat," (",pvalue_P_DDF_lat,")")) %>% 
-    mutate(std.all_Alexithymia = paste0(std.all_Alexithymia," (",pvalue_Alexithymia,")")) %>% 
+    mutate(across(starts_with("pvalue_"), ~format_p(., stars_only = T))) %>% 
+    mutate(std.all_G_EOT_lat = paste0(std.all_G_EOT_lat,pvalue_G_EOT_lat)) %>% 
+    mutate(std.all_N_DIF_lat = paste0(std.all_N_DIF_lat,pvalue_N_DIF_lat)) %>% 
+    mutate(std.all_P_DIF_lat = paste0(std.all_P_DIF_lat,pvalue_P_DIF_lat)) %>% 
+    mutate(std.all_N_DDF_lat = paste0(std.all_N_DDF_lat,pvalue_N_DDF_lat)) %>%  
+    mutate(std.all_P_DDF_lat = paste0(std.all_P_DDF_lat,pvalue_P_DDF_lat)) %>% 
+    mutate(std.all_Alexithymia = paste0(std.all_Alexithymia," ",pvalue_Alexithymia,"")) %>% 
     mutate_all(~(replace(., str_detect(., "NA"), ""))) %>% 
     select(!starts_with("pvalue")) %>% 
   add_row(rhs = "Omega reliability", .before = 1) %>% 
@@ -810,7 +810,7 @@ PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, dig
 
 ```{r echo=FALSE}
 tab.loadings %>% 
- apa_table(caption = "Factor loadings of the PAQ items in the bifactor model and internal consistency",
+ apa_table(caption = "Factor loadings of the PAQ items in the modified bifactor model and internal consistency",
            col.names=c("","G_EOT","N_DIF","P_DIF","N_DDF","P_DDF", "Alexithymia"),
            span_text_columns = F,escape = TRUE,
            note = "Alexithymia = stands for general alexithymia factor,
@@ -818,7 +818,8 @@ tab.loadings %>%
            P_DIF = Positive-Difficulty identifying feelings,
            N_DDF = Negative-Difficulty describing feelings,
            P_DDF = Positive-Difficulty describing feelings,
-           G_EOT = General-Externally orientated thinking")
+           G_EOT = General-Externally orientated thinking,
+           * p < 0.05; ** p < 0.01; *** p < 0.001")
 ```
 
 <!-- Item statistic -->
@@ -846,8 +847,7 @@ Supplementary_table_1 <- iter.cor.teq.fin.data$apa %>%
          kurtosis = kurtosis) %>% 
   flextable::flextable() %>%
   flextable::footnote(i = 1, j = 1:2,
-                      value = flextable::as_paragraph(( c("SD = standard deviation, M = mean, 
-                                                          ITC = Item-total correlation, * p < 0.05; ** p < 0.01; *** p < 0.001"))),
+                      value = flextable::as_paragraph(( c("SD = standard deviation, M = mean, ITC = Item-total correlation, * p < 0.05; ** p < 0.01; *** p < 0.001, ITC = Item total correlation"))),
                       ref_symbols = "") %>%
   flextable::set_caption(c("The PAQ item statistic and their item intercorrelations")) %>%
   flextable::width(width = 1.5) %>%
@@ -859,7 +859,7 @@ Supplementary_table_1 <- iter.cor.teq.fin.data$apa %>%
 # setting page parameters
 sect_properties <- prop_section(
   page_size = page_size(orient = "landscape",
-    width = 35, height = 15),
+    width = 36, height = 15),
   type = "continuous",
   page_margins = page_mar())
 
