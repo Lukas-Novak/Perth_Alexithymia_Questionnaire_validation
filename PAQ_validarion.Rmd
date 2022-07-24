@@ -97,6 +97,8 @@ packages=c("psych","tidyverse","dplyr","papaja","janitor","Routliers","car","ufs
            "semTools" # for SEM
            )
 
+# remotes::install_local("./Packages/psychtoolbox.tar")
+
 options("scipen" = 100, "digits" = 12) # suppress math annotation
 
 # instal MissMach currently not on the CRAN
@@ -379,22 +381,6 @@ In the first step, we removed participants who did not fill a single PAQ item (*
 ```{r PAQ rel, include=FALSE}
 # PAQ  
 PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
-
-# fa.output=fa(select(starts_with(c("PAQ_")), .data = data.PAQ), cor = "poly")
-# 
-# tables <- fa_table(fa.output)
-# tables$ind_table
-# 
-# tables$f_table
-# 
-# 
-# meas.invar.oasis="Alexithymia =~ PAQ_1 +  PAQ_2 +  PAQ_3 +  PAQ_4 +  PAQ_5 +  PAQ_6 +  PAQ_7 +  PAQ_8 +  PAQ_9 +  PAQ_10 + PAQ_11 + PAQ_12 + PAQ_13 + PAQ_14 + PAQ_15 + PAQ_16 + PAQ_17 + PAQ_18 + PAQ_19 + PAQ_20 + PAQ_21 + PAQ_22 + PAQ_23 + PAQ_24"
-# 
-# meas.invar.oasis.cfa=cfa(meas.invar.oasis, data = data.PAQ, ordered = T,std.lv=T,
-#                          meanstructure = T) # crucial in invariance testing
-# 
-# 
-# meas.invar.oasis.cfa %>% summary(fit.measures = T)
 ```
 
 Internal consistency of the PAQ was excellent: Cronbach's $\alpha$ = `r round(PAQ.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(PAQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(PAQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel$output$omega.psych, digits=2 )`.
@@ -480,7 +466,7 @@ modificationindices(PAQ.one.fac, sort. = T) # how can we improve our model
 # Large positive values indicate the model underpredicts the correlation; large negative values suggest overprediction of the correlation. Usually values |r>.1| are worth closer consideration.
 resid(PAQ.one.fac, "cor")
 
-mod.fit.indicies=c("One factor model", as.table(fitMeasures(PAQ.one.fac)[c('chisq', 'df', "pvalue.scaled",
+mod.fit.indicies=c("One factor model", as.table(fitMeasures(PAQ.one.fac)[c('chisq.scaled', 'df.scaled', "pvalue.scaled",
                                                               "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
                                                               "rmsea.ci.upper.scaled", 'srmr')]) %>% round(digits = 3)) %>% t() 
 ```
@@ -882,74 +868,14 @@ meas.invar.PAQ= " G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 
                    P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
                   "
 
-meas.invar.PAQ.cfa=cfa(meas.invar.PAQ, data = data.PAQ,std.lv=T, estimator = "MLR",
-                         meanstructure = T) # crucial in invariance testing
-# Tab x 
-tab.fit = matrix(nrow = 7, ncol = 10)
-# ODSIS Part
 
-colnames(tab.fit)=c("Model","x2","df.scaled","pvalue","CFI","tli.scaled","rmsea","rmsea.ci.lower.scaled", "rmsea.ci.upper.scaled", "SRMR")
-tab.fit[1, ] = c("Overall model", round(fitMeasures(meas.invar.PAQ.cfa,
-                                                    c('chisq', 'df', "pvalue.scaled",
-                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
-                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
+# there is need to edit this fucntion in order to provide robust results! 
 
-data.invar = data.PAQ %>%
-  drop_na(PAQ)
+invar.tab=mitab(group1_nam = "In relationship", group2_nam = "No relationship",ordered = F, model = meas.invar.PAQ, data = data.PAQ,std.lv = F, meanstructure = T, group = "family_status", yes_no_results = F, estimator = "MLR", robust = TRUE, cfi.difference = FALSE)
+invar.tab
 
-mult.group.m = eqMI.main(model = meas.invar.PAQ,
-                         data = data.invar,
-                         group = "family_status", 
-                         meanstructure = T,
-                         output = "both",
-                         equivalence.test = T,
-                         adjRMSEA = T,
-                         projection = T,
-                         estimator = "MLR")
-
-# male table
-tab.fit[2, ] = c("In relationship", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.configural.g1,
-                                                    c('chisq', 'df', "pvalue.scaled",
-                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
-                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
-# female table
-tab.fit[3, ] = c("No relationship", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.configural.g2,
-                                                    c('chisq', 'df', "pvalue.scaled",
-                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
-                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
-
-# Configure invariance 
-tab.fit[4, ] = c("Configural  model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.combine.groups,
-                                                    c('chisq', 'df', "pvalue.scaled",
-                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
-                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
-# Metric invariance 
-tab.fit[5, ] = c("Metric  model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.metric,
-                                                    c('chisq', 'df', "pvalue.scaled",
-                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
-                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
-# Scalar invariance 
-tab.fit[6, ] = c("Scalar  model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.scalar,
-                                                    c('chisq', 'df', "pvalue.scaled",
-                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
-                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
-# Strict (error) invariance
-tab.fit[7, ] = c("Strict  model", round(fitMeasures(mult.group.m$convention.sem$LavaanOut$fit.strict.residuals,
-                                                    c('chisq', 'df', "pvalue.scaled",
-                                                   "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
-                                                   "rmsea.ci.upper.scaled", 'srmr')), digits = 3))
-
-mult.group.m$eqMI.stat # checking chi-square 
-
-tab.fit <- tab.fit %>% 
-  as_tibble() %>% 
-  mutate(pvalue = as.numeric(pvalue)) %>% 
-  mutate(pvalue = format_p(pvalue)) %>% 
-  mutate(rmsea = paste0(rmsea, " (",rmsea.ci.lower.scaled,"-",rmsea.ci.upper.scaled,")")) %>% 
-     rename("RMSEA (90% CI)" = rmsea,
-         "df" = "df.scaled",
-         TLI = "tli.scaled") %>% 
-  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower.scaled","rmsea.ci.upper")))
+invar.tab <- invar.tab %>% 
+  as_tibble()
 ```
 
 ```{r echo=FALSE}
