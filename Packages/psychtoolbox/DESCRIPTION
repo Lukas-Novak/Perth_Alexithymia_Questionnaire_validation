@@ -1,0 +1,28 @@
+Package: psychtoolbox
+Title: Tools for psychology and psychometrics
+Version: 0.0.0.9000
+Authors@R: 
+    person(given = "Lukas",
+           family = "Novak",
+           role = c("aut", "cre"),
+           email = "lukasjirinovak@gmail.com",
+           comment = c(ORCID = "0000-0002-7582-2098"))
+Description: This package contains functions helping to analyse psychological data.
+License: CC BY 4.0
+URL: https://gitlab.com/lukas.novak/psychtoolbox
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.2.0
+Imports: coin, docxtractr, dplyr, equaltestMI, foreign, insight,
+        lavaan, magrittr, rmarkdown, rstatix, stats, stringr, tidyr
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RemoteType: local
+RemoteUrl: /home/rstudio/Packages/psychtoolbox.tar
+NeedsCompilation: no
+Packaged: 2022-07-25 06:57:42 UTC; rstudio
+Author: Lukas Novak [aut, cre] (<https://orcid.org/0000-0002-7582-2098>)
+Maintainer: Lukas Novak <lukasjirinovak@gmail.com>
+Depends: R (>= 3.5.0)
+Built: R 4.2.1; ; 2022-07-25 06:57:42 UTC; unix

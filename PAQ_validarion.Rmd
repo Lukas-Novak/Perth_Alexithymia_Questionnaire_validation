@@ -94,10 +94,11 @@ packages=c("psych","tidyverse","dplyr","papaja","janitor","Routliers","car","ufs
            "officer", # word documents
            "equaltestMI", # for invariance
            #"mokken" # monotonickity assumption (mokken package as the latter requires MASS) thus it will not be loaded
-           "semTools" # for SEM
+           "semTools", # for SEM
+           "psychtoolbox" # various functions for psychology research
            )
 
-# remotes::install_local("./Packages/psychtoolbox.tar")
+#remotes::install_local("./Packages/psychtoolbox.tar")
 
 options("scipen" = 100, "digits" = 12) # suppress math annotation
 
@@ -854,7 +855,7 @@ flextable::save_as_docx(Supplementary_table_1,
                         path = "Supplementary_materials/Supplementary_table_1.docx", pr_section = sect_properties)
 ```
 
-## Invariance testing
+## Measurement Invariance testing
 
   Results of measurement invariance testing are presented in Table 3. It was revealed that between configure, metric, scalar and strict model  $\Delta$ in CFI was \< 0.01 and $\Delta$ in RMSEA < 0.015. Taken together, these results suggests that the PAQ assess alexithymia equivalently in those who are in relationship and those who are not.
 
@@ -868,9 +869,6 @@ meas.invar.PAQ= " G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 
                    P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
                   "
 
-
-# there is need to edit this fucntion in order to provide robust results! 
-
 invar.tab=mitab(group1_nam = "In relationship", group2_nam = "No relationship",ordered = F, model = meas.invar.PAQ, data = data.PAQ,std.lv = F, meanstructure = T, group = "family_status", yes_no_results = F, estimator = "MLR", robust = TRUE, cfi.difference = FALSE)
 invar.tab
 
@@ -880,7 +878,7 @@ invar.tab <- invar.tab %>%
 
 ```{r echo=FALSE}
 # creating table 
-tab.fit %>% 
+invar.tab %>% 
   as_tibble() %>% 
      mutate_all(~(replace(., is.na(.), "")))  %>% 
   #flextable() %>% 

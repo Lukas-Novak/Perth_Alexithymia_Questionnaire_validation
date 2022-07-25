@@ -1,0 +1,16 @@
+%>%	pipe
+assign_colnames	assign_colnames
+convert_to_pdf	convert_to_pdf
+docxtractr	docxtractr
+docx_cmnt_count	docx_cmnt_count
+docx_describe_cmnts	docx_describe_cmnts
+docx_describe_tbls	docx_describe_tbls
+docx_extract_all	docx_extract_all
+docx_extract_all_cmnts	docx_extract_all_cmnts
+docx_extract_all_tbls	docx_extract_all_tbls
+docx_extract_tbl	docx_extract_tbl
+docx_tbl_count	docx_tbl_count
+mcga	mcga
+print.docx	print.docx
+read_docx	read_docx
+set_libreoffice_path	set_libreoffice_path

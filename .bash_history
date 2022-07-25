@@ -16,3 +16,5 @@ git lg "added_IRT_results"
 git pull
 git lg "after play with regression"
 git lg "fix of typos"
+git stash
+git clean -f
