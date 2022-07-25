@@ -52,7 +52,7 @@ abstract: |
   
   Two or three sentences explaining what the **main result** reveals in direct comparison to what was thought to be the case previously, or how the  main result adds to previous knowledge.
   
-  One or two sentences to put the results into a more **general context**.
+  One or two sentences to put the results into a more **general contexte**.
   
   Two or three sentences to provide a **broader perspective**, readily comprehensible to a scientist in any discipline.
   
