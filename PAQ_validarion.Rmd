@@ -425,11 +425,11 @@ Internal consistency of the SPSQ total was good: Cronbach's $\alpha$ = `r round(
 
   To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtosis indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018], we tested 6 different factor models see Figure 1 for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values \< 0.08 and \< 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values \> 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. Fit of the individual models was also evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was \> 0.01 and in RMSEA \> 0.015, then difference exists between invariance models [@Chen_2007]. Internal consistency of the PAQ was assessed by the McDonald's $\omega$ and by the Cronbach's $\alpha$. This study was preregistered (<https://osf.io/9d4jp>).
 
-```{r my-figure1, echo=FALSE, fig.cap="(ref:my-figure1-caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
+```{r my-figure1, echo=FALSE, fig.cap="(ref:MyFigure1Caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 knitr::include_graphics("./Supplementary_materials/tested_models_spanish_study.jpg")
 ```
 
-(ref:my-figure1-caption) factor models tested in the CFA. Obtained from study of @Becerra_Baeza_Fernandez_Preece_2021 (CC 4.0 - licence) 
+(ref:MyFigure1Caption) factor models tested in the CFA. Obtained from study of @Becerra_Baeza_Fernandez_Preece_2021 (CC 4.0 - license) 
  
 ### Item Response Theory approach
   
@@ -608,7 +608,7 @@ mod.fit.indicies %>%
            note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
 ```
  
-Correlation between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
+In the five factor model, correlations between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
 
 <!-- Factor loading and internal consistency table -->
 
@@ -682,7 +682,7 @@ PAQ.rel.alpha.G_EOT.tab = paste0(
 PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, digits=2))
 #.............................................
 
-  tab.loadings <- parameterestimates(PAQ.bifac.fac, standardized = T) %>% 
+  tab.loadings <- parameterestimates(PAQ.five.fac, standardized = T) %>% 
     filter(op %in% "=~") %>% 
     select(lhs,op,rhs,std.all,pvalue) %>% 
     pivot_wider(id_cols = rhs, names_from = lhs, values_from = c(std.all,pvalue)) %>% 
@@ -693,7 +693,7 @@ PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, dig
     mutate(std.all_P_DIF_lat = paste0(std.all_P_DIF_lat,pvalue_P_DIF_lat)) %>% 
     mutate(std.all_N_DDF_lat = paste0(std.all_N_DDF_lat,pvalue_N_DDF_lat)) %>%  
     mutate(std.all_P_DDF_lat = paste0(std.all_P_DDF_lat,pvalue_P_DDF_lat)) %>% 
-    mutate(std.all_Alexithymia = paste0(std.all_Alexithymia," ",pvalue_Alexithymia,"")) %>% 
+    mutate(std.all_Alexithymia = "NA") %>% 
     mutate_all(~(replace(., str_detect(., "NA"), ""))) %>% 
     select(!starts_with("pvalue")) %>% 
   add_row(rhs = "Omega reliability", .before = 1) %>% 
@@ -713,6 +713,7 @@ PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, dig
   mutate(N_DIF = ifelse(rhs == "Omega reliability", PAQ.rel.omega.N_DIF.tab, N_DIF)) %>% 
   mutate(G_EOT = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.G_EOT.tab, G_EOT)) %>% 
   mutate(G_EOT = ifelse(rhs == "Omega reliability", PAQ.rel.omega.G_EOT.tab, G_EOT)) 
+
   
 ```
 
