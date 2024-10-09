@@ -781,34 +781,66 @@ flextable::save_as_docx(Supplementary_table_1,
 
   Results of measurement invariance testing are presented in Table 3. It was revealed that between configure, metric, scalar and strict model  $\Delta$ in CFI was \< 0.01 and $\Delta$ in RMSEA < 0.015. Taken together, these results suggests that the PAQ assess alexithymia equivalently in those who are in relationship and those who are not.
 
-```{r family_status invariance, include=FALSE}
-# we also tested, whether bi-factor solution is also invariant; it was revealed that it is fully invariant
+```{r gender_invariance, include=FALSE}
+meas.invar.PAQ.gender <- "
+  # Latent Variable Definitions
+  G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
+  N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20
+  P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
+  N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
+  P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22
+"
 
-meas.invar.PAQ= " G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
-                   N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
-                   P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
-                   N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
-                   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
-                  "
+invar.tab.gender.psy = mitab(group1_nam = "Man", group2_nam = "Woman", 
+                         ordered = FALSE, model = meas.invar.PAQ.gender, 
+                         data = drop_na(data.PAQ),
+                         std.lv = FALSE, meanstructure = TRUE, 
+                         group = "Gender", yes_no_results = FALSE, 
+                         estimator = "MLR", robust = FALSE, cfi.difference = TRUE, rmsea.difference = TRUE)
 
-invar.tab=mitab(group1_nam = "In relationship", group2_nam = "No relationship",ordered = F, model = meas.invar.PAQ, data = data.PAQ,std.lv = F, meanstructure = T, group = "family_status", yes_no_results = F, estimator = "MLR", robust = TRUE, cfi.difference = FALSE)
+invar.tab.gender <- invar.tab.gender.psy %>%
+  as_tibble() %>% 
+  mutate(Variable = "Gender") %>% 
+  mutate(Variable = ifelse(duplicated(Variable), "", Variable)) %>% 
+  # add_row() %>% 
+  relocate("Variable", .before = "Model")
+  
+  
+```
 
-invar.tab
+```{r family_status_invariance, include=FALSE}
+meas.invar.PAQ.family = " G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
+                          N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
+                          P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
+                          N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
+                          P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
+                        "
 
-invar.tab <- invar.tab %>% 
-  as_tibble()
+invar.tab.family = mitab(group1_nam = "In relationship", group2_nam = "No relationship", 
+                         ordered = FALSE, model = meas.invar.PAQ.gender, 
+                         data = drop_na(data.PAQ),
+                         std.lv = FALSE, meanstructure = TRUE, 
+                         group = "family_status", yes_no_results = FALSE, 
+                         estimator = "MLR", robust = FALSE, cfi.difference = TRUE, rmsea.difference = TRUE)
+
+invar.tab.family <- invar.tab.family %>%
+  as_tibble() %>% 
+  mutate(Variable = "Family status") %>% 
+  relocate("Variable", .before  = "Model") %>% 
+  mutate(Variable = ifelse(duplicated(Variable), "", Variable)) 
+
+invar_tab_merged <- bind_rows(invar.tab.gender, invar.tab.family)
 ```
 
 ```{r echo=FALSE}
-# creating table 
-invar.tab %>% 
+# Creating table for gender measurement invariance
+invar_tab_merged %>% 
   as_tibble() %>% 
-     mutate_all(~(replace(., is.na(.), "")))  %>% 
-  #flextable() %>% 
-  #as_flextable(add_colnames = F) %>% 
-  apa_table(col.names=c("Model","x2","df","p-value","CFI","TLI","RMSEA (95% CI)","SRMR"),
-          caption = "Measurement eqivalence of the PAQ in family status", 
-          note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation, SRMR = Standardized Root Mean Square Residual, CI = confidence interval")
+  mutate_all(~(replace(., is.na(.), "")))  %>% 
+  apa_table(
+            caption = "Measurement equivalence of the five factor model for Gender (Males, Females) and Family status (In relationship, No relationship)",
+            note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation, SRMR = Standardized Root Mean Square Residual, CI = confidence interval")
+
 ```
 
 \newpage
