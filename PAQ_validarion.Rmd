@@ -30,35 +30,17 @@ author:
   - name          : "Author four"
     affiliation   : "2"
     role:
-      - Writing - Review & Editing
+      - Writing - Review &Editing
 affiliation:
     
   - id            : "1"
     institution   : "Olomouc University Social Health Institute, Palacky University in Olomouc, Olomouc, Czech Republic" 
   - id            : "2"
-    institution   : "2 Department of Community and Occupational Medicine, University Medical Center Groningen, University of Groningen, Groningen, The Netherlands"
+    institution   : "2 Department of Community and Occupational Medicine, University Medical Center Groningen, University of Groningen, The Netherlands"
 authornote: |
   Authors declare that they have no conflict of interest.
 abstract: |
-  One or two sentences providing a **basic introduction** to the field,  comprehensible to a scientist in any discipline.
-  
-  Two to three sentences of **more detailed background**, comprehensible  to scientists in related disciplines.
-  
-  One sentence clearly stating the **general problem** being addressed by  this particular study.
-  
-  
-  
-  One sentence summarizing the main result (with the words "**here we show**" or their equivalent).
-  
-  Two or three sentences explaining what the **main result** reveals in direct comparison to what was thought to be the case previously, or how the  main result adds to previous knowledge.
-  
-  One or two sentences to put the results into a more **general contexte**.
-  
-  Two or three sentences to provide a **broader perspective**, readily comprehensible to a scientist in any discipline.
-  
-  
-  Results: 
-  <!-- https://tinyurl.com/ybremelq -->
+  Abstract text here.
 keywords          : "keywords"
 wordcount         : "X"
 link-citations    : yes
@@ -73,7 +55,7 @@ draft             : no
 documentclass     : "apa6"
 classoption       : "man"
 output            : papaja::apa6_docx
-header-includes: # this works inly in PDF
+header-includes:
   - \usepackage{pdflscape}
   - \newcommand{\blandscape}{\begin{landscape}}
   - \newcommand{\elandscape}{\end{landscape}}
@@ -90,33 +72,15 @@ packages=c("psych","tidyverse","dplyr","papaja","janitor","Routliers","car","ufs
            "mirt", # IRT pack
            "latticeExtra", # needed for IRT
            "lavaan", # CFA package
+           "dynamic", # ADDED: For Dynamic Fit Index cutoffs
            "corx", # correlations
            "officer", # word documents
            "equaltestMI", # for invariance
-           #"mokken" # monotonickity assumption (mokken package as the latter requires MASS) thus it will not be loaded
            "semTools", # for SEM
            "psychtoolbox" # various functions for psychology research
            )
 
-#remotes::install_local("./Packages/psychtoolbox.tar")
-
 options("scipen" = 100, "digits" = 12) # suppress math annotation
-
-# instal MissMach currently not on the CRAN
-miss.mach.url= "https://cran.r-project.org/src/contrib/Archive/MissMech/MissMech_1.0.2.tar.gz"
-Miss.Pack=any(rownames(installed.packages()) == "MissMech")
-if (any(Miss.Pack == FALSE)) {
-  install.packages(miss.mach.url, repos=NULL, type="source")
-}
-library(MissMech)
-
-# instal Psychtoolbox currently not on the CRAN
-# psychtoolbox.url= "psychtoolbox"
-# Miss.Pack=any(rownames(installed.packages()) == "psychtoolbox")
-# if (any(Miss.Pack == FALSE)) {
-#   remotes::install_local("Packages/psychtoolbox-devel.tar.gz",upgrade = "always")
-# }
-# library(psychtoolbox)
 
 # Install packages not yet installed
 installed_packages <- packages %in% rownames(installed.packages())
@@ -423,7 +387,11 @@ Internal consistency of the SPSQ total was good: Cronbach's $\alpha$ = `r round(
 
 ### Clasical Test Theory approach
 
-  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtosis indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018], we tested 6 different factor models see Figure 1 for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values \< 0.08 and \< 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values \> 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. Fit of the individual models was also evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was \> 0.01 and in RMSEA \> 0.015, then difference exists between invariance models [@Chen_2007]. Internal consistency of the PAQ was assessed by the McDonald's $\omega$ and by the Cronbach's $\alpha$. This study was preregistered (<https://osf.io/9d4jp>).
+  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Mardia test of multivariate skewness and kurtosis indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018], we tested 5 different factor models see Figure 1 for overview. 
+  The fit of the individual models was evaluated using the Root Mean Square Error of Approximation (RMSEA), the Tucker-Lewis Index (TLI), the Standardized Root Mean Square Residual (SRMR), and the Comparative Fit Index (CFI). Crucially, instead of relying on traditional fixed cut-off scores (e.g., CFI > .95), which are known to perform poorly under many conditions, we evaluated model fit against tailored cutoffs generated via the dynamic fit index (DFI) method [@mcneish2023dynamic]. We used the `dynamic` R package, which implements the DFI procedure by running Monte Carlo simulations based on the user's specific model characteristics (e.g., sample size, number of indicators, magnitude of factor loadings). This method provides a more rigorous and empirically defensible evaluation of model adequacy by generating cutoffs that are sensitive to the unique features of the model being tested.¨
+  Given that alexithymia is strongly linked to interpersonal functioning, measurement equivalence was subsequently tested between participants in a relationship and those with no relationship, and between males and females. This study was preregistered (<https://osf.io/9d4jp>).
+  
+  Fit of the individual models was also evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was \> 0.01 and in RMSEA \> 0.015, then difference exists between invariance models [@Chen_2007]. Internal consistency of the PAQ was assessed by the McDonald's $\omega$ and by the Cronbach's $\alpha$. This study was preregistered (<https://osf.io/9d4jp>).
 
 ```{r my-figure1, echo=FALSE, fig.cap="(ref:MyFigure1Caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 knitr::include_graphics("./Supplementary_materials/tested_models_spanish_study.jpg")
@@ -564,6 +532,17 @@ five.fac.mod.sum=summary(PAQ.five.fac,rsquare=T, standardized=T, fit.measures=T)
 parameterestimates(PAQ.five.fac, standardized = T) # whill show standardized estimates and many other things
 modificationindices(PAQ.five.fac, sort. = T) # how can we improve our model
 fitmeasures(PAQ.five.fac) # chisq.scaled - robust five
+
+# For multifactor models, the correct function is cfaHB
+if (!file.exists("./Supplementary_materials/Data_generated_during_code_running/DFI_five_factor.Rds")) {
+  print("ok, Data_generated_during_code_running.Rds does not exists, simulating.....")
+  DFI_five_factor <- cfaHB(PAQ.five.fac)
+  DFI_five_factor %>% saveRDS("./Supplementary_materials/Data_generated_during_code_running/DFI_five_factor.Rds")
+} else {
+  print("ok, DFI_five_factor.Rds exists, loading....")
+  DFI_five_factor <- readRDS("./Supplementary_materials/Data_generated_during_code_running/DFI_five_factor.Rds")
+}
+
 # exporting fit indexes
 mod.fit.indicies =
   c("Five factor model", as.table(fitMeasures(PAQ.five.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
@@ -582,7 +561,179 @@ source("https://raw.githubusercontent.com/franciscowilhelm/r-collection/master/f
 forn_larcker_test(PAQ.five.fac, x = c("P_DIF_lat"), y = c("N_DIF_lat"), x.only = TRUE) # Fornell-Larcker Criterion indicated that positive difficulty in idnttifing feelings is different construct than negative dificulty in identifiying feelings
 ```
 
-Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain data well (Table 1). Incremental model fit indices suggested that two and three factor models also did not fit data well (Table 1). However, five factor model yielded satisfactory values absolute and also relative fit indices. In this solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.five.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.five.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2).
+```{r CFA bi-factor model EOT orthogonal, include=FALSE}
+bifac.orth.fac.mod.val="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
+                   N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
+                   P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
+                   N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
+                   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
+                   Alexithymia =~ PAQ_1 + PAQ_2 + PAQ_3 + PAQ_4 + PAQ_5 + PAQ_6 + PAQ_7 + PAQ_8 + PAQ_9 + PAQ_10 + 
+PAQ_11 + PAQ_12 + PAQ_13 + PAQ_14 + PAQ_15 + PAQ_16 + PAQ_17 + PAQ_18 + PAQ_19 + PAQ_20 + PAQ_21 + PAQ_22 + PAQ_23 + PAQ_24
+
+Alexithymia  ~~ 0*G_EOT_lat
+Alexithymia  ~~ 0*N_DIF_lat
+Alexithymia  ~~ 0*P_DIF_lat
+Alexithymia  ~~ 0*N_DDF_lat
+Alexithymia  ~~ 0*P_DDF_lat
+
+
+N_DIF_lat ~~ 0*G_EOT_lat
+P_DIF_lat ~~ 0*G_EOT_lat
+N_DDF_lat ~~ 0*G_EOT_lat
+P_DDF_lat ~~ 0*G_EOT_lat
+                  "
+
+#when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
+PAQ.bifac.orth.fac=sem(model = bifac.orth.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
+bifac.orth.fac.mod.sum=summary(PAQ.bifac.orth.fac,rsquare=T, standardized=T, fit.measures=T)
+parameterestimates(PAQ.bifac.orth.fac, standardized = T) # whill show standardized estimates and many other things
+modificationindices(PAQ.bifac.orth.fac, sort. = T) # how can we improve our model
+fitmeasures(PAQ.bifac.orth.fac) # chisq.scaled - robust bifac
+# exporting fit indexes
+# mod.fit.indicies =
+#   c("Bifactor orthogonal EOT", as.table(fitMeasures(PAQ.bifac.orth.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
+#                                                                            "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
+#                                                                            "rmsea.ci.upper.scaled", 'srmr')]) %>% 
+#       round(digits = 3)) %>%
+#   t() %>%
+#   rbind(mod.fit.indicies)
+
+
+bifac.orth.fac.mod.cor.er.PAQ.resid=resid(PAQ.bifac.orth.fac, "cor")
+dif.test.bifac.orth.three.fac=lavaan::anova(PAQ.five.fac,PAQ.bifac.orth.fac)
+```
+
+<!-- Added new code after peer review -->
+
+```{r CFA bifactor model diagnostic, include=FALSE}
+# ===================================================================
+# DIAGNOSTIC PHASE 1: BIFACTOR MODEL
+# ===================================================================
+
+bifactor.mod <- "
+  general_alex =~ PAQ_1+PAQ_2+PAQ_3+PAQ_4+PAQ_5+PAQ_6+PAQ_7+PAQ_8+PAQ_9+PAQ_10+PAQ_11+PAQ_12+PAQ_13+PAQ_14+PAQ_15+PAQ_16+PAQ_17+PAQ_18+PAQ_19+PAQ_20+PAQ_21+PAQ_22+PAQ_23+PAQ_24
+  G_EOT_lat =~ PAQ_3+PAQ_6+PAQ_9+PAQ_12+PAQ_15+PAQ_18+PAQ_21+PAQ_24
+  N_DIF_lat =~ PAQ_2+PAQ_8+PAQ_14+PAQ_20 
+  P_DIF_lat =~ PAQ_5+PAQ_11+PAQ_17+PAQ_23
+  N_DDF_lat =~ PAQ_1+PAQ_7+PAQ_13+PAQ_19 
+  P_DDF_lat =~ PAQ_4+PAQ_10+PAQ_16+PAQ_22"
+
+PAQ.bifactor <- cfa(model = bifactor.mod, data = data.PAQ, std.lv=TRUE, estimator = "MLR", orthogonal = TRUE)
+bifactor.mod.sum <- summary(PAQ.bifactor, rsquare=TRUE, standardized=TRUE, fit.measures=TRUE)
+bifactor.params <- parameterestimates(PAQ.bifactor, standardized = TRUE)
+bifactor.modindices <- modificationindices(PAQ.bifactor, sort. = TRUE)
+bifactor.fitmeasures <- fitmeasures(PAQ.bifactor)
+bifactor.resid.cor <- resid(PAQ.bifactor, "cor")
+# NOTE: No anova test is performed as the model is inadmissible and not compared to a nested alternative.
+```
+
+```{r CFA second-order model diagnostic, include=FALSE}
+# ===================================================================
+# DIAGNOSTIC PHASE 2: SECOND-ORDER MODEL
+# ===================================================================
+
+second.order.mod <- "
+  G_EOT_lat =~ PAQ_3+PAQ_6+PAQ_9+PAQ_12+PAQ_15+PAQ_18+PAQ_21+PAQ_24
+  N_DIF_lat =~ PAQ_2+PAQ_8+PAQ_14+PAQ_20 
+  P_DIF_lat =~ PAQ_5+PAQ_11+PAQ_17+PAQ_23
+  N_DDF_lat =~ PAQ_1+PAQ_7+PAQ_13+PAQ_19 
+  P_DDF_lat =~ PAQ_4+PAQ_10+PAQ_16+PAQ_22
+  alex_so =~ G_EOT_lat + N_DIF_lat + P_DIF_lat + N_DDF_lat + P_DDF_lat"
+
+PAQ.second.order <- sem(model = second.order.mod, data = data.PAQ, std.lv=TRUE, estimator = "MLR")
+second.order.mod.sum <- summary(PAQ.second.order, rsquare=TRUE, standardized=TRUE, fit.measures=TRUE)
+second.order.params <- parameterestimates(PAQ.second.order, standardized = TRUE)
+second.order.modindices <- modificationindices(PAQ.second.order, sort. = TRUE)
+second.order.fitmeasures <- fitmeasures(PAQ.second.order)
+second.order.resid.cor <- resid(PAQ.second.order, "cor")
+# NOTE: No anova test is performed as the model is inadmissible.
+```
+
+```{r CFA modified five-factor model, include=FALSE}
+# ===================================================================
+# FINAL SOLUTION: MODIFIED FIVE-FACTOR MODEL
+# ===================================================================
+
+modified.five.fac.mod <- "
+  G_EOT_lat =~ PAQ_3+PAQ_6+PAQ_9+PAQ_12+PAQ_15+PAQ_18+PAQ_21+PAQ_24
+  N_DIF_lat =~ PAQ_2+PAQ_8+PAQ_14+PAQ_20 
+  P_DIF_lat =~ PAQ_5+PAQ_11+PAQ_17+PAQ_23
+  N_DDF_lat =~ PAQ_1+PAQ_7+PAQ_13+PAQ_19 
+  P_DDF_lat =~ PAQ_4+PAQ_10+PAQ_16+PAQ_22
+  PAQ_5 ~~ PAQ_4
+  PAQ_2 ~~ PAQ_1
+  PAQ_2 ~~ PAQ_5"
+
+PAQ.modified.five.fac <- sem(model = modified.five.fac.mod, data = data.PAQ, std.lv=TRUE, estimator = "MLR")
+modified.five.fac.sum <- summary(PAQ.modified.five.fac, rsquare=TRUE, standardized=TRUE, fit.measures=TRUE)
+modified.five.fac.params <- parameterestimates(PAQ.modified.five.fac, standardized = TRUE)
+modified.five.fac.modindices <- modificationindices(PAQ.modified.five.fac, sort. = TRUE)
+modified.five.fac.fitmeasures <- fitmeasures(PAQ.modified.five.fac)
+modified.five.fac.resid.cor <- resid(PAQ.modified.five.fac, "cor")
+
+# Perform Chi-Square difference test between original and modified five-factor models
+dif.test.modified.vs.original <- lavaan::anova(PAQ.five.fac, PAQ.modified.five.fac)
+
+# Add the final, successful model to the fit table
+mod.fit.indicies <- c("Modified five-factor model", as.table(fitMeasures(PAQ.modified.five.fac)[c('chisq.scaled', 'df.scaled', "pvalue.scaled", "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", "rmsea.ci.upper.scaled", 'srmr')]) %>% round(digits = 3)) %>% t() %>% rbind(mod.fit.indicies)
+```
+
+```{r DFI final model, include=FALSE}
+# ===================================================================
+# DYNAMIC FIT INDEX ANALYSIS ON THE FINAL MODEL
+# ===================================================================
+
+DFI_modified_five_factor <- cfaHB(PAQ.modified.five.fac)
+
+# Parse DFI output for the MODIFIED model for inline reporting and table creation
+cutoffs_clean_mod <- DFI_modified_five_factor$cutoffs %>% rownames_to_column(var = "Misspecification") %>% filter(str_detect(Misspecification, "95/5")) %>% select(Misspecification, SRMR, RMSEA, CFI) %>% mutate(across(c(SRMR, RMSEA, CFI), as.numeric)) %>% mutate(Misspecification = str_remove(Misspecification, ": 95/5"))
+empirical_fit_clean_mod <- DFI_modified_five_factor$fit %>% rename_with(str_trim) %>% select(SRMR, RMSEA, CFI) %>% mutate(Misspecification = "Fitted Model", .before = 1)
+DFI_table_data_modified <- bind_rows(cutoffs_clean_mod, empirical_fit_clean_mod)
+```
+
+```{r final table formatting, include=FALSE}
+# Final formatting of the main fit indices table
+mod.fit.indicies.final <- mod.fit.indicies %>% 
+  as_tibble(.name_repair = "unique") %>% 
+  mutate(rmsea = paste0(rmsea.scaled," (",rmsea.ci.lower.scaled,"-",rmsea.ci.upper.scaled,")")) %>% 
+  mutate("p-value" = format_p(pvalue.scaled)) %>% 
+    rename(
+         "RMSEA (90% CI)" = "rmsea",
+         "Tested model" = "...1",
+         "CFI" = "cfi.scaled",
+         "TLI" = "tli.scaled",
+         "df" = "df.scaled",
+         "SRMR" = "srmr",
+         "x2" = "chisq.scaled") %>% 
+  select("Tested model", "x2", "df", "CFI", "TLI", "SRMR", "RMSEA (90% CI)", "p-value") %>%
+  arrange(`Tested model`)
+```
+
+A systematic evaluation of the PAQ's latent structure was conducted. Bartlett's test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as the Kaiser-Meyer-Olkin measure (KMO = `r round(KMO_result$MSA,digits = 2)`) indicated that the PAQ data were appropriate for factor analysis. As shown in Table \@ref(tab:CFA-fit-table-final), simpler models did not fit the data well. An initial correlated five-factor model, based on the instrument's theoretical design, was tested first. However, a dynamic fit index (DFI) analysis (see Table \@ref(tab:DFI-table-final)) revealed that this initial model also exhibited substantial misfit.
+
+To explain this misfit, alternative hierarchical structures were investigated. A bifactor model was found to be empirically inadmissible due to several theoretically untenable negative loadings on the general factor. Subsequently, a second-order model also resulted in an improper solution (a Heywood case), indicating a lack of discriminant validity between the highly similar first-order factors. The failure of these hierarchical models provided a crucial diagnostic insight: the misfit in the original model was not due to a higher-order structure, but to specific local dependencies between similarly worded items. 
+
+Therefore, a **modified five-factor model**, incorporating three theoretically justified correlated residuals to account for content and method overlap, was tested. This model provided a statistically significant improvement in fit over the original five-factor model, as confirmed by a $\chi^2$ difference test: $\chi^2$(`r dif.test.modified.vs.original$"Df diff"[2]`) = `r round(dif.test.modified.vs.original$"Chisq diff"[2], 2)`; `r format_p(dif.test.modified.vs.original$"Pr(>Chisq)"[2])`. 
+
+However, a DFI analysis of this final modified model (see Table \@ref(tab:DFI-table-final)) revealed that **lingering misfit remains.** The empirical CFI (`r round(DFI_table_data_modified$CFI[5], 3)`) and RMSEA (`r round(DFI_table_data_modified$RMSEA[5], 3)`) still fell short of the tailored cutoffs for acceptable fit. This final result is the most important finding of our analysis: **none of the established theoretical models for the PAQ provide a good fit to the Czech sample data, even after allowing for minor modifications.** While the modified five-factor model is the best-fitting and most plausible representation (see Table \@ref(tab:CFA-fit-table-final)), its use should be accompanied by caution. This suggests that the psychometric structure of the PAQ may not be fully transportable, and further research is needed to understand the cultural or translational factors that may be influencing its performance.
+
+```{r CFA-fit-table-final, echo=FALSE, results='asis'}
+# This chunk prints the main comparison table of all tested models
+apa_table(mod.fit.indicies.final, 
+          caption = "Fit Indices of the Tested Models.", 
+          note = "The Modified five-factor model was retained as the best, albeit imperfect, representation of the data.")
+```
+
+```{r DFI-table-final, echo=FALSE, results='asis'}
+# This chunk prints the DFI analysis of the final modified model
+apa_table(DFI_table_data_modified, 
+          caption = "Dynamic Fit Index (DFI) Cutoffs and Empirical Fit for the Final Modified Five-Factor Model.",
+          note = "SRMR = Standardized Root Mean Square Residual; RMSEA = Root Mean Square Error of Approximation; CFI = Comparative Fit Index. The empirical fit indices still show evidence of misfit when compared to the tailored DFI cutoffs.")
+```
+
+<!-- Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain data well (Table 1). Incremental model fit indices suggested that two and three factor models also did not fit data well (Table 1). However, five factor model yielded satisfactory values absolute and also relative fit indices. In this solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.five.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.five.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2). -->
+
+Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain data well (Table 1). Incremental model fit indices suggested that two and three factor models also did not fit data well (Table 1). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)"[2] %>% format_p`.
 <!-- Model fit table -->
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
@@ -608,7 +759,9 @@ mod.fit.indicies %>%
            note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
 ```
  
-In the five factor model, correlations between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
+In this modified bi-factor solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to a large positive values: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2). Negative factor loadings were however non-significant. Correlation between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
+ 
+<!-- In the five factor model, correlations between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1. -->
 
 <!-- Factor loading and internal consistency table -->
 
