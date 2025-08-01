@@ -414,12 +414,9 @@ However, in the PAQ items, there were no missing data. Missing cases in other va
 
 ```{r Bartlett test and KMO, include=FALSE}
 # POLYCHORIC CORELATION MATRIX
-# PAQ 
-PAQ.rep.poly = data.PAQ %>% select(starts_with(c("PAQ_"))) %>% lavCor(ordered = T)
-# BARTLETS TEST OF SPHERICITY:
-bartlett.PAQ=cortest.bartlett(PAQ.rep.poly, diag = T, n=nrow(data.PAQ)) #  Bartlett's test of sphericity 
-# KMO
-KMO(PAQ.rep.poly) # 0.94
+PAQ.rep.poly <- data.PAQ %>% select(starts_with(c("PAQ_"))) %>% lavCor(ordered = TRUE)
+bartlett.PAQ <- cortest.bartlett(PAQ.rep.poly, diag = TRUE, n=nrow(data.PAQ))
+KMO_result <- KMO(PAQ.rep.poly)
 ```
 
 ```{r CFA one factor model, include=FALSE}
@@ -683,12 +680,20 @@ mod.fit.indicies <- c("Modified five-factor model", as.table(fitMeasures(PAQ.mod
 # DYNAMIC FIT INDEX ANALYSIS ON THE FINAL MODEL
 # ===================================================================
 
-DFI_modified_five_factor <- cfaHB(PAQ.modified.five.fac)
+# For multifactor models, the correct function is cfaHB
+if (!file.exists("./Supplementary_materials/Data_generated_during_code_running/DFI_modified_five_factor.Rds")) {
+  print("ok, Data_generated_during_code_running.Rds does not exists, simulating.....")
+  DFI_modified_five_factor <- cfaHB(PAQ.five.fac)
+  DFI_modified_five_factor %>% saveRDS("./Supplementary_materials/Data_generated_during_code_running/DFI_modified_five_factor.Rds")
+} else {
+  print("ok, DFI_modified_five_factor.Rds exists, loading....")
+  DFI_modified_five_factor <- readRDS("./Supplementary_materials/Data_generated_during_code_running/DFI_modified_five_factor.Rds")
+}
 
 # Parse DFI output for the MODIFIED model for inline reporting and table creation
 cutoffs_clean_mod <- DFI_modified_five_factor$cutoffs %>% rownames_to_column(var = "Misspecification") %>% filter(str_detect(Misspecification, "95/5")) %>% select(Misspecification, SRMR, RMSEA, CFI) %>% mutate(across(c(SRMR, RMSEA, CFI), as.numeric)) %>% mutate(Misspecification = str_remove(Misspecification, ": 95/5"))
 empirical_fit_clean_mod <- DFI_modified_five_factor$fit %>% rename_with(str_trim) %>% select(SRMR, RMSEA, CFI) %>% mutate(Misspecification = "Fitted Model", .before = 1)
-DFI_table_data_modified <- bind_rows(cutoffs_clean_mod, empirical_fit_clean_mod)
+DFI_table_data_modified <- bind_rows(cutoffs_clean_mod, empirical_fit_clean_mod) %>% as_tibble()
 ```
 
 ```{r final table formatting, include=FALSE}
@@ -715,7 +720,7 @@ To explain this misfit, alternative hierarchical structures were investigated. A
 
 Therefore, a **modified five-factor model**, incorporating three theoretically justified correlated residuals to account for content and method overlap, was tested. This model provided a statistically significant improvement in fit over the original five-factor model, as confirmed by a $\chi^2$ difference test: $\chi^2$(`r dif.test.modified.vs.original$"Df diff"[2]`) = `r round(dif.test.modified.vs.original$"Chisq diff"[2], 2)`; `r format_p(dif.test.modified.vs.original$"Pr(>Chisq)"[2])`. 
 
-However, a DFI analysis of this final modified model (see Table \@ref(tab:DFI-table-final)) revealed that **lingering misfit remains.** The empirical CFI (`r round(DFI_table_data_modified$CFI[5], 3)`) and RMSEA (`r round(DFI_table_data_modified$RMSEA[5], 3)`) still fell short of the tailored cutoffs for acceptable fit. This final result is the most important finding of our analysis: **none of the established theoretical models for the PAQ provide a good fit to the Czech sample data, even after allowing for minor modifications.** While the modified five-factor model is the best-fitting and most plausible representation (see Table \@ref(tab:CFA-fit-table-final)), its use should be accompanied by caution. This suggests that the psychometric structure of the PAQ may not be fully transportable, and further research is needed to understand the cultural or translational factors that may be influencing its performance.
+However, a DFI analysis of this final modified model (see Table \@ref(tab:DFI-table-final)) revealed that lingering misfit remains. The empirical CFI (`r round(DFI_table_data_modified$CFI[5], 3)`) and RMSEA (`r round(DFI_table_data_modified$RMSEA[5], 3)`) still fell short of the tailored cutoffs for acceptable fit. This final result is the most important finding of our analysis: none of the established theoretical models for the PAQ provide a good fit to the Czech sample data, even after allowing for minor modifications. While the modified five-factor model is the best-fitting and most plausible representation (see Table \@ref(tab:CFA-fit-table-final)), its use should be accompanied by caution. This suggests that the psychometric structure of the PAQ may not be fully transportable, and further research is needed to understand the cultural or translational factors that may be influencing its performance.
 
 ```{r CFA-fit-table-final, echo=FALSE, results='asis'}
 # This chunk prints the main comparison table of all tested models
