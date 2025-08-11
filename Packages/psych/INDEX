@@ -102,11 +102,11 @@ corr.test               Find the correlations, sample sizes, and
                         or data.frame.
 correct.cor             Find dis-attenuated correlations given
                         correlations and reliabilities
-cortest.bartlett        Bartlett's test that a correlation matrix is an
-                        identity matrix
-cortest.mat             Chi square tests of whether a single matrix is
+cortest                 Chi square tests of whether a single matrix is
                         an identity matrix, or a pair of matrices are
                         equal.
+cortest.bartlett        Bartlett's test that a correlation matrix is an
+                        identity matrix
 cosinor                 Functions for analysis of circadian or diurnal
                         data
 cta                     Simulate the C(ues) T(endency) A(ction) model

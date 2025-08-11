@@ -1,3 +1,4 @@
+insight-package	insight-package
 .colour_detect	dot-colour_detect
 all_models_equal	all_models_equal
 all_models_same_class	all_models_equal
@@ -43,6 +44,7 @@ find_parameters.MCMCglmm	find_parameters.BGGM
 find_parameters.merMod	find_parameters.glmmTMB
 find_parameters.mhurdle	find_parameters.zeroinfl
 find_parameters.mjoint	find_parameters.averaging
+find_parameters.nlmerMod	find_parameters.glmmTMB
 find_parameters.sim.merMod	find_parameters.BGGM
 find_parameters.stanreg	find_parameters.BGGM
 find_parameters.zeroinfl	find_parameters.zeroinfl
@@ -58,13 +60,16 @@ find_transformation	find_transformation
 find_variables	find_variables
 find_weights	find_weights
 fish	fish
+format_alert	format_message
 format_bf	format_bf
 format_capitalize	format_capitalize
 format_ci	format_ci
+format_error	format_message
 format_message	format_message
 format_number	format_number
 format_p	format_p
 format_pd	format_pd
+format_percent	format_value
 format_rope	format_rope
 format_string	format_string
 format_string.character	format_string
@@ -72,6 +77,7 @@ format_table	format_table
 format_value	format_value
 format_value.data.frame	format_value
 format_value.numeric	format_value
+format_warning	format_message
 formula_ok	find_formula
 get_auxiliary	get_auxiliary
 get_call	get_call
@@ -123,6 +129,7 @@ get_parameters.merMod	get_parameters.glmm
 get_parameters.mhurdle	get_parameters.zeroinfl
 get_parameters.mjoint	get_parameters.betareg
 get_parameters.mvord	get_parameters.betareg
+get_parameters.nlmerMod	get_parameters.glmm
 get_parameters.rqss	get_parameters.gamm
 get_parameters.sim	get_parameters.BGGM
 get_parameters.sim.merMod	get_parameters.BGGM
@@ -182,6 +189,8 @@ get_variance_slope	get_variance
 get_weights	get_weights
 get_weights.default	get_weights
 has_intercept	has_intercept
+insight	insight-package
+is_converged	is_converged
 is_empty_object	is_empty_object
 is_gam_model	is_gam_model
 is_mixed_model	is_mixed_model
@@ -231,6 +240,7 @@ print_md	display
 print_md.data.frame	display
 print_parameters	print_parameters
 safe_deparse	trim_ws
+safe_deparse_symbol	trim_ws
 standardize_column_order	standardize_column_order
 standardize_column_order.parameters_model	standardize_column_order
 standardize_names	standardize_names
@@ -240,3 +250,4 @@ text_remove_backticks	text_remove_backticks
 text_remove_backticks.data.frame	text_remove_backticks
 trim_ws	trim_ws
 trim_ws.data.frame	trim_ws
+_PACKAGE	insight-package

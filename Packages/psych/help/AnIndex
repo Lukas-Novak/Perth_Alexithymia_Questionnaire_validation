@@ -5,6 +5,7 @@ acs	misc
 alpha	alpha
 alpha.ci	alpha
 alpha.scale	alpha
+alpha2r	alpha
 anova.psych	anova.psych
 AUC	AUC
 auc	AUC
@@ -91,6 +92,7 @@ cosinor.period	cosinor
 cosinor.plot	cosinor
 count.pairwise	count.pairwise
 crossValidation	set.cor
+crossValidationBoot	set.cor
 cs	misc
 cta	cta
 cta.15	cta
@@ -173,6 +175,8 @@ factor.scores	factor.scores
 factor.stats	factor.stats
 factor.wls	deprecated
 factor2cluster	factor2cluster
+faReg	fa.extension
+faRegression	fa.extension
 faRotate	Promax
 faRotations	faRotate
 fisherz	fisherz
@@ -272,6 +276,7 @@ MAP	VSS
 mardia	skew
 mat.regress	set.cor
 mat.sort	mat.sort
+matMult	misc
 matPlot	set.cor
 matReg	set.cor
 matrix.addition	matrix.addition
@@ -377,6 +382,7 @@ response.frequencies	score.items
 responseFrequency	score.items
 reverse.code	reverse.code
 rmssd	mssd
+SAPAfy	misc
 sat.act	sat.act
 scaling.fits	scaling.fits
 scatter.hist	scatter.hist
@@ -482,6 +488,7 @@ tetrachoric	tetrachor
 Thurstone	bifactor
 thurstone	thurstone
 Thurstone.33	bifactor
+Thurstone.33G	bifactor
 Thurstone.9	bifactor
 topBottom	headtail
 tr	tr

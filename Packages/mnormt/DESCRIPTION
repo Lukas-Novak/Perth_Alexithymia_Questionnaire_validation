@@ -1,6 +1,6 @@
 Package: mnormt
-Version: 2.1.0
-Date: 2022-06-07
+Version: 2.1.1
+Date: 2022-09-26
 Title: The Multivariate Normal and t Distributions, and Their Truncated
         Versions
 Author: Adelchi Azzalini [aut, cre],
@@ -23,7 +23,7 @@ License: GPL-2 | GPL-3
 URL: http://azzalini.stat.unipd.it/SW/Pkg-mnormt/
 NeedsCompilation: yes
 Encoding: UTF-8
-Packaged: 2022-06-07 08:16:55 UTC; aa
-Repository: CRAN
-Date/Publication: 2022-06-07 12:20:06 UTC
-Built: R 4.2.1; x86_64-pc-linux-gnu; 2022-07-09 16:50:11 UTC; unix
+Packaged: 2022-09-26 08:42:55 UTC; aa
+Repository: RSPM
+Date/Publication: 2022-09-26 10:10:06 UTC
+Built: R 4.2.0; x86_64-pc-linux-gnu; 2024-08-22 23:01:02 UTC; unix

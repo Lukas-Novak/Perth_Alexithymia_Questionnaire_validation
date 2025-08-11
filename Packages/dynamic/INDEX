@@ -1,0 +1,7 @@
+cfaHB                   Dynamic fit index (DFI) cutoffs adapted from Hu
+                        & Bentler (1999) for multi-factor CFA models
+cfaOne                  Dynamic fit index (DFI) cutoffs for one-factor
+                        CFA models
+equivTest               Equivalence testing with adjusted fit indexes
+                        for structural equation modeling
+exactFit                DFI cutoffs for a Test of Exact Fit

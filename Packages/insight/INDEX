@@ -105,6 +105,7 @@ get_variance            Get variance components from random effects
                         models
 get_weights             Get the values from model weights
 has_intercept           Checks if model has an intercept
+is_converged            Convergence test for mixed effects models
 is_empty_object         Check if object is empty
 is_gam_model            Checks if a model is a generalized additive
                         model

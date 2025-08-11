@@ -1,6 +1,15 @@
 RCI                     Reliable Change Index (RCI)
 clin_sig_chang          Clinically significant change
-dat                     DATASET_TITLE
+edge_weight_summary     Summarizing Bootstrapped Network Estimates from
+                        'bootnet'
+lasy.lin.reg            Lasy linear regression function
+lasy.log.reg            Lasy logistic regression function
 mitab                   Measurement invariance table
+mult.g.comp             Robust multi-group comparison
+node_predictability_summary
+                        Summarizing Node Predictability
+paq.validation.study    paq.validation.study
+small_boot_table        Summarizing Bootstrapped Network Estimates from
+                        'bootnet'
 two.g.comp              Automatic two-groups comparison
 word2pdf                word to pdf

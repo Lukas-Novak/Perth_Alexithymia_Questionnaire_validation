@@ -1,0 +1,9 @@
+%>%	pipe
+cfaHB	cfaHB
+cfaOne	cfaOne
+equivTest	equivTest
+exactFit	exactFit
+print.cfaHB	cfaHB
+print.cfaOne	cfaOne
+print.equivTest	equivTest
+print.exactFit	exactFit

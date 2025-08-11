@@ -18,3 +18,7 @@ git lg "after play with regression"
 git lg "fix of typos"
 git stash
 git clean -f
+git branch
+git pull
+git checkout testing
+git pull

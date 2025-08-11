@@ -77,7 +77,9 @@ packages=c("psych","tidyverse","dplyr","papaja","janitor","Routliers","car","ufs
            "officer", # word documents
            "equaltestMI", # for invariance
            "semTools", # for SEM
-           "psychtoolbox" # various functions for psychology research
+           "psychtoolbox", # various functions for psychology research
+           # "officer", # for making nicer tables
+           "officedown" # for wide tables
            )
 
 options("scipen" = 100, "digits" = 12) # suppress math annotation
@@ -106,17 +108,17 @@ knitr::opts_chunk$set(cache.extra = knitr::rand_seed)
 
 # Introduction
 
-Based on the above objectives of this study, we would like to verify the validity of the following research hypotheses:
+<!-- Based on the above objectives of this study, we would like to verify the validity of the following research hypotheses: -->
 
-Hypotheses of our study were as follows:
+<!-- Hypotheses of our study were as follows: -->
 
-H1: There is negative association between empathy and PAQ total score; H1a: There is negative association between empathy and DIF component of alexithymia; H1b: There is negative association between empathy and DDF component of alexithymia; H1c: There is negative association between empathy and EOT component of alexithymia.
+<!-- H1: There is negative association between empathy and PAQ total score; H1a: There is negative association between empathy and DIF component of alexithymia; H1b: There is negative association between empathy and DDF component of alexithymia; H1c: There is negative association between empathy and EOT component of alexithymia. -->
 
-H2: As compared with females, males have significantly higher PAQ total score; H2a: As compared with females, males have a significantly higher DIF component of alexithymia score; H2b: As compared with females, males have a significantly higher DDF component of alexithymia score; H3c: As compared with females, males have a significantly higher EOT component of alexithymia score.
+<!-- H2: As compared with females, males have significantly higher PAQ total score; H2a: As compared with females, males have a significantly higher DIF component of alexithymia score; H2b: As compared with females, males have a significantly higher DDF component of alexithymia score; H3c: As compared with females, males have a significantly higher EOT component of alexithymia score. -->
 
-H3: There is negative association between well-being and PAQ total score; H3a: There is negative association between well-being and DIF component of alexithymia score; H3b:There is negative association between well-being and DDF component of alexithymia score; H3c: There is negative association between well-being and EOT component of alexithymia score.
+<!-- H3: There is negative association between well-being and PAQ total score; H3a: There is negative association between well-being and DIF component of alexithymia score; H3b:There is negative association between well-being and DDF component of alexithymia score; H3c: There is negative association between well-being and EOT component of alexithymia score. -->
 
-H4: There is negative association between high Sensory Processing Sensitivity Questionnaire (SPSQ) total score and PAQ total score after neuroticism is taken into account.
+<!-- H4: There is negative association between high Sensory Processing Sensitivity Questionnaire (SPSQ) total score and PAQ total score after neuroticism is taken into account. -->
 
 \newpage
 
@@ -397,7 +399,7 @@ Internal consistency of the SPSQ total was good: Cronbach's $\alpha$ = `r round(
 knitr::include_graphics("./Supplementary_materials/tested_models_spanish_study.jpg")
 ```
 
-(ref:MyFigure1Caption) factor models tested in the CFA. Obtained from study of @Becerra_Baeza_Fernandez_Preece_2021 (CC 4.0 - license) 
+(ref:MyFigure1Caption) factor models tested in the CFA. Obtained from study of Bacera
  
 ### Item Response Theory approach
   
@@ -621,7 +623,9 @@ bifactor.params <- parameterestimates(PAQ.bifactor, standardized = TRUE)
 bifactor.modindices <- modificationindices(PAQ.bifactor, sort. = TRUE)
 bifactor.fitmeasures <- fitmeasures(PAQ.bifactor)
 bifactor.resid.cor <- resid(PAQ.bifactor, "cor")
-# NOTE: No anova test is performed as the model is inadmissible and not compared to a nested alternative.
+
+dif.test.bifac.three.fac=lavaan::anova(PAQ.bifactor,
+                                       PAQ.bifac.orth.fac)
 ```
 
 ```{r CFA second-order model diagnostic, include=FALSE}
@@ -718,7 +722,7 @@ A systematic evaluation of the PAQ's latent structure was conducted. Bartlett's 
 
 To explain this misfit, alternative hierarchical structures were investigated. A bifactor model was found to be empirically inadmissible due to several theoretically untenable negative loadings on the general factor. Subsequently, a second-order model also resulted in an improper solution (a Heywood case), indicating a lack of discriminant validity between the highly similar first-order factors. The failure of these hierarchical models provided a crucial diagnostic insight: the misfit in the original model was not due to a higher-order structure, but to specific local dependencies between similarly worded items. 
 
-Therefore, a **modified five-factor model**, incorporating three theoretically justified correlated residuals to account for content and method overlap, was tested. This model provided a statistically significant improvement in fit over the original five-factor model, as confirmed by a $\chi^2$ difference test: $\chi^2$(`r dif.test.modified.vs.original$"Df diff"[2]`) = `r round(dif.test.modified.vs.original$"Chisq diff"[2], 2)`; `r format_p(dif.test.modified.vs.original$"Pr(>Chisq)"[2])`. 
+Therefore, a modified five-factor model, incorporating three theoretically justified correlated residuals to account for content and method overlap, was tested. This model provided a statistically significant improvement in fit over the original five-factor model, as confirmed by a chi-square difference test: $\chi^2$(`r dif.test.modified.vs.original$"Df diff"[2]`) = `r round(dif.test.modified.vs.original$"Chisq diff"[2], 2)`; `r format_p(dif.test.modified.vs.original$"Pr(>Chisq)"[2])`. 
 
 However, a DFI analysis of this final modified model (see Table \@ref(tab:DFI-table-final)) revealed that lingering misfit remains. The empirical CFI (`r round(DFI_table_data_modified$CFI[5], 3)`) and RMSEA (`r round(DFI_table_data_modified$RMSEA[5], 3)`) still fell short of the tailored cutoffs for acceptable fit. This final result is the most important finding of our analysis: none of the established theoretical models for the PAQ provide a good fit to the Czech sample data, even after allowing for minor modifications. While the modified five-factor model is the best-fitting and most plausible representation (see Table \@ref(tab:CFA-fit-table-final)), its use should be accompanied by caution. This suggests that the psychometric structure of the PAQ may not be fully transportable, and further research is needed to understand the cultural or translational factors that may be influencing its performance.
 
@@ -734,9 +738,9 @@ apa_table(mod.fit.indicies.final,
 apa_table(DFI_table_data_modified, 
           caption = "Dynamic Fit Index (DFI) Cutoffs and Empirical Fit for the Final Modified Five-Factor Model.",
           note = "SRMR = Standardized Root Mean Square Residual; RMSEA = Root Mean Square Error of Approximation; CFI = Comparative Fit Index. The empirical fit indices still show evidence of misfit when compared to the tailored DFI cutoffs.")
-```
 
-<!-- Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain data well (Table 1). Incremental model fit indices suggested that two and three factor models also did not fit data well (Table 1). However, five factor model yielded satisfactory values absolute and also relative fit indices. In this solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.five.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.five.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2). -->
+# Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain data well (Table 1). Incremental model fit indices suggested that two and three factor models also did not fit data well (Table 1). However, five factor model yielded satisfactory values absolute and also relative fit indices. In this solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.five.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.five.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2).
+```
 
 Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain data well (Table 1). Incremental model fit indices suggested that two and three factor models also did not fit data well (Table 1). However, five factor model yielded satisfactory values absolute and also relative fit indices. In the further step, we tested bi-factor model of the PAQ, where the correlation between G-EOT and remaining individual factors (N-DIF, P-DIF, N-DDF, P-DDF) was constrained to be zero. The latter model yielded the highest fit as compared to all previous models. Its superiority over five factor model was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.orth.three.fac$"Df diff"[2]`) = `r dif.test.bifac.orth.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.orth.three.fac$"Pr(>Chisq)" [2] %>% format_p`. In the final step, we tested bi-factor solution, in which G-EOT factor was allowed to correlate with remaining individual factors. This solution yield higher model fit as compared with constrained bi-factor model. This was supported by significant $\chi^2$ difference test: $\chi^2$(`r dif.test.bifac.three.fac$"Df diff"[2]`) = `r dif.test.bifac.three.fac$"Chisq diff"[2] %>% round(digits = 2)`; `r dif.test.bifac.three.fac$"Pr(>Chisq)"[2] %>% format_p`.
 <!-- Model fit table -->
@@ -764,7 +768,7 @@ mod.fit.indicies %>%
            note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
 ```
  
-In this modified bi-factor solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifac.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to a large positive values: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.bifac.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2). Negative factor loadings were however non-significant. Correlation between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.bifac.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
+In this modified bi-factor solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from small negative values: $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.bifactor,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to a large positive values: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.bifactor, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2). Negative factor loadings were however non-significant. Correlation between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.bifactor, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
  
 <!-- In the five factor model, correlations between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1. -->
 
@@ -872,7 +876,15 @@ PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, dig
   mutate(G_EOT = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.G_EOT.tab, G_EOT)) %>% 
   mutate(G_EOT = ifelse(rhs == "Omega reliability", PAQ.rel.omega.G_EOT.tab, G_EOT)) 
 
-  
+op_section <- prop_section(type = "continuous")
+close_section <- prop_section(
+    page_size = page_size(orient = "landscape", width = 20, height = 20), 
+    type = "continuous")
+```
+
+
+```{r}
+block_section(op_section)
 ```
 
 ```{r echo=FALSE}
@@ -887,6 +899,10 @@ tab.loadings %>%
            P_DDF = Positive-Difficulty describing feelings,
            G_EOT = General-Externally orientated thinking,
            * p < 0.05; ** p < 0.01; *** p < 0.001")
+```
+
+```{r}
+block_section(close_section)
 ```
 
 <!-- Item statistic -->
@@ -949,7 +965,7 @@ meas.invar.PAQ.gender <- "
   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22
 "
 
-invar.tab.gender.psy = mitab(group1_nam = "Man", group2_nam = "Woman", 
+invar.tab.gender.psy = mitab(group1_nam = "Male", group2_nam = "Female", 
                          ordered = FALSE, model = meas.invar.PAQ.gender, 
                          data = drop_na(data.PAQ),
                          std.lv = FALSE, meanstructure = TRUE, 
@@ -988,6 +1004,15 @@ invar.tab.family <- invar.tab.family %>%
   mutate(Variable = ifelse(duplicated(Variable), "", Variable)) 
 
 invar_tab_merged <- bind_rows(invar.tab.gender, invar.tab.family)
+
+op_section <- prop_section(type = "continuous")
+close_section <- prop_section(
+    page_size = page_size(orient = "landscape", width = 9, height = 30), 
+    type = "continuous")
+```
+
+```{r}
+block_section(op_section)
 ```
 
 ```{r echo=FALSE}
@@ -999,6 +1024,10 @@ invar_tab_merged %>%
             caption = "Measurement equivalence of the five factor model for Gender (Males, Females) and Family status (In relationship, No relationship)",
             note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation, SRMR = Standardized Root Mean Square Residual, CI = confidence interval")
 
+```
+
+```{r}
+block_section(close_section)
 ```
 
 \newpage
@@ -2167,6 +2196,11 @@ tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
 
 tab.1 = tab.1 %>% 
   rename(Variable = key)
+
+op_section <- prop_section(type = "continuous")
+close_section <- prop_section(
+    page_size = page_size(orient = "landscape", width = 20, height = 20), 
+    type = "continuous")
 ```
 
 ```{r manova, eval=FALSE, include=FALSE}
@@ -2195,9 +2229,19 @@ ggplot(ocdMelt, aes(x = names, y = val, color = Gender))+ geom_boxplot() + labs(
   Differences between socio-demographic groups in PAQ total and subscales score are presented in Table 4. Results of the Wilcoxon test indicated that in line with our hypothesis (H2) males had significantly higher PAQ total score as compared with females (Table 1). In accordance with our hypothesis (H2b) males had significantly higher generalized difficulty in describing feelings as compared with females. Welsh test revealed that congruently with our hypothesis (H2c) males had significantly higher generalized externally oriented thinking as compared with females. On contrary to (H2a) no significant difference between males and females in generalized difficulty in identifying feelings was found. Difference between males and females was highest in generalized externally oriented thinking as compared with other PAQ subscales. There were no other significant differences between socio-demographic groups in alexithymia.
 
 ```{r}
+block_section(op_section)
+```
+
+```{r}
 apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
           note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, PAQ = Perth Alexithymia Questionnaire, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test, t values represents results of Welch’s test") 
 ```
+
+
+```{r}
+block_section(close_section)
+```
+
 
 ## Correlational analysis
 
@@ -2224,13 +2268,24 @@ iter.cor.teq.fin.data$apa = iter.cor.teq.fin.data$apa %>%
   as.data.frame(row.names = row.nam.cor.tab)
   # rownames_to_column() %>% 
   # rename("-" = "rowname")
+
+op_section <- prop_section(type = "continuous")
+close_section <- prop_section(
+    page_size = page_size(orient = "landscape", width = 20, height = 20), 
+    type = "continuous")
 ```
 
-\newpage
+```{r}
+block_section(op_section)
+```
 
 ```{r echo=FALSE}
 apa_table(iter.cor.teq.fin.data$apa, caption = "Correaltion matrix of the PAQ subscales, TEQ, personality characteristics and socio-demographic indicators",
           note = "* p < 0.05; ** p < 0.01; *** p < 0.001; SD = standard deviation, M = mean, N_DIF = Negative-Difficulty identifying feelings, P_DIF = Positive-Difficulty identifying feelings, N_DDF = Negative-Difficulty describing feelings, P_DDF = Positive-Difficulty describing feelings, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, N_DAF = Negative-Difficulty appraising feelings, P_DAF = Positive-Difficulty appraising feelings, G_DAF = General-Difficulty appraising feelings, PAQ = Perth Alexithymia Questionnaire, OASIS = Overall Anxiety Severity and Impairment Scale, ODSIS = Overall Depression Severity and Impairment Scale, TEQ = Toronto Empathy Questionnaire, BFI_N = Big Five Invenvory - Neuroticism subscale") 
+```
+
+```{r}
+block_section(close_section)
 ```
 
 \newpage

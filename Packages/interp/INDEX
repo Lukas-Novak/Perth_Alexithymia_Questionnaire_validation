@@ -52,6 +52,7 @@ summary.voronoi         Return a summary of a voronoi object
 tri.find                Locate a point in a triangulation
 tri.mesh                Delaunay triangulation
 triSht                  A triangulation object
+triSht2tri              Converter to tripack objects
 triangles               Extract a list of triangles from a
                         triangulation object
 tritest                 tritest / sample data
