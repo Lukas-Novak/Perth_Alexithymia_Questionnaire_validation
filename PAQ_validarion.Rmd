@@ -406,10 +406,10 @@ Internal consistency of the SPSQ total was good in the present study: Cronbach's
 ### Clasical Test Theory approach
 
   To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Mardia test of multivariate skewness and kurtosis indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018], we tested 4 different factor models (see Figure 1 for overview) with addition of one extra model that came out from our CFA analysis.
-  The fit of the individual models was evaluated using the Root Mean Square Error of Approximation (RMSEA), the Tucker-Lewis Index (TLI), the Standardized Root Mean Square Residual (SRMR), and the Comparative Fit Index (CFI). Crucially, instead of relying on traditional fixed cut-off scores (e.g., CFI > .95), which are known to perform poorly under many conditions, we evaluated model fit against tailored cutoffs generated via the dynamic fit index (DFI) method [@mcneish2023dynamic], which implements the DFI procedure by running Monte Carlo simulations based on specific model characteristics (e.g., sample size, number of indicators, magnitude of factor loadings). This method generate cutoffs that are sensitive to the unique features of the model being tested.
+  The fit of the individual models was evaluated using the Root Mean Square Error of Approximation (RMSEA), the Tucker-Lewis Index (TLI), the Standardized Root Mean Square Residual (SRMR), and the Comparative Fit Index (CFI). Crucially, instead of relying on traditional fixed cut-off scores (e.g., CFI > .95), which are known to perform poorly under many conditions, we evaluated model fit against tailored cutoffs generated via the dynamic fit index (DFI) method [@mcneish2023dynamic], which implements the DFI procedure by running Monte Carlo simulations based on specific model characteristics (e.g., sample size, number of indicators, magnitude of factor loadings). This method generates cutoffs that are sensitive to the unique features of the model being tested.
   Given that alexithymia is strongly linked to interpersonal functioning, measurement equivalence was subsequently tested between participants in a relationship and those with no relationship, and between males and females. This study was preregistered (<https://osf.io/9d4jp>).
   
-  Fit of the individual models was also evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was \> 0.01 and in RMSEA \> 0.015, then difference exists between invariance models [@Chen_2007]. Internal consistency of the PAQ was assessed by the McDonald's $\omega$ and by the Cronbach's $\alpha$. This study was preregistered (<https://osf.io/9d4jp>).
+  Fit of the individual models was also evaluated using chi-square difference test. Measurement equivalence was tested between participants in a relationship and with no relationship. If the change of CFI was \> 0.01 and in RMSEA \> 0.015, then a difference exists between the invariance models [@Chen_2007]. Internal consistency of the PAQ was assessed by the McDonald's $\omega$ and by the Cronbach's $\alpha$. This study was preregistered (<https://osf.io/9d4jp>).
 
 ```{r my-figure1, echo=FALSE, fig.cap="(ref:MyFigure1Caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 knitr::include_graphics("./Supplementary_materials/tested_models_spanish_study.jpg")
@@ -584,24 +584,38 @@ second.order.params <- parameterestimates(PAQ.second.order, standardized = TRUE)
 ```
 
 ```{r final table formatting, include=FALSE}
-# Get DFI objects and create clean names
-dfi_names <- ls(pattern = "^DFI_")
-clean_names <- gsub("^DFI_", "", dfi_names)
-
-# Build the call string dynamically
-args_string <- paste(paste(dfi_names, "=", dfi_names), collapse = ", ")
-call_string <- paste0("create_dynamic_table(", args_string, 
-                      ", add_interpretation = T, show_fitted_model = T, add_separator_rows = T)")
+# # Get DFI objects and create clean names
+# dfi_names <- ls(pattern = "^DFI_")
+# clean_names <- gsub("^DFI_", "", dfi_names)
+# 
+# # Build the call string dynamically
+# args_string <- paste(paste(dfi_names, "=", dfi_names), collapse = ", ")
+# call_string <- paste0("create_dynamic_table(", args_string, 
+#                       ", add_interpretation = FALSE, show_fitted_model = TRUE, add_separator_rows = TRUE)")
 # Execute the call
-DFI_table = eval(parse(text = call_string)) 
+# DFI_table = eval(parse(text = call_string)) 
 
+DFI_table = create_dynamic_table(
+    c(
+      "DFI_one_factor",
+      "DFI_two_factor",
+      "DFI_three_factor",
+      "DFI_three_factor_valenced",
+      "DFI_five_factor",
+      "DFI_modified_five_factor"
+    ),
+  add_interpretation = FALSE, 
+  show_fitted_model = TRUE, 
+  add_separator_rows = FALSE,
+  remove_duplicated_model_names = FALSE
+) 
 
 # Extract modified five-factor model DFI cutoffs and fitted values
 mod_five_dfi <- DFI_table %>% 
   filter(Model == "modified_five_factor" | (Model == "" & !is.na(SRMR)))
 
 # Level-1 cutoffs
-level1_srmr <- mod_five_dfi %>% filter(Misspecification == "Level-1") %>% pull(SRMR)
+level1_srmr <- mod_five_dfi %>% filter(Misspecification %in% "Level-1") %>% pull(SRMR)
 level1_rmsea <- mod_five_dfi %>% filter(Misspecification == "Level-1") %>% pull(RMSEA)
 level1_cfi <- mod_five_dfi %>% filter(Misspecification == "Level-1") %>% pull(CFI)
 
@@ -740,15 +754,19 @@ close_section <- prop_section(
     type = "continuous")
 ```
 
-Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain data well (Table \@ref(tab:CFA-fit-table-final)). Incremental model fit indices suggested that two and three factor models also did not fit data well (Table \@ref(tab:CFA-fit-table-final)). Next, five-factor model, based on the instrument's theoretical design, was tested. However, a the DFI analysis revealed that this initial model also exhibited substantial misfit. To explain this misfit, alternative hierarchical structures were investigated. A second-order model also resulted in an improper solution (a Heywood case), indicating a lack of discriminant validity between the highly similar first-order factors. The failure of this hierarchical model provided a crucial diagnostic insight: the misfit in the original model was not due to a higher-order structure, but to specific local dependencies between similarly worded items. 
+Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain the data well (Table \@ref(tab:DfiTableFinal)). Incremental model fit indices suggested that two and the three factor models also did not fit the data well (Table \@ref(tab:DfiTableFinal)). Next, the five-factor model, based on the instrument's theoretical design, was tested. However, the DFI analysis revealed that this initial model also exhibited substantial misfit. To explain this misfit, alternative hierarchical structures were investigated. A second-order model also resulted in an improper solution (a Heywood case), indicating a lack of discriminant validity between the highly similar first-order factors. The failure of this hierarchical model provided a crucial diagnostic insight: the misfit in the original model was not due to a higher-order structure, but to specific local dependencies between similarly worded items. 
 
-Therefore, a modified five-factor model, incorporating three theoretically justified correlated residuals to account for content and method overlap, was tested. We released the constraints between items PAQ_5 ("When I have positive feelings, I can't tell whether I'm happy, excited, or amused") and PAQ_4 ("When I have positive feelings, I can't find the right words to describe these feelings"), between PAQ_2 ("When I have negative feelings, I can't tell whether I'm sad, angry, or scared") and PAQ_1 ("When I have negative feelings, I can't find the right words to describe these feelings"), and between PAQ_2 and PAQ_5, reflecting the conceptual overlap between emotion differentiation and description processes across both positive and negative valences.
+Therefore, a modified five-factor model, incorporating three theoretically justified correlated residuals to account for content and method overlap, was tested. We released the constraints between items PAQ_5 (*"When I have positive feelings, I can't tell whether I'm happy, excited, or amused"*) and PAQ_4 (*"When I have positive feelings, I can't find the right words to describe these feelings"*), between PAQ_2 (*"When I have negative feelings, I can't tell whether I'm sad, angry, or scared"*) and PAQ_1 (*"When I have negative feelings, I can't find the right words to describe these feelings"*), and between PAQ_2 and PAQ_5, reflecting the conceptual overlap between emotion differentiation and description processes across both positive and negative valences.
 
-This model provided a statistically significant improvement in fit over the original five-factor model, as confirmed by a chi-square difference test: $\chi^2$(`r dif.test.modified.vs.original$"Df diff"[2]`) = `r round(dif.test.modified.vs.original$"Chisq diff"[2], 2)`; `r format_p(dif.test.modified.vs.original$"Pr(>Chisq)"[2])`. The DFI analysis of this final modified model (see Table \@ref(tab:DFI-table-final)) showed that the empirical fit indices fell between Level-1 and Level-2 cutoffs. The empirical SRMR (`r round(fitted_srmr, 3)`) exceeded the Level-1 cutoff (`r level1_srmr`) but remained below Level-2 (`r level2_srmr`), while the empirical RMSEA (`r round(fitted_rmsea, 3)`) fell between Level-2 (`r level2_rmsea`) and Level-3 (`r round(level3_rmsea, 3)`) cutoffs. The empirical CFI (`r round(fitted_cfi, 3)`) was below the Level-2 cutoff (`r level2_cfi`). These results indicate minor to moderate misspecification in the modified five-factor model, with the model representing the best-fitting solution among all tested alternatives (see Table @ref(tab:CFA-fit-table-final)). Factor loadings ($\lambda$) of this final factor model were ranging from $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.modified.five.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.modified.five.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table \@ref(tab:factor-loadings)). In the modified five-factor model, correlations between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.modified.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from `r min_alpha` up to `r max_alpha` see Table \@ref(tab:factor-loadings). Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
+This model provided a statistically significant improvement in fit over the original five-factor model, as confirmed by a chi-square difference test: $\chi^2$(`r dif.test.modified.vs.original$"Df diff"[2]`) = `r round(dif.test.modified.vs.original$"Chisq diff"[2], 2)`; `r format_p(dif.test.modified.vs.original$"Pr(>Chisq)"[2])`. The DFI analysis of this final modified model (see Table \@ref(tab:DfiTableFinal)) showed that the empirical fit indices fell between Level-1 and Level-2 cutoffs. The empirical SRMR (`r round(fitted_srmr, 3)`) exceeded the Level-1 cutoff (`r level1_srmr`) but remained below Level-2 (`r level2_srmr`), while the empirical RMSEA (`r round(fitted_rmsea, 3)`) fell between Level-2 (`r level2_rmsea`) and Level-3 (`r round(level3_rmsea, 3)`) cutoffs. The empirical CFI (`r round(fitted_cfi, 3)`) was below the Level-2 cutoff (`r level2_cfi`). These results indicate minor to moderate misspecification in the modified five-factor model, with the model representing the best-fitting solution among all tested alternatives (see Table \@ref(tab:DfiTableFinal)). Factor loadings ($\lambda$) of this final factor model were ranging from $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.modified.five.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.modified.five.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table \@ref(tab:FactorLoadings)). In the modified five-factor model, correlations between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.modified.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from `r min_alpha` up to `r max_alpha` see Table \@ref(tab:FactorLoadings). Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
 
-```{r DFI-table-final, echo=FALSE, results='asis'}
+```{r DfiTableFinal, echo=FALSE, results='asis'}
 # This chunk prints the DFI analysis of the final modified model
-apa_table(mod_five_dfi, 
+apa_table(
+  DFI_table %>% 
+    dplyr::mutate(
+    Model = dplyr::if_else(is.na(dplyr::lag(Model)) | dplyr::lag(Model) != Model, Model, "")
+    ), 
           caption = "Dynamic Fit Index (DFI) Cutoffs and Empirical Fit for the Final Modified Five-Factor Model.",
           note = "SRMR = Standardized Root Mean Square Residual; RMSEA = Root Mean Square Error of Approximation; CFI = Comparative Fit Index; Magnitude of misspecification indicates the size of the simulated error for each DFI level (e.g., the standardized value of a missing cross-loading that was used in the simulation to generate that cutoff).")
 ```
@@ -780,7 +798,7 @@ mod.fit.indicies %>%
 block_section(op_section)
 ```
 
-```{r echo=FALSE, label = "tab:factor-loadings"}
+```{r FactorLoadings, echo=FALSE}
 tab.loadings %>% 
  apa_table(caption = "Factor loadings of the PAQ items in the modified bifactor model and internal consistency",
            col.names=c("","G_EOT","N_DIF","P_DIF","N_DDF","P_DDF", "Alexithymia"),
@@ -910,7 +928,7 @@ close_section <- prop_section(
 
 ## Measurement Invariance testing
 
- Results of measurement invariance testing are presented in Table \@ref(tab:invarianceResults). For both gender and family status, the changes in fit indices between the configural, metric, and scalar models were within the acceptable criteria for invariance ($\Delta$CFI $\le$ 0.01; $\Delta$RMSEA $\le$ 0.015; @Chen_2007). The maximum observed change for CFI was `r format(round(max(abs(invar_tab_merged$"delta CFI"), na.rm = TRUE), 3), nsmall = 3)` and for RMSEA was `r format(round(max(abs(invar_tab_merged$"delta RMSEA"), na.rm = TRUE), 3), nsmall = 3)`. Taken together, these results suggest that the PAQ assesses alexithymia equivalently across genders and relationship statuses.
+ Results of measurement invariance testing are presented in Table \@ref(tab:invarianceResults). For both gender and family status, the changes in fit indices between the configural, metric, and scalar models were within the acceptable criteria for invariance ($\Delta$CFI $\le$ 0.01; $\Delta$RMSEA $\le$ 0.015; @Chen_2007. The maximum observed change for CFI was `r format(round(max(abs(invar_tab_merged$"delta CFI"), na.rm = TRUE), 3), nsmall = 3)` and for RMSEA was `r format(round(max(abs(invar_tab_merged$"delta RMSEA"), na.rm = TRUE), 3), nsmall = 3)`. Taken together, these results suggest that the PAQ assesses alexithymia equivalently across genders and relationship statuses.
 
 ```{r}
 block_section(op_section)
@@ -930,8 +948,6 @@ invar_tab_merged %>%
 ```{r}
 block_section(close_section)
 ```
-
-\newpage
 
 ## Item Response Theory results
 
@@ -2087,8 +2103,8 @@ flextable::save_as_docx(Supplementary_table_3,
 #     flextable::autofit()
 # }
 
-source("Packages/mult.g.comp.R")
-tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
+
+tab.1=psychtoolbox::mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
             groups = c(
               "age_group",
               "economical_status",
@@ -2097,12 +2113,9 @@ tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
               "family_status",
               "faith"))
 
-tab.1 = tab.1 %>% 
-  rename(Variable = key)
-
 op_section <- prop_section(type = "continuous")
 close_section <- prop_section(
-    page_size = page_size(orient = "landscape", width = 15, height = 20), 
+    page_size = page_size(orient = "landscape", width = 17, height = 21), 
     type = "continuous")
 ```
 
