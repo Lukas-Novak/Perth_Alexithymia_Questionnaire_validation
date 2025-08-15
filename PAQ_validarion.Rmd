@@ -355,7 +355,7 @@ per.male_female.s1=table(data.PAQ$Gender)/length(data.PAQ$Gender)
 
 ## Participants
 
-In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we excluded study subjects, who responded incongruently to questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. In addition, respondents who were answering the survey in fast way - i.e., less than 10 min for the survey- were also excluded (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values, there was no indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in the dataset. Finally, participants with age lower than 18 (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.good.age)` and from other country than the Czech Republic (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.HQ.czechs)`) were removed. This resulted in final number of participants: `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`; Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).
+In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we excluded study subjects, who responded incongruently to questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. In addition, respondents who were answering the survey in fast way - i.e., less than 10 min for the survey- were also excluded (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values, there was no indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in the dataset. Finally, participants from a country other than the Czech Republic (*n* = `r nrow(data.PAQ.HQ) - nrow(data.PAQ.HQ.czechs)`) and those with age lower than 18 (*n* = `r nrow(data.PAQ.HQ.czechs) - nrow(data.PAQ.good.age)`) were removed. This resulted in final number of participants: `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`; Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).
 
 ## Measures
 
@@ -712,7 +712,7 @@ PAQ.rel.alpha.G_EOT.tab = paste0(
 PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, digits=2))
 #.............................................
 
-  tab.loadings <- parameterestimates(PAQ.five.fac, standardized = T) %>% 
+  tab.loadings <- parameterestimates(PAQ.modified.five.fac, standardized = T) %>% 
     filter(op %in% "=~") %>% 
     select(lhs,op,rhs,std.all,pvalue) %>% 
     pivot_wider(id_cols = rhs, names_from = lhs, values_from = c(std.all,pvalue)) %>% 
@@ -808,7 +808,7 @@ block_section(op_section)
 
 ```{r FactorLoadings, echo=FALSE}
 tab.loadings %>% 
- apa_table(caption = "Factor loadings of the PAQ items in the modified bifactor model and internal consistency",
+ apa_table(caption = "Factor loadings of the PAQ items in the modified five factor model and internal consistency",
            col.names=c("","G_EOT","N_DIF","P_DIF","N_DDF","P_DDF", "Alexithymia"),
            span_text_columns = F,escape = TRUE,
            note = "Alexithymia = stands for general alexithymia factor,
