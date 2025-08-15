@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head><title>R: Structure for Organizing Monte Carlo Simulation Designs</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container">
+<h1> Structure for Organizing Monte Carlo Simulation Designs
+<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]" />
+</h1>
+<hr/>
+<div style="text-align: center;">
+<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]" /></a>
+<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]" /></a>
+</div><h2>Documentation for package &lsquo;SimDesign&rsquo; version 2.20.0</h2>
+
+<ul><li><a href="../DESCRIPTION">DESCRIPTION file</a>.</li>
+<li><a href="../doc/index.html">User guides, package vignettes and other documentation.</a></li>
+<li><a href="../NEWS">Package NEWS</a>.</li>
+</ul>
+
+<h2>Help Pages</h2>
+
+
+<table style="width: 100%;">
+<tr><td style="width: 25%;"><a href="SimDesign.html">SimDesign-package</a></td>
+<td>Structure for Organizing Monte Carlo Simulation Designs</td></tr>
+<tr><td style="width: 25%;"><a href="addMissing.html">addMissing</a></td>
+<td>Add missing values to a vector given a MCAR, MAR, or MNAR scheme</td></tr>
+<tr><td style="width: 25%;"><a href="addMissing.html">add_missing</a></td>
+<td>Add missing values to a vector given a MCAR, MAR, or MNAR scheme</td></tr>
+<tr><td style="width: 25%;"><a href="SimCollect.html">aggregate_simulations</a></td>
+<td>Collapse separate simulation files into a single result</td></tr>
+<tr><td style="width: 25%;"><a href="Analyse.html">Analyse</a></td>
+<td>Compute estimates and statistics</td></tr>
+<tr><td style="width: 25%;"><a href="AnalyseIf.html">AnalyseIf</a></td>
+<td>Perform a test that indicates whether a given 'Analyse()' function should be executed</td></tr>
+<tr><td style="width: 25%;"><a href="Attach.html">Attach</a></td>
+<td>Attach objects for easier reference</td></tr>
+<tr><td style="width: 25%;"><a href="BF_sim.html">BF_sim</a></td>
+<td>Example simulation from Brown and Forsythe (1974)</td></tr>
+<tr><td style="width: 25%;"><a href="BF_sim_alternative.html">BF_sim_alternative</a></td>
+<td>(Alternative) Example simulation from Brown and Forsythe (1974)</td></tr>
+<tr><td style="width: 25%;"><a href="bias.html">bias</a></td>
+<td>Compute (relative/standardized) bias summary statistic</td></tr>
+<tr><td style="width: 25%;"><a href="bootPredict.html">bootPredict</a></td>
+<td>Compute prediction estimates for the replication size using bootstrap MSE estimates</td></tr>
+<tr><td style="width: 25%;"><a href="bootPredict.html">boot_predict</a></td>
+<td>Compute prediction estimates for the replication size using bootstrap MSE estimates</td></tr>
+<tr><td style="width: 25%;"><a href="Bradley1978.html">Bradley1978</a></td>
+<td>Bradley's (1978) empirical robustness interval</td></tr>
+<tr><td style="width: 25%;"><a href="CC.html">CC</a></td>
+<td>Compute congruence coefficient</td></tr>
+<tr><td style="width: 25%;"><a href="clusterSetRNGSubStream.html">clusterSetRNGSubStream</a></td>
+<td>Set RNG sub-stream for Pierre L'Ecuyer's RngStreams</td></tr>
+<tr><td style="width: 25%;"><a href="colVars.html">colSDs</a></td>
+<td>Form Column Standard Deviation and Variances</td></tr>
+<tr><td style="width: 25%;"><a href="colVars.html">colVars</a></td>
+<td>Form Column Standard Deviation and Variances</td></tr>
+<tr><td style="width: 25%;"><a href="createDesign.html">createDesign</a></td>
+<td>Create the simulation design object</td></tr>
+<tr><td style="width: 25%;"><a href="ECR.html">ECR</a></td>
+<td>Compute empirical coverage rates</td></tr>
+<tr><td style="width: 25%;"><a href="EDR.html">EDR</a></td>
+<td>Compute the empirical detection/rejection rate for Type I errors and Power</td></tr>
+<tr><td style="width: 25%;"><a href="EDR.html">ERR</a></td>
+<td>Compute the empirical detection/rejection rate for Type I errors and Power</td></tr>
+<tr><td style="width: 25%;"><a href="expandDesign.html">expandDesign</a></td>
+<td>Expand the simulation design object for array computing</td></tr>
+<tr><td style="width: 25%;"><a href="expandReplications.html">expandReplications</a></td>
+<td>Expand the replications to match 'expandDesign'</td></tr>
+<tr><td style="width: 25%;"><a href="Generate.html">Generate</a></td>
+<td>Generate data</td></tr>
+<tr><td style="width: 25%;"><a href="GenerateIf.html">GenerateIf</a></td>
+<td>Perform a test that indicates whether a given 'Generate()' function should be executed</td></tr>
+<tr><td style="width: 25%;"><a href="genSeeds.html">genSeeds</a></td>
+<td>Generate random seeds</td></tr>
+<tr><td style="width: 25%;"><a href="genSeeds.html">gen_seeds</a></td>
+<td>Generate random seeds</td></tr>
+<tr><td style="width: 25%;"><a href="getArrayID.html">getArrayID</a></td>
+<td>Get job array ID (e.g., from SLURM or other HPC array distributions)</td></tr>
+<tr><td style="width: 25%;"><a href="IRMSE.html">IRMSE</a></td>
+<td>Compute the integrated root mean-square error</td></tr>
+<tr><td style="width: 25%;"><a href="listAvailableNotifiers.html">listAvailableNotifiers</a></td>
+<td>List All Available Notifiers</td></tr>
+<tr><td style="width: 25%;"><a href="MAE.html">MAE</a></td>
+<td>Compute the mean absolute error</td></tr>
+<tr><td style="width: 25%;"><a href="manageMessages.html">manageMessages</a></td>
+<td>Increase the intensity or suppress the output of an observed message</td></tr>
+<tr><td style="width: 25%;"><a href="manageWarnings.html">manageWarnings</a></td>
+<td>Manage specific warning messages</td></tr>
+<tr><td style="width: 25%;"><a href="MSRSE.html">MSRSE</a></td>
+<td>Compute the relative performance behavior of collections of standard errors</td></tr>
+<tr><td style="width: 25%;"><a href="nc.html">nc</a></td>
+<td>Auto-named Concatenation of Vector or List</td></tr>
+<tr><td style="width: 25%;"><a href="new_PushbulletNotifier.html">new_PushbulletNotifier</a></td>
+<td>Create a Pushbullet Notifier</td></tr>
+<tr><td style="width: 25%;"><a href="new_TelegramNotifier.html">new_TelegramNotifier</a></td>
+<td>Create a Telegram Notifier</td></tr>
+<tr><td style="width: 25%;"><a href="PBA.html">PBA</a></td>
+<td>Probabilistic Bisection Algorithm</td></tr>
+<tr><td style="width: 25%;"><a href="PBA.html">plot.PBA</a></td>
+<td>Probabilistic Bisection Algorithm</td></tr>
+<tr><td style="width: 25%;"><a href="RobbinsMonro.html">plot.RM</a></td>
+<td>Robbins-Monro (1951) stochastic root-finding algorithm</td></tr>
+<tr><td style="width: 25%;"><a href="SimSolve.html">plot.SimSolve</a></td>
+<td>One Dimensional Root (Zero) Finding in Simulation Experiments</td></tr>
+<tr><td style="width: 25%;"><a href="createDesign.html">print.Design</a></td>
+<td>Create the simulation design object</td></tr>
+<tr><td style="width: 25%;"><a href="PBA.html">print.PBA</a></td>
+<td>Probabilistic Bisection Algorithm</td></tr>
+<tr><td style="width: 25%;"><a href="RobbinsMonro.html">print.RM</a></td>
+<td>Robbins-Monro (1951) stochastic root-finding algorithm</td></tr>
+<tr><td style="width: 25%;"><a href="SFA.html">print.SFA</a></td>
+<td>Surrogate Function Approximation via the Generalized Linear Model</td></tr>
+<tr><td style="width: 25%;"><a href="runSimulation.html">print.SimDesign</a></td>
+<td>Run a Monte Carlo simulation given conditions and simulation functions</td></tr>
+<tr><td style="width: 25%;"><a href="quiet.html">quiet</a></td>
+<td>Suppress verbose function messages</td></tr>
+<tr><td style="width: 25%;"><a href="RAB.html">RAB</a></td>
+<td>Compute the relative absolute bias of multiple estimators</td></tr>
+<tr><td style="width: 25%;"><a href="rbind.SimDesign.html">rbind.SimDesign</a></td>
+<td>Combine two separate SimDesign objects by row</td></tr>
+<tr><td style="width: 25%;"><a href="createDesign.html">rbindDesign</a></td>
+<td>Create the simulation design object</td></tr>
+<tr><td style="width: 25%;"><a href="RD.html">RD</a></td>
+<td>Compute the relative difference</td></tr>
+<tr><td style="width: 25%;"><a href="RE.html">RE</a></td>
+<td>Compute the relative efficiency of multiple estimators</td></tr>
+<tr><td style="width: 25%;"><a href="rejectionSampling.html">rejectionSampling</a></td>
+<td>Rejection sampling (i.e., accept-reject method)</td></tr>
+<tr><td style="width: 25%;"><a href="reSummarise.html">reSummarise</a></td>
+<td>Run a summarise step for results that have been saved to the hard drive</td></tr>
+<tr><td style="width: 25%;"><a href="rHeadrick.html">rHeadrick</a></td>
+<td>Generate non-normal data with Headrick's (2002) method</td></tr>
+<tr><td style="width: 25%;"><a href="rint.html">rint</a></td>
+<td>Generate integer values within specified range</td></tr>
+<tr><td style="width: 25%;"><a href="rinvWishart.html">rinvWishart</a></td>
+<td>Generate data with the inverse Wishart distribution</td></tr>
+<tr><td style="width: 25%;"><a href="rmgh.html">rmgh</a></td>
+<td>Generate data with the multivariate g-and-h distribution</td></tr>
+<tr><td style="width: 25%;"><a href="RMSE.html">RMSD</a></td>
+<td>Compute the (normalized) root mean square error</td></tr>
+<tr><td style="width: 25%;"><a href="RMSE.html">RMSE</a></td>
+<td>Compute the (normalized) root mean square error</td></tr>
+<tr><td style="width: 25%;"><a href="rmvnorm.html">rmvnorm</a></td>
+<td>Generate data with the multivariate normal (i.e., Gaussian) distribution</td></tr>
+<tr><td style="width: 25%;"><a href="rmvt.html">rmvt</a></td>
+<td>Generate data with the multivariate t distribution</td></tr>
+<tr><td style="width: 25%;"><a href="RobbinsMonro.html">RobbinsMonro</a></td>
+<td>Robbins-Monro (1951) stochastic root-finding algorithm</td></tr>
+<tr><td style="width: 25%;"><a href="RSE.html">RSE</a></td>
+<td>Compute the relative standard error ratio</td></tr>
+<tr><td style="width: 25%;"><a href="rtruncate.html">rtruncate</a></td>
+<td>Generate a random set of values within a truncated range</td></tr>
+<tr><td style="width: 25%;"><a href="runArraySimulation.html">runArraySimulation</a></td>
+<td>Run a Monte Carlo simulation using array job submissions per condition</td></tr>
+<tr><td style="width: 25%;"><a href="runSimulation.html">runSimulation</a></td>
+<td>Run a Monte Carlo simulation given conditions and simulation functions</td></tr>
+<tr><td style="width: 25%;"><a href="rValeMaurelli.html">rValeMaurelli</a></td>
+<td>Generate non-normal data with Vale &amp; Maurelli's (1983) method</td></tr>
+<tr><td style="width: 25%;"><a href="Serlin2000.html">Serlin2000</a></td>
+<td>Empirical detection robustness method suggested by Serlin (2000)</td></tr>
+<tr><td style="width: 25%;"><a href="SFA.html">SFA</a></td>
+<td>Surrogate Function Approximation via the Generalized Linear Model</td></tr>
+<tr><td style="width: 25%;"><a href="SimAnova.html">SimAnova</a></td>
+<td>Function for decomposing the simulation into ANOVA-based effect sizes</td></tr>
+<tr><td style="width: 25%;"><a href="SimCheck.html">SimCheck</a></td>
+<td>Check for missing files in array simulations</td></tr>
+<tr><td style="width: 25%;"><a href="SimClean.html">SimClean</a></td>
+<td>Removes/cleans files and folders that have been saved</td></tr>
+<tr><td style="width: 25%;"><a href="SimCollect.html">SimCollect</a></td>
+<td>Collapse separate simulation files into a single result</td></tr>
+<tr><td style="width: 25%;"><a href="SimDesign.html">SimDesign</a></td>
+<td>Structure for Organizing Monte Carlo Simulation Designs</td></tr>
+<tr><td style="width: 25%;"><a href="SimExtract.html">SimExtract</a></td>
+<td>Function to extract extra information from SimDesign objects</td></tr>
+<tr><td style="width: 25%;"><a href="SimFunctions.html">SimFunctions</a></td>
+<td>Template-based generation of the Generate-Analyse-Summarise functions</td></tr>
+<tr><td style="width: 25%;"><a href="SimResults.html">SimResults</a></td>
+<td>Function to read in saved simulation results</td></tr>
+<tr><td style="width: 25%;"><a href="SimShiny.html">SimShiny</a></td>
+<td>Generate a basic Monte Carlo simulation GUI template</td></tr>
+<tr><td style="width: 25%;"><a href="SimSolve.html">SimSolve</a></td>
+<td>One Dimensional Root (Zero) Finding in Simulation Experiments</td></tr>
+<tr><td style="width: 25%;"><a href="Summarise.html">Summarise</a></td>
+<td>Summarise simulated data using various population comparison statistics</td></tr>
+<tr><td style="width: 25%;"><a href="runSimulation.html">summary.SimDesign</a></td>
+<td>Run a Monte Carlo simulation given conditions and simulation functions</td></tr>
+<tr><td style="width: 25%;"><a href="SimSolve.html">summary.SimSolve</a></td>
+<td>One Dimensional Root (Zero) Finding in Simulation Experiments</td></tr>
+<tr><td style="width: 25%;"><a href="timeFormater.html">timeFormater</a></td>
+<td>Format time string to suitable numeric output</td></tr>
+<tr><td style="width: 25%;"><a href="createDesign.html">[.Design</a></td>
+<td>Create the simulation design object</td></tr>
+</table>
+</div></body></html>

@@ -3,6 +3,521 @@
 \newcommand{\ghpr}{\href{https://github.com/RcppCore/RcppArmadillo/pull/#1}{##1}}
 \newcommand{\ghit}{\href{https://github.com/RcppCore/RcppArmadillo/issues/#1}{##1}}
 
+\section{Changes in RcppArmadillo version 14.6.0-1 (2025-07-02)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.6.0 (Caffe Mocha)
+    \itemize{
+      \item Added \code{balance()} to transform matrices so that column and
+      row norms are roughly the same
+      \item Added \code{omit_nan()} and \code{omit_nonfinite()} to extract
+      elements while omitting NaN and non-finite values
+      \item Added \code{find_nonnan()} for finding indices of non-NaN elements
+      \item Added standalone \code{replace()} function
+    }
+    \item The \code{fastLm()} help page now mentions that options to
+    \code{solve()} can control its behavior.
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.4.3-1 (2025-05-21)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.4.3 (Filtered Espresso)
+    \itemize{
+      \item Fix for several corner cases involving handling of non-finite
+      elements by sparse matrices
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.4.2-1 (2025-04-25)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.4.2 (Filtered Espresso)
+    \itemize{
+      \item Fix for \code{expmat()}
+      \item Workaround for bugs in clang 20 compiler
+    }
+    \item Micro-cleanup in one test file
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.4.1-1 (2025-03-27)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.4.1 (Filtered Espresso)
+    \itemize{
+      \item Fix for \code{fft()} and \code{ifft()} when using FFTW3 in
+      multi-threaded contexts (such as OpenMP)
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.4.0-1 (2025-03-17)}{
+  \itemize{
+    \item CRAN release having given a few packages time to catch-up to small
+    upstream change as discussed and managed in \ghit{462}
+    \item Updated bibliography, and small edits to sparse matrix vignette
+    \item Switched continuous integration action to r-ci with implicit bootstrap
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.4.0-0 (2025-02-17) (GitHub Only)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.4.0 (Filtered Espresso)
+    \itemize{
+      \item Faster handling of \code{pow()} and \code{square()} within
+      \code{accu()} and \code{sum()} expressions
+      \item Faster \code{sort()} and \code{sort_index()} for complex matrices
+      \item Expanded the field class with \code{.reshape()} and
+      \code{.resize()} member functions
+      \item More efficient handling of compound expressions by \code{sum()},
+      \code{reshape()}, \code{trans() }
+      \item Better detection of vector expressions by \code{pow()},
+      \code{imag()}, \code{conj()}
+    }
+    \item The package generator helper function now supports additional DESCRIPTIONs
+    \item This release revealed a need for very minor changes for a handful
+    reverse-dependency packages which will be organized via GitHub issue tracking
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.2.3-1 (2025-02-05)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.2.3 (Smooth Caffeine)
+    \itemize{
+      \item Minor fix for declaration of \code{xSYCON} and \code{xHECON} functions in LAPACK
+      \item Fix for rare corner-case in \code{reshape()}
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.2.2-1 (2024-12-05)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.2.2 (Smooth Caffeine)
+    \itemize{
+      \item Workarounds for regressions in pre-release versions of GCC 15
+      \item More selective detection of symmetric/hermitian matrices by various functions
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.2.1-1 (2024-11-24) (GitHub Only)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.2.1 (Smooth Caffeine)
+    \itemize{
+      \item Fix for \code{index_min()} and \code{index_max()} to ensure that the
+      first index of equal extremum values is found
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.2.0-1 (2024-11-16)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.2.0 (Smooth Caffeine)
+    \itemize{
+      \item Faster handling of symmetric matrices by \code{inv()} and
+      \code{rcond()}
+      \item Faster handling of hermitian matrices by \code{inv()},
+      \code{rcond()}, \code{cond()}, \code{pinv()}, \code{rank()}
+      \item Added \code{solve_opts::force_sym} option to \code{solve()} to
+      force the use of the symmetric solver
+      \item More efficient handling of compound expressions by \code{solve()}
+    }
+    \item Added exporter specialisation for \code{icube} for the
+    \code{ARMA_64BIT_WORD} case
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.0.2-1 (2024-09-11)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.0.2 (Stochastic Parrot)
+    \itemize{
+      \item Optionally use C++20 memory alignment
+      \item Minor corrections for several corner-cases
+    }
+    \item The order of items displayed by \code{citation()} is reversed (Conrad
+    in \ghpr{449})
+    \item The DESCRIPTION file now uses an Authors@R field with ORCID IDs
+  }
+}
+
+\section{Changes in RcppArmadillo version 14.0.0-1 (2024-07-05)}{
+  \itemize{
+    \item Upgraded to Armadillo release 14.0.0 (Stochastic Parrot)
+    \itemize{
+      \item C++14 is now the minimum recommended C++ standard
+      \item Faster handling of compound expressions by \code{as_scalar()},
+      \code{accu()}, \code{dot()}
+      \item Faster interactions between sparse and dense matrices
+      \item Expanded \code{stddev()} to handle sparse matrices
+      \item Expanded relational operators to handle expressions between
+      sparse matrices and scalars
+      \item Added \code{.as_dense()} to obtain dense vector/matrix
+      representation of any sparse matrix expression
+      \item Updated physical constants to NIST 2022 CODATA values
+    }
+    \item New package version numbering scheme following upstream versions
+    \item Re-enabling \code{ARMA_IGNORE_DEPRECATED_MARKE} for silent CRAN
+    builds
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.8.4.0 (2024-05-30)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.8.4 (Cortisol Injector)
+    \itemize{
+      \item Faster handling of sparse submatrix views
+    }
+    \item Update versioned Depends on \pkg{Rcpp} to 1.0.8 or later to match
+    use of Light/Lighter/Lightest headers.
+   }
+}
+
+\section{Changes in RcppArmadillo version 0.12.8.3.0 (2024-05-07)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.8.3 (Cortisol Injector)
+    \itemize{
+      \item Fix issue in \code{fft()} and \code{fft2()} in multi-threaded
+      contexts with FFTW3 enabled
+    }
+    \item No longer set C++11 for the \pkg{Rcpp} plugin as this standard has
+    been the default by R for very long time now.
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.8.2.1 (2024-04-15)}{
+  \itemize{
+    \item One-char bug fix release commenting out one test that upsets
+    \pkg{reticulate} when accessing a \pkg{scipy} sparse matrix
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.8.2.0 (2024-04-02)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.8.2 (Cortisol Injector)
+    \itemize{
+      \item Workaround for FFTW3 header clash
+      \item Workaround in testing framework for issue under macOS
+      \item Minor cleanups to reduce code bloat
+      \item Improved documentation
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.8.1.0 (2024-03-02)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.8.1 (Cortisol Injector)
+    \itemize{
+      \item Workaround in \code{norm()} for yet another bug in macOS
+      accelerate framework
+    }
+    \item Update README for RcppArmadillo usage counts
+    \item Update examples to use '#include <RcppArmadillo/Lighter>' for
+    faster compilation excluding unused Rcpp features
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.8.0.0 (2024-02-06)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.8.0 (Cortisol Injector)
+    \itemize{
+      \item Faster detection of symmetric expressions by \code{pinv()} and \code{rank()}
+      \item Expanded \code{shift()} to handle sparse matrices
+      \item Expanded \code{conv_to} for more flexible conversions between
+      sparse and dense matrices
+      \item Added \code{cbrt()}
+      \item More compact representation of integers when saving matrices in CSV format
+    }
+    \item Five non-user facing top-level include files have been removed
+    (\ghpr{432} closing \ghit{400} and building on \ghpr{395} and \ghpr{396})
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.6.7.0 (2023-12-18)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.6.7 (Cortisol Retox)
+    \itemize{
+      \item Fix for saving sparse matrices as CSV files
+    }
+    \item Added unit tests for thread throttling
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.6.6.1 (2023-12-03)}{
+  \itemize{
+    \item Following the extendeded transition in \ghit{391} and \ghit{402},
+    this release no longer sets \code{ARMA_IGNORE_DEPRECATED_MARKER}.
+    Maintainers of affected packages have received pull requests or patches
+    and can set \code{-DARMA_IGNORE_DEPRECATED_MARKER} as \code{PKG_CPPFLAGS}.
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.6.6.0 (2023-10-31)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.6.6 (Cortisol Retox)
+    \itemize{
+      \item Fix \code{eigs_sym()}, \code{eigs_gen()} and \code{svds()} to
+      generate deterministic results in ARPACK mode
+    }
+    \item Add helper functions to set and get the number of OpenMP threads
+    \item Store initial thread count at package load and use in
+    thread-throttling helper (and resetter) suitable for CRAN constraints
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.6.5.0 (2023-10-14)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.6.5 (Cortisol Retox)
+    \itemize{
+      \item Fix for corner-case bug in handling sparse matrices with no
+      non-zero elements
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.6.4.0 (2023-09-06)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.6.4 (Cortisol Retox)
+    \itemize{
+      \item Workarounds for bugs in Apple accelerate framework
+      \item Fix incorrect calculation of rcond for band matrices in \code{solve()}
+      \item Remove expensive and seldom used optimisations, leading to faster
+      compilation times
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.6.3.0 (2023-08-28)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.6.3 (Cortisol Retox)
+    \itemize{
+      \item Fix for corner-case in loading CSV files with headers
+      \item For consistent file handling, all \code{.load()} functions now
+      open text files in binary mode
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.6.2.0 (2023-08-08)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.6.2 (Cortisol Retox)
+    \itemize{
+      \item use thread-safe Mersenne Twister as the default RNG on all
+      platforms
+      \item use unique RNG seed for each thread within multi-threaded
+      execution (such as OpenMP)
+      \item explicitly document \code{arma_rng::set_seed()} and
+      \code{arma_rng::set_seed_random() }
+    }
+    \item None of the changes above affect R use as \pkg{RcppArmadillo}
+    connects the RNGs used by R to Armadillo
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.6.1.0 (2023-07-26)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.6.1 (Cortisol Retox)
+    \itemize{
+      \item faster multiplication of dense vectors by sparse matrices (and
+      vice versa)
+      \item faster \code{eigs_sym()} and \code{eigs_gen()}
+      \item faster \code{conv()} and \code{conv2()} when using OpenMP
+      \item added \code{diags()} and \code{spdiags()} for generating band
+      matrices from set of vectors
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.4.1.0 (2023-06-17)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.4.1 (Cortisol Profusion Redux)
+    \itemize{
+      \item fix bug in \code{SpMat::shed_cols()}
+      \item functions such as \code{.is_finite()} and \code{find_nonfinite()}
+      will now emit a runtime warning when compiled in fast math mode; such
+      compilation mode disables detection of non-finite values
+    }
+    \item Accommodate upcoming change in package \pkg{Matrix} (Mikael Jagan
+    in \ghpr{417} addressing \ghit{415})
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.4.0.0 (2023-05-26)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.4.0 (Cortisol Profusion Redux)
+    \itemize{
+      \item Added \code{norm2est()} for finding fast estimates of matrix
+      2-norm (spectral norm)
+      \item Added \code{vecnorm()} for obtaining the vector norm of each row
+      or column of a matrix
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.2.0.0 (2023-04-04)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.2.0 (Cortisol Profusion Deluxe)
+    \itemize{
+      \item more efficient use of FFTW3 by \code{fft()} and \code{ifft()}
+      \item faster in-place element-wise multiplication of sparse matrices by
+      dense matrices
+      \item added spsolve_factoriser class to allow reuse of sparse matrix
+      factorisation for solving systems of linear equations
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.12.0.1.0 (2023-02-20)}{
+  \itemize{
+    \item Upgraded to Armadillo release 12.0.1 (Cortisol Profusion)
+    \itemize{
+      \item faster \code{fft()} and \code{ifft()} via optional use of FFTW3
+      \item faster \code{min()} and \code{max()}
+      \item faster \code{index_min()} and \code{index_max()}
+      \item added \code{.col_as_mat()} and \code{.row_as_mat()} which return
+      matrix representation of cube column and cube row
+      \item added \code{csv_opts::strict} option to loading CSV files to
+      interpret missing values as NaN
+      \item added \code{check_for_zeros} option to form 4 of sparse matrix batch constructors
+      \item \code{inv()} and \code{inv_sympd()} with options
+      \code{inv_opts::no_ugly} or \code{inv_opts::allow_approx} now use a scaled
+      threshold similar to \code{pinv()}
+      \item \code{set_cout_stream()} and \code{set_cerr_stream()} are now
+      no-ops; instead use the options \code{ARMA_WARN_LEVEL}, or
+      \code{ARMA_COUT_STREAM}, or \code{ARMA_CERR_STREAM}
+      \item fix regression (mis-compilation) in \code{shift()} function
+      (reported by us in \ghit{409})
+    }
+    \item The include directory order is now more robust (Kevin Ushey in
+    \ghpr{407} addressing \ghit{406})
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.4.4.0 (2023-02-09)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.4.4 (Ship of Theseus)
+    \itemize{
+      \item extended \code{pow()} with various forms of element-wise power operations
+      \item added \code{find_nan()} to find indices of NaN elements
+      \item faster handling of compound expressions by \code{sum()}
+    }
+    \item The package no longer sets a compilation standard, or progagates on
+    in the generated packages as R ensures C++11 on all non-ancient versions
+    \item The CITATION file was updated to the current format
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.4.3.1 (2023-01-14)}{
+  \itemize{
+    \item The \code{#define ARMA_IGNORE_DEPRECATED_MARKER} remains active
+    to suppress the (upstream) deprecation warnings, see \ghit{391} and
+    \ghit{402} for details.
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.4.3.0 (2022-12-28) (GitHub Only)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.4.3 (Ship of Theseus)
+    \itemize{
+      \item fix corner case in \code{pinv()} when processing symmetric matrices
+    }
+    \item Protect the undefine of \code{NDEBUG} behind additional opt-in define
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.4.2.1 (2022-11-08)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.4.2 (Ship of Theseus)
+    \itemize{
+      \item more robust handling of corner cases in multi-threaded contexts
+    }
+    \item Internal header organisation with new sub-directories while
+    providing full compatibility via existing paths (\ghpr{395} \ghpr{396})
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.4.1.0 (2022-10-10) (GitHub Only)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.4.1 (Ship of Theseus)
+    \itemize{
+      \item fix data race in \code{Cube::slice()}
+      \item workarounds for false warnings emitted by GCC 12 when
+      compiling with \code{FORTIFY_SOURCE} enabled (already in
+      RcppArmadillo 0.11.4.0.1 too)
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.4.0.1 (2022-10-01)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.4.0 (Ship of Theseus)
+    \itemize{
+      \item faster handling of compound expressions by \code{sum()}
+      \item extended \code{pow()} with various forms of element-wise power operations
+      \item added \code{find_nan()} to find indices of NaN elements
+    }
+    \item Also applied fixes to avoid g++-12 warnings affecting just a
+    handful of CRAN packages.
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.2.4.0 (2022-09-09)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.2.4 (Classic Roast)
+    \itemize{
+      \item fix handling of \code{std::move()} involving matrices
+      constructed with auxiliary memory
+    }
+    \item In the \code{fastLm()} examples, use \code{arma::dot()} to
+    compute to the inner product (as proposed by Conrad), plus small edits
+    \item Support optional \code{#define} named \code{RCPPARMADILLO_FORCE_DEPRECATE}
+    to suppress use of \code{ARMA_IGNORE_DEPRECATED_MARKER} permitting
+    use and development under deprecation
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.2.3.1 (2022-08-16)}{
+  \itemize{
+    \item Accomodate upcoming \pkg{Matrix} 1.4-2 deprecation for
+    conversion (Dirk in \ghpr{387})
+    \item CRAN release with small upstream changes in Armadillo
+    11.2.(1,2,3) made since the last CRAN release 0.11.2.0.0
+    (Dirk in \ghpr{383}, \ghpr{384} and \ghpr{386})
+    \item Undefine \code{arma_deprecated} warning as it affects a number
+    of CRAN packages which will likely need a small transition
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.2.3.0 (2022-07-12) (GitHub Only)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.2.3 (Classic Roast)
+    \itemize{
+      \item fix \code{Cube::insert_slices()} to accept \code{Cube::slice()} as input
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.2.2.0 (2022-07-04) (GitHub Only)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.2.2 (Classic Roast)
+    \itemize{
+      \item fix incorrect and/or slow convergence in single-threaded
+      versions of \code{kmeans()}, \code{gmm_diag::learn()},
+      \code{gmm_full::learn()}
+    }
+  }
+}
+
+\section{Changes in RcppArmadillo version 0.11.2.1.0 (2022-06-28) (GitHub Only)}{
+  \itemize{
+    \item Upgraded to Armadillo release 11.2.1 (Classic Roast)
+    \itemize{
+      \item old style matrix initialisation via the \code{<<} operator
+      will now emit a compile-time deprecation warning
+      \item use of the old and inactive \code{ARMA_DONT_PRINT_ERRORS}
+      option will now emit a compile-time deprecation warning
+      \item the option \code{ARMA_WARN_LEVEL} can be used instead
+    }
+  }
+}
 
 \section{Changes in RcppArmadillo version 0.11.2.0.0 (2022-06-10)}{
   \itemize{
@@ -666,7 +1181,7 @@
       \item smarter use of the element cache in sparse matrices
     }
     \item Aligned OpenMP flags in the RcppArmadillo.package.skeleton
-    used Makevars{,.win} to not use one C and C++ flag.
+    used Makevars(,.win) to not use one C and C++ flag.
   }
 }
 

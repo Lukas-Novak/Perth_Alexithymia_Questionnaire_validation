@@ -1,18 +1,18 @@
 Type: Package
 Package: parameters
 Title: Processing of Model Parameters
-Version: 0.18.1
+Version: 0.27.0
 Authors@R: 
     c(person(given = "Daniel",
              family = "Lüdecke",
              role = c("aut", "cre"),
-             email = "d.luedecke@uke.de",
-             comment = c(ORCID = "0000-0002-8895-3206", Twitter = "@strengejacke")),
+             email = "officialeasystats@gmail.com",
+             comment = c(ORCID = "0000-0002-8895-3206")),
       person(given = "Dominique",
              family = "Makowski",
              role = "aut",
              email = "dom.makowski@gmail.com",
-             comment = c(ORCID = "0000-0001-5375-9967", Twitter = "@Dom_Makowski")),
+             comment = c(ORCID = "0000-0001-5375-9967")),
       person(given = "Mattan S.",
              family = "Ben-Shachar",
              role = "aut",
@@ -22,7 +22,7 @@ Authors@R:
              family = "Patil",
              role = "aut",
              email = "patilindrajeet.science@gmail.com",
-             comment = c(ORCID = "0000-0003-1995-6531", Twitter = "@patilindrajeets")),
+             comment = c(ORCID = "0000-0003-1995-6531")),
       person(given = "Søren",
              family = "Højsgaard",
              role = "aut",
@@ -31,7 +31,7 @@ Authors@R:
              family = "Wiernik",
              role = "aut",
              email = "brenton@wiernik.org",
-             comment = c(ORCID = "0000-0001-9560-6336", Twitter = "@bmwiernik")),
+             comment = c(ORCID = "0000-0001-9560-6336")),
       person(given = "Zen J.",
              family = "Lau",
              role = "ctb",
@@ -40,26 +40,30 @@ Authors@R:
              family = "Arel-Bundock",
              role = "ctb",
              email = "vincent.arel-bundock@umontreal.ca",
-             comment = c(ORCID = "0000-0003-1995-6531", Twitter = "@vincentab")),
+             comment = c(ORCID = "0000-0003-2042-7063")),
       person(given = "Jeffrey",
              family = "Girard",
              role = "ctb",
              email = "me@jmgirard.com",
-             comment = c(ORCID = "0000-0002-7359-3746", Twitter = "@jeffreymgirard")),
+             comment = c(ORCID = "0000-0002-7359-3746")),
       person(given = "Christina",
              family = "Maimone",
              role = "rev",
              email = "christina.maimone@northwestern.edu"),
       person(given = "Niels",
              family = "Ohlsen",
-             role = "rev",
-             comment = c(Twitter = "@Niels_Bremen")),
+             role = "rev"),
       person(given = "Douglas Ezra",
              family = "Morrison",
              role = "ctb",
              email = "dmorrison01@ucla.edu",
-             comment = c(ORCID = "0000-0002-7195-830X", Twitter = "@demstats1")))           
-Maintainer: Daniel Lüdecke <d.luedecke@uke.de>
+             comment = c(ORCID = "0000-0002-7195-830X")),
+      person(given = "Joseph",
+             family = "Luchman",
+             role = "ctb",
+             email = "jluchman@gmail.com",
+             comment = c(ORCID = "0000-0002-8886-9717")))
+Maintainer: Daniel Lüdecke <officialeasystats@gmail.com>
 Description: Utilities for processing the parameters of various
     statistical models. Beyond computing p values, CIs, and other indices
     for a wide variety of models (see list of supported models using the
@@ -71,51 +75,61 @@ Description: Utilities for processing the parameters of various
 License: GPL-3
 URL: https://easystats.github.io/parameters/
 BugReports: https://github.com/easystats/parameters/issues
-Depends: R (>= 3.4)
-Imports: bayestestR (>= 0.11.5), datawizard (>= 0.4.1), insight (>=
-        0.17.1), graphics, methods, stats, utils
-Suggests: AER, afex, aod, BayesFactor, BayesFM, bbmle, betareg, biglm,
-        blme, boot, brglm2, brms, broom, cAIC4, car, cgam,
-        ClassDiscovery, clubSandwich, cluster, cplm, dbscan, drc, DRR,
-        effectsize (>= 0.6.0), EGAnet (>= 0.7), emmeans (>= 1.7.0),
-        factoextra, FactoMineR, fastICA, fixest, fpc, gam, gamlss, gee,
-        geepack, ggplot2, GLMMadaptive, glmmTMB, GPArotation, gt, httr,
-        ivprobit, ivreg, knitr, lavaan, lavaSearch2, lfe, lm.beta,
-        lme4, lmerTest, lmtest, logspline, lqmm, M3C, magrittr,
-        marginaleffects, MASS, Matrix, mclust, MCMCglmm, mediation,
-        merDeriv, metaBMA, metafor, mfx, mgcv, mice, multcomp, MuMIn,
-        NbClust, nFactors, nlme, nnet, openxlsx, ordinal, panelr,
-        pbkrtest, PCDimension, performance (>= 0.8.0), plm, PMCMRplus,
-        poorman, posterior, PROreg, pscl, psych, pvclust, quantreg,
-        randomForest, rmarkdown, rms, rstanarm, sandwich, see (>=
-        0.6.9), sjstats, spelling, survey, survival, testthat, TMB,
-        tripack, truncreg, VGAM, WRS2
+Depends: R (>= 3.6)
+Imports: bayestestR (>= 0.16.1), datawizard (>= 1.1.0), insight (>=
+        1.3.1), graphics, methods, stats, utils
+Suggests: AER, afex, aod, BayesFactor (>= 0.9.12-4.7), BayesFM, bbmle,
+        betareg, BH, biglm, blme, boot, brglm2, brms, broom,
+        broom.mixed, cAIC4, car, carData, cgam, ClassDiscovery,
+        clubSandwich, cluster, cobalt, coda, correlation (>= 0.8.8),
+        coxme, cplm, curl, dbscan, did, discovr, distributional, domir
+        (>= 0.2.0), drc, DRR, effectsize (>= 0.8.6), EGAnet, emmeans
+        (>= 1.7.0), epiR, estimatr, factoextra, FactoMineR, faraway,
+        fastICA, fixest, fpc, gam, gamlss, gee, geepack, ggplot2,
+        GLMMadaptive, glmmTMB (>= 1.1.10), glmtoolbox, GPArotation, gt,
+        haven, httr2, Hmisc, ivreg, knitr, lavaan, lfe, lm.beta, lme4,
+        lmerTest, lmtest, logistf, logitr, logspline, lqmm, M3C,
+        marginaleffects (>= 0.26.0), modelbased (>= 0.9.0), MASS,
+        Matrix, mclogit, mclust, MCMCglmm, mediation, merDeriv,
+        metaBMA, metafor, mfx, mgcv, mice (>= 3.17.0), mmrm, multcomp,
+        MuMIn, mvtnorm, NbClust, nFactors, nestedLogit, nlme, nnet,
+        openxlsx, ordinal, panelr, pbkrtest, PCDimension, performance
+        (>= 0.14.0), plm, PMCMRplus, poorman, posterior, PROreg (>=
+        1.3.0), pscl, psych, pvclust, quantreg, randomForest,
+        RcppEigen, rmarkdown, rms, rstan, rstanarm, sandwich, see (>=
+        0.8.1), serp, sparsepca, survey, survival, svylme, testthat (>=
+        3.2.1), tidyselect, tinytable (>= 0.1.0), TMB, truncreg,
+        vdiffr, VGAM, WeightIt (>= 1.2.0), withr, WRS2
 VignetteBuilder: knitr
 Encoding: UTF-8
 Language: en-US
-RoxygenNote: 7.2.0
+RoxygenNote: 7.3.2
 Config/testthat/edition: 3
+Config/testthat/parallel: true
+Config/Needs/website: easystats/easystatstemplate
+Config/Needs/check: stan-dev/cmdstanr
+Config/rcmdcheck/ignore-inconsequential-notes: true
 NeedsCompilation: no
-Packaged: 2022-05-27 20:03:37 UTC; DL
-Author: Daniel Lüdecke [aut, cre] (<https://orcid.org/0000-0002-8895-3206>,
-    @strengejacke),
-  Dominique Makowski [aut] (<https://orcid.org/0000-0001-5375-9967>,
-    @Dom_Makowski),
-  Mattan S. Ben-Shachar [aut] (<https://orcid.org/0000-0002-4287-4801>),
-  Indrajeet Patil [aut] (<https://orcid.org/0000-0003-1995-6531>,
-    @patilindrajeets),
+Packaged: 2025-07-09 08:41:50 UTC; mail
+Author: Daniel Lüdecke [aut, cre] (ORCID:
+    <https://orcid.org/0000-0002-8895-3206>),
+  Dominique Makowski [aut] (ORCID:
+    <https://orcid.org/0000-0001-5375-9967>),
+  Mattan S. Ben-Shachar [aut] (ORCID:
+    <https://orcid.org/0000-0002-4287-4801>),
+  Indrajeet Patil [aut] (ORCID: <https://orcid.org/0000-0003-1995-6531>),
   Søren Højsgaard [aut],
-  Brenton M. Wiernik [aut] (<https://orcid.org/0000-0001-9560-6336>,
-    @bmwiernik),
+  Brenton M. Wiernik [aut] (ORCID:
+    <https://orcid.org/0000-0001-9560-6336>),
   Zen J. Lau [ctb],
-  Vincent Arel-Bundock [ctb] (<https://orcid.org/0000-0003-1995-6531>,
-    @vincentab),
-  Jeffrey Girard [ctb] (<https://orcid.org/0000-0002-7359-3746>,
-    @jeffreymgirard),
+  Vincent Arel-Bundock [ctb] (ORCID:
+    <https://orcid.org/0000-0003-2042-7063>),
+  Jeffrey Girard [ctb] (ORCID: <https://orcid.org/0000-0002-7359-3746>),
   Christina Maimone [rev],
-  Niels Ohlsen [rev] (@Niels_Bremen),
-  Douglas Ezra Morrison [ctb] (<https://orcid.org/0000-0002-7195-830X>,
-    @demstats1)
+  Niels Ohlsen [rev],
+  Douglas Ezra Morrison [ctb] (ORCID:
+    <https://orcid.org/0000-0002-7195-830X>),
+  Joseph Luchman [ctb] (ORCID: <https://orcid.org/0000-0002-8886-9717>)
 Repository: RSPM
-Date/Publication: 2022-05-29 05:50:02 UTC
-Built: R 4.2.0; ; 2022-05-30 11:12:23 UTC; unix
+Date/Publication: 2025-07-09 09:30:05 UTC
+Built: R 4.4.0; ; 2025-07-10 04:13:15 UTC; unix

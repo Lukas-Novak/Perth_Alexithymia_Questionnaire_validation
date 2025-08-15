@@ -1,7 +1,7 @@
 Package: R.utils
-Version: 2.12.0
-Depends: R (>= 2.14.0), R.oo (>= 1.24.0)
-Imports: methods, utils, tools, R.methodsS3 (>= 1.8.1)
+Version: 2.13.0
+Depends: R (>= 2.14.0), R.oo
+Imports: methods, utils, tools, R.methodsS3
 Suggests: datasets, digest (>= 0.6.10)
 Title: Various Programming Utilities
 Authors@R: c(person("Henrik", "Bengtsson", role=c("aut", "cre", "cph"),
@@ -15,8 +15,8 @@ URL: https://henrikbengtsson.github.io/R.utils/,
         https://github.com/HenrikBengtsson/R.utils
 BugReports: https://github.com/HenrikBengtsson/R.utils/issues
 NeedsCompilation: no
-Packaged: 2022-06-28 02:33:04 UTC; hb
+Packaged: 2025-02-24 19:44:20 UTC; henrik
 Repository: RSPM
-Date/Publication: 2022-06-28 03:20:05 UTC
+Date/Publication: 2025-02-24 21:20:02 UTC
 Encoding: UTF-8
-Built: R 4.2.0; ; 2022-06-29 10:56:52 UTC; unix
+Built: R 4.4.0; ; 2025-02-25 04:17:34 UTC; unix

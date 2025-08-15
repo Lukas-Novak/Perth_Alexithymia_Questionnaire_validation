@@ -1,3 +1,29 @@
+# glmnet 4.1-10
+
+Adjusted plotting again. Default is now using -log(lambda) as default
+for plotting, which is option xvar='lambda'. Also fixed labeling
+issues with predict and coef
+
+# glmnet 4.1-9
+
+Changed default plotting xvar = "lambda". Corrected some minor issues
+in citation file.
+
+# glmnet 4.1-7
+
+Added DOI for JSS 2023 paper and corrected some typos in documentation
+(`nfold` -> `nfolds`) and vignette.
+
+# glmnet 4.1-6
+
+Removed unneeded legacy fortran code, leaving only coxnet. Fixed up
+Matrix as() sequences
+
+# glmnet 4.1-5
+
+Relatively minor changes to bugs in survival functions and bigGlm,
+and some improved failure messages.
+
 # glmnet 4.1-4
 
 Most of the Fortran code has been replaced by C++ by James Yang,

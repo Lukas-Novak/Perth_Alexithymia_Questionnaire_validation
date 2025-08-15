@@ -1,4 +1,4 @@
-// Darkly 5.1.3
+// Darkly 5.3.1
 // Bootswatch
 
 
@@ -19,12 +19,18 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0
 
 // Forms
 
-.input-group-addon {
-  color: $body-color;
+@include color-mode(dark) {
+  .input-group-text {
+    // color: $body-color;
+  }
 }
 
-.form-floating > label {
-  color: $gray-700;
+.form-floating {
+  > label,
+  > .form-control:focus ~ label,
+  > .form-control:not(:placeholder-shown) ~ label {
+    color: $input-placeholder-color;
+  }
 }
 
 // Navs
@@ -55,8 +61,8 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0
 // Indicators
 
 .alert {
-  border: none;
   color: $body-color;
+  border: none;
 
   a,
   .alert-link {
@@ -73,4 +79,10 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0
       }
     }
   }
+}
+
+// Fix selectize.js contrasting issues
+.selectize-input {
+  --#{$prefix}emphasis-color: black;
+  --#{$prefix}emphasis-color-rgb: 0,0,0;
 }

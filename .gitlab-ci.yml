@@ -1,41 +1,28 @@
 stages:
-#  - renaming
   - build
 
-variables:
-  CI_REGISTRY: docker.io
-
-#image: philippheuer/docker-gitlab-powershell
-#ranaming phase:
-#  stage: renaming
-#  script:
-#  - mkdir .public
-#  # run PowerShell Script
-#  - powershell -File replacement_function.ps1
-#  # run PowerShell Command
-#  - powershell -Command "Get-Date"
-#  - cp -r * .public
-#  - mv .public public
-#  artifacts: 
-#    name: "my-build"
-#    paths:
-#    - public
-#  only:
-#  - master
-#
-
-
-# This file is a template, and might need editing before it works on your project.
 Push Docker Image to DockerHub:
-  # Official docker image.
-  image: docker:19.03.12
+  image: docker:28.3.3
   stage: build
   services:
-    - docker:19.03.12-dind
+    - name: docker:28.3.3-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_DRIVER: overlay2
+    DOCKER_BUILDKIT: "1"
+    CI_REGISTRY: docker.io
   before_script:
-    - echo -n $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
+    - echo -n "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" "$CI_REGISTRY" --password-stdin
   script:
-    - docker build --pull -t "$CI_REGISTRY_IMAGE" .
+    - >
+      docker build --pull
+      --label "org.opencontainers.image.authors=lukasjirinovak@gmail.com"
+      --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
+      --label "org.opencontainers.image.source=$CI_PROJECT_URL"
+      --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+      --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
+      -t "$CI_REGISTRY_IMAGE" .
     - docker push "$CI_REGISTRY_IMAGE"
   only:
     - master

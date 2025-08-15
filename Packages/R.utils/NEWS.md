@@ -1,3 +1,88 @@
+# Version 2.13.0 [2025-02-24]
+
+## New Features
+
+ * MS Windows: It is now possible to control whether `Sys.readlink2()`
+   attempts to infer whether a path is a symbolic on Windows by
+   setting R option `R.utils::Sys.readlink2.Windows`.  If `TRUE`
+   (default), it tries to follow links by inspecting the output of
+   `shell("dir", ...)`, which can be very slow for large folders.  It
+   might also not work in all locales.  The default for this option is
+   set via environment variable `R_R_UTILS_SYS_READLINKS2_WINDOWS`
+   when the package is loaded.
+   
+ * Now `downloadFile()` forwards the `timeout` option to corresponding
+   command-line arguments for `curl` and `wget`.
+
+## Miscellaneous
+
+  * Suppress `grep(pattern, bfr, value = TRUE)` warnings that might
+    occur in R (>= 4.3.0) on MS Windows for some strings.
+
+## Bug Fixes
+
+  * `popTemporaryFile()` and `popBackupFile()` would produce `Error in
+    regexpr(as.character(pattern), text, ignore.case, perl, fixed,: NA
+    in coercion to Rboolean` in recent versions of R-devel (to become
+    R 4.5.0).
+    
+
+# Version 2.12.3 [2023-11-16]
+
+## Documentation
+
+ * Fix various Rd issues.
+ 
+## Miscellaneous
+
+ * The unit tests on absolute and relative paths would fail on MS Windows
+   where the `HOME` folder was a subfolder directly under the drive, e.g.
+   `HOME=C:\msys64`.
+
+## Bug Fixes
+
+ * Package would fail to install in R-devel when it introduces the new
+   **base** package function `use()`.
+
+
+# Version 2.12.2 [2022-11-11]
+
+## Documentation
+
+ * Drop duplicated arguments from `help("parse.SmartComments")`.
+
+## Deprecated and Defunct
+
+ * S3 method `warnings()` for `Verbose`, and the corresponding generic
+   function, has been deprecated in favor of the `printWarnings()`.
+
+
+# Version 2.12.1 [2022-10-30]
+
+## Documentation
+
+ * Documented the limitation that `withTimeout()` may fail to detect
+   the timeout error if the language is temporarily switched during
+   evaluation.
+   
+ * Updated moved and broken URLs in help pages.
+
+## Bug Fixes
+
+ * `filePath()` could produce `Error in if (components[pos] == ".." &&
+   components[pos - 1L] != "..") { : missing value where TRUE/FALSE
+   needed` when there were too many `..` components in the specified
+   path, e.g. `filePath("C:/foo/../bar/../..")`.  Now it returns the 
+   maximum pruned path, e.g. `"C:/.."`.
+ 
+ * `withTimeout()` did not return NULL on timeouts when `onTimeout`
+   was `"warning"` or `"silent"`.
+ 
+ * `parseRepos()` would produce `"Error in get(".read_repositories",
+   envir = ns) : object '.read_repositories' not found"` in 
+   R-devel (>= rev 83148).
+
+
 # Version 2.12.0 [2022-06-27]
 
 ## New Features

@@ -6,7 +6,7 @@ dt_left_join            Join two data.frames by common columns.
 dt_mutate               'dplyr'-like interface for data.table.
 let_if                  Modify, aggregate, select or filter
                         data.frame/data.table
-maditr                  maditr: Pipe-Style Interface for 'data.table'
+maditr-package          maditr: Pipe-Style Interface for 'data.table'
 query_if                One-to-one interface for data.table '[' method
 text_expand             Evaluate expressions in curly brackets inside
                         strings

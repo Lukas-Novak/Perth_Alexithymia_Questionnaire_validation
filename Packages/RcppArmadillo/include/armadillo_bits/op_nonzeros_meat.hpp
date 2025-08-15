@@ -27,9 +27,11 @@ inline
 void
 op_nonzeros::apply_noalias(Mat<typename T1::elem_type>& out, const Proxy<T1>& P)
   {
-  arma_extra_debug_sigprint();
+  arma_debug_sigprint();
   
   typedef typename T1::elem_type eT;
+  
+  constexpr eT eT_zero = eT(0);
   
   const uword N_max = P.get_n_elem();
   
@@ -47,7 +49,7 @@ op_nonzeros::apply_noalias(Mat<typename T1::elem_type>& out, const Proxy<T1>& P)
       {
       const eT val = Pea[i];
       
-      if(val != eT(0))  { tmp_mem[N_nz] = val; ++N_nz; }
+      if(val != eT_zero)  { tmp_mem[N_nz] = val; ++N_nz; }
       }
     }
   else
@@ -60,7 +62,7 @@ op_nonzeros::apply_noalias(Mat<typename T1::elem_type>& out, const Proxy<T1>& P)
       {
       const eT val = P.at(row,col);
       
-      if(val != eT(0))  { tmp_mem[N_nz] = val; ++N_nz; }
+      if(val != eT_zero)  { tmp_mem[N_nz] = val; ++N_nz; }
       }
     }
   
@@ -74,7 +76,7 @@ inline
 void
 op_nonzeros::apply(Mat<typename T1::elem_type>& out, const Op<T1, op_nonzeros>& X)
   {
-  arma_extra_debug_sigprint();
+  arma_debug_sigprint();
   
   typedef typename T1::elem_type eT;
   
@@ -84,66 +86,16 @@ op_nonzeros::apply(Mat<typename T1::elem_type>& out, const Op<T1, op_nonzeros>& 
   
   if(P.is_alias(out))
     {
-    Mat<eT> out2;
+    Mat<eT> tmp;
     
-    op_nonzeros::apply_noalias(out2, P);
+    op_nonzeros::apply_noalias(tmp, P);
     
-    out.steal_mem(out2);
+    out.steal_mem(tmp);
     }
   else
     {
     op_nonzeros::apply_noalias(out, P);
     }
-  }
-
-
-
-template<typename T1>
-inline
-void
-op_nonzeros_spmat::apply(Mat<typename T1::elem_type>& out, const SpToDOp<T1, op_nonzeros_spmat>& X)
-  {
-  arma_extra_debug_sigprint();
-  
-  typedef typename T1::elem_type eT;
-  
-  const SpProxy<T1> P(X.m);
-  
-  const uword N = P.get_n_nonzero();
-  
-  out.set_size(N,1);
-  
-  if(N == 0)  { return; }
-  
-  if(is_SpMat<typename SpProxy<T1>::stored_type>::value)
-    {
-    const unwrap_spmat<typename SpProxy<T1>::stored_type> U(P.Q);
-    
-    arrayops::copy(out.memptr(), U.M.values, N);
-    
-    return;
-    }
-  
-  if(is_SpSubview<typename SpProxy<T1>::stored_type>::value)
-    {
-    const SpSubview<eT>& sv = reinterpret_cast< const SpSubview<eT>& >(P.Q);
-    
-    if(sv.n_rows == sv.m.n_rows)
-      {
-      const SpMat<eT>& m   = sv.m;
-      const uword      col = sv.aux_col1;
-      
-      arrayops::copy(out.memptr(), &(m.values[ m.col_ptrs[col] ]), N);
-      
-      return;
-      }
-    }
-  
-  eT* out_mem = out.memptr();
-  
-  typename SpProxy<T1>::const_iterator_type it = P.begin();
-  
-  for(uword i=0; i<N; ++i)  { out_mem[i] = (*it); ++it; }
   }
 
 

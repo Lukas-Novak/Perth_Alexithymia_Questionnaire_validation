@@ -20,35 +20,55 @@
 //! @{
 
 
-//! \brief
-//! For each row or for each column, find the variance.
-//! The result is stored in a dense matrix that has either one column or one row.
-//! The dimension, for which the variances are found, is set via the var() function.
+
 template<typename T1>
 inline
 void
 op_var::apply(Mat<typename T1::pod_type>& out, const mtOp<typename T1::pod_type, T1, op_var>& in)
   {
-  arma_extra_debug_sigprint();
+  arma_debug_sigprint();
   
-  typedef typename T1::elem_type  in_eT;
-  typedef typename T1::pod_type  out_eT;
-  
-  const unwrap_check_mixed<T1> tmp(in.m, out);
-  const Mat<in_eT>&        X = tmp.M;
+  typedef typename T1::pod_type out_eT;
   
   const uword norm_type = in.aux_uword_a;
   const uword dim       = in.aux_uword_b;
   
-  arma_debug_check( (norm_type > 1), "var(): parameter 'norm_type' must be 0 or 1" );
-  arma_debug_check( (dim > 1),       "var(): parameter 'dim' must be 0 or 1"       );
+  arma_conform_check( (norm_type > 1), "var(): parameter 'norm_type' must be 0 or 1" );
+  arma_conform_check( (dim > 1),       "var(): parameter 'dim' must be 0 or 1"       );
+  
+  const quasi_unwrap<T1> U(in.m);
+  
+  if(U.is_alias(out))
+    {
+    Mat<out_eT> tmp;
+    
+    op_var::apply_noalias(tmp, U.M, norm_type, dim);
+    
+    out.steal_mem(tmp);
+    }
+  else
+    {
+    op_var::apply_noalias(out, U.M, norm_type, dim);
+    }
+  }
+
+
+
+template<typename in_eT>
+inline
+void
+op_var::apply_noalias(Mat<typename get_pod_type<in_eT>::result>& out, const Mat<in_eT>& X, const uword norm_type, const uword dim)
+  {
+  arma_debug_sigprint();
+  
+  typedef typename get_pod_type<in_eT>::result out_eT;
   
   const uword X_n_rows = X.n_rows;
   const uword X_n_cols = X.n_cols;
   
   if(dim == 0)
     {
-    arma_extra_debug_print("op_var::apply(): dim = 0");
+    arma_debug_print("op_var::apply_noalias(): dim = 0");
     
     out.set_size((X_n_rows > 0) ? 1 : 0, X_n_cols);
     
@@ -56,7 +76,7 @@ op_var::apply(Mat<typename T1::pod_type>& out, const mtOp<typename T1::pod_type,
       {
       out_eT* out_mem = out.memptr();
       
-      for(uword col=0; col<X_n_cols; ++col)
+      for(uword col=0; col < X_n_cols; ++col)
         {
         out_mem[col] = op_var::direct_var( X.colptr(col), X_n_rows, norm_type );
         }
@@ -65,22 +85,21 @@ op_var::apply(Mat<typename T1::pod_type>& out, const mtOp<typename T1::pod_type,
   else
   if(dim == 1)
     {
-    arma_extra_debug_print("op_var::apply(): dim = 1");
+    arma_debug_print("op_var::apply_noalias(): dim = 1");
     
     out.set_size(X_n_rows, (X_n_cols > 0) ? 1 : 0);
     
     if(X_n_cols > 0)
       {
-      podarray<in_eT> dat(X_n_cols);
-      
-      in_eT*  dat_mem = dat.memptr();
       out_eT* out_mem = out.memptr();
       
-      for(uword row=0; row<X_n_rows; ++row)
+      podarray<in_eT> tmp;
+      
+      for(uword row=0; row < X_n_rows; ++row)
         {
-        dat.copy_row(X, row);
+        tmp.copy_row(X, row);
         
-        out_mem[row] = op_var::direct_var( dat_mem, X_n_cols, norm_type );
+        out_mem[row] = op_var::direct_var( tmp.memptr(), tmp.n_elem, norm_type );
         }
       }
     }
@@ -91,59 +110,24 @@ op_var::apply(Mat<typename T1::pod_type>& out, const mtOp<typename T1::pod_type,
 template<typename T1>
 inline
 typename T1::pod_type
-op_var::var_vec(const Base<typename T1::elem_type, T1>& X, const uword norm_type)
+op_var::var_vec(const T1& X, const uword norm_type)
   {
-  arma_extra_debug_sigprint();
+  arma_debug_sigprint();
   
-  arma_debug_check( (norm_type > 1), "var(): parameter 'norm_type' must be 0 or 1" );
+  typedef typename T1::pod_type T;
   
-  const quasi_unwrap<T1> U(X.get_ref());
+  arma_conform_check( (norm_type > 1), "var(): parameter 'norm_type' must be 0 or 1" );
   
-  return op_var::direct_var(U.M.memptr(), U.M.n_elem, norm_type);
-  }
-
-
-
-template<typename eT>
-inline
-typename get_pod_type<eT>::result
-op_var::var_vec(const subview_col<eT>& X, const uword norm_type)
-  {
-  arma_extra_debug_sigprint();
+  const quasi_unwrap<T1> U(X);
   
-  arma_debug_check( (norm_type > 1), "var(): parameter 'norm_type' must be 0 or 1" );
-  
-  return op_var::direct_var(X.colptr(0), X.n_rows, norm_type);
-  }
-
-
-
-
-template<typename eT>
-inline
-typename get_pod_type<eT>::result
-op_var::var_vec(const subview_row<eT>& X, const uword norm_type)
-  {
-  arma_extra_debug_sigprint();
-  
-  arma_debug_check( (norm_type > 1), "var(): parameter 'norm_type' must be 0 or 1" );
-  
-  const Mat<eT>& A = X.m;
-  
-  const uword start_row = X.aux_row1;
-  const uword start_col = X.aux_col1;
-  
-  const uword end_col_p1 = start_col + X.n_cols;
-  
-  podarray<eT> tmp(X.n_elem);
-  eT* tmp_mem = tmp.memptr();
-  
-  for(uword i=0, col=start_col; col < end_col_p1; ++col, ++i)
+  if(U.M.n_elem == 0)
     {
-    tmp_mem[i] = A.at(start_row, col);
+    arma_conform_check(true, "var(): object has no elements");
+    
+    return Datum<T>::nan;
     }
   
-  return op_var::direct_var(tmp.memptr(), tmp.n_elem, norm_type);
+  return op_var::direct_var(U.M.memptr(), U.M.n_elem, norm_type);
   }
 
 
@@ -152,13 +136,15 @@ op_var::var_vec(const subview_row<eT>& X, const uword norm_type)
 template<typename eT>
 inline
 eT
-op_var::direct_var(const eT* const X, const uword n_elem, const uword norm_type)
+op_var::direct_var(const eT* X, const uword n_elem, const uword norm_type)
   {
-  arma_extra_debug_sigprint();
+  arma_debug_sigprint();
   
   if(n_elem >= 2)
     {
     const eT acc1 = op_mean::direct_mean(X, n_elem);
+    
+    if(arma_isnonfinite(acc1))  { return Datum<eT>::nan; }
     
     eT acc2 = eT(0);
     eT acc3 = eT(0);
@@ -204,9 +190,9 @@ op_var::direct_var(const eT* const X, const uword n_elem, const uword norm_type)
 template<typename eT>
 inline
 eT
-op_var::direct_var_robust(const eT* const X, const uword n_elem, const uword norm_type)
+op_var::direct_var_robust(const eT* X, const uword n_elem, const uword norm_type)
   {
-  arma_extra_debug_sigprint();
+  arma_debug_sigprint();
   
   if(n_elem > 1)
     {
@@ -239,13 +225,15 @@ inline
 T
 op_var::direct_var(const std::complex<T>* const X, const uword n_elem, const uword norm_type)
   {
-  arma_extra_debug_sigprint();
+  arma_debug_sigprint();
   
   typedef typename std::complex<T> eT;
   
   if(n_elem >= 2)
     {
     const eT acc1 = op_mean::direct_mean(X, n_elem);
+    
+    if(arma_isnonfinite(acc1))  { return Datum<T>::nan; }
     
     T  acc2 =  T(0);
     eT acc3 = eT(0);
@@ -277,7 +265,7 @@ inline
 T
 op_var::direct_var_robust(const std::complex<T>* const X, const uword n_elem, const uword norm_type)
   {
-  arma_extra_debug_sigprint();
+  arma_debug_sigprint();
   
   typedef typename std::complex<T> eT;
   
@@ -307,4 +295,3 @@ op_var::direct_var_robust(const std::complex<T>* const X, const uword n_elem, co
 
 
 //! @}
-

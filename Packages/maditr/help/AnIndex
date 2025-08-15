@@ -1,3 +1,4 @@
+maditr-package	maditr-package
 %$%	reexports
 %<>%	reexports
 %>%	reexports
@@ -24,7 +25,6 @@ data.table	reexports
 dcast	dcast
 dt_add_count	dt_count
 dt_anti_join	dt_left_join
-dt_arrange	dt_mutate
 dt_count	dt_count
 dt_filter	dt_mutate
 dt_full_join	dt_left_join
@@ -39,6 +39,7 @@ dt_summarise_all	dt_mutate
 dt_summarize	dt_mutate
 dt_summarize_all	dt_mutate
 dt_top_n	dt_count
+fcase	reexports
 fcoalesce	reexports
 fifelse	reexports
 fintersect	reexports
@@ -66,7 +67,7 @@ let.data.frame	let_if
 let.etable	let_if
 let_all	let_if
 let_if	let_if
-maditr	maditr
+maditr	maditr-package
 melt	dcast
 nafill	reexports
 query	query_if
@@ -94,7 +95,7 @@ setorder	reexports
 setorderv	reexports
 shift	reexports
 shouldPrint	reexports
-sort_by	let_if
+sort_by.data.table	let_if
 take	let_if
 take_all	let_if
 take_if	let_if

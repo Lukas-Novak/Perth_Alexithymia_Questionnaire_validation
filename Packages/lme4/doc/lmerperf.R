@@ -2,14 +2,14 @@
 library("knitr")
 knitr::opts_chunk$set(
   )
-load(system.file("testdata", "lmerperf.rda", package="lme4"))
+(load(system.file("testdata", "lmerperf.rda", package="lme4")))# 'ss' 'fitlist'
 
 ## ----loadpkg,message=FALSE----------------------------------------------------
 library("lme4")
 
 ## ----noderivs, eval = FALSE---------------------------------------------------
-#  m0 <- lmer(y ~ service * dept + (1|s) + (1|d), InstEval,
-#       control = lmerControl(calc.derivs = FALSE))
+# m0 <- lmer(y ~ service * dept + (1|s) + (1|d), InstEval,
+#      control = lmerControl(calc.derivs = FALSE))
 
 ## ----calcs, echo = FALSE------------------------------------------------------
 ## based on loaded lmerperf file

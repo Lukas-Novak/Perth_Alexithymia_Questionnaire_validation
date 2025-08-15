@@ -1,11 +1,192 @@
+# effectsize 1.0.1
+
+## New features
+
+- `cohens_d()`, `p_superiority()`, `rank_biserial()` and their relatives gain a `reference=` argument to control which level of the group variable should be treated as the reference (thanks @profandyfield for the suggestion).
+
+## Changes
+
+- Fixed failing tests related to the recent update of the *parameters* package.
+
+# effectsize 1.0.0
+
+***First stable release of `{effectsize}`!***
+
+## New features
+
+- `oddsratio_to_d()` and related functions gain a `p0` argument for exact conversion between odds ratios and Cohen's _d_ (thanks @KohlRaphael for the suggestion).
+- `interpret*()` now accept (and return) matrices and arrays.
+
+## Breaking Changes
+
+- `interpret_oddsratio()` drops the default `"chen2010"` as it was used incorrectly (thanks to @KohlRaphael).
+- Functions that have been deprecated since _September 2022_ have been removed.
+
+# effectsize 0.8.9
+
+## Bug fixes
+
+- `interpret(<effectsize_table>)` no longer returns transformed effect sizes ( #640 )
+
+# effectsize 0.8.8
+
+## Bug fixes
+
+- `hedges_g()`, `vd_a()`, `wmw_odds()`, and `cliffs_delta()` no longer require `{effectsize}` to be loaded to work ( #636 ).
+
+## New features
+
+- `effectsize(<t.test>)` now accepts a `data=` argument for when the `t.test(<formula>)` method was used.
+
+# effectsize 0.8.7
+
+- This release changes the licensing model of `{effectsize}` to an MIT license.
+
+## New features
+
+- `cohens_d()` and `glass_delta()` gain an `adjust` argument for applying Hedges' small-sample bias correction (`hedges_g()` is now an alias for `cohens_d(adjust = TRUE)`).
+- `repeated_measures_d()` to compute standardized mean differences (SMD) for repeated measures data.
+  - Also supported in `effectsize(<t.test(paired = TRUE)>)`
+- New function: `interpret_fei()`
+
+## Bug fixes
+
+- Minor stability fix to ncp-based CI methods ( #628 )
+- `nnt()` now properly accepts the `y` argument.
+
+# effectsize 0.8.6
+
+This is a minor update to bring `effectsize` in-line with the formula methods
+in `t.test()` and `wilcox.test()` in `R>=4.4.0`.
+
+## Breaking Changes
+
+- `cohens_d()`, `hedges_g()`, `p_superiority()`, `wmw_odds()`, `means_ratio()` and `rank_biserial()` no longer support setting `paired = TRUE` when using the formula method.
+
+## Bug fixes
+
+- `eta_squared(<gam>)` returns (approximate) effect sizes for smooths.
+
+# effectsize 0.8.5
+
+## New features
+
+- `interpret_cfi()` gains a new rule option: `"hu&bentler1999"` ( #538 ).
+- `cohens_f()` added option to return unbiased estimators (based on Omega- or Epsilon-squared).
+- `tschuprows_t()` now returns an effect size corrected for small-sample bias. Set `adjust = FALSE` to preserve old behavior.
+- `w_to_v()` and others for converting between effect sizes of Chi-square tests.
+- `arr()` and `nnt()` for Absolute Risk Reduction or Number Needed to Treat.
+- `oddsratio_to_arr()`, `riskratio_to_arr()`, `nnt_to_arr()` and their inverses.
+- `logoddsratio_to_*()` and `*_to_logoddsratio()` have been added as convenient shortcuts for `oddsratio_to_*(log = TRUE)` and `*_to_oddsratio(log = TRUE)`.
+- Added all missing functions to convert between (log) OR, RR, ARR, and NNT.
+
+## Changes
+
+- `fei()` gives a more informative error method for invalid table inputs (#566).
+- `convert_*()` aliases are deprecated.
+
+## Breaking Changes
+
+- `*_to_riskratio()` and `riskratio_to_*()` argument `log` not longer converts RR to/from log(RR).
+- `interpret_gfi()` and friends: some previously named `"default"` rules have been re-labelled as `"byrne1994"`.
+
+## Bug fixes
+
+- `riskratio()` returns correct CIs (#584)
+- `d_to_r()` correctly treats specifying only `n1`/`n2` as equal group sizes (#571)
+
+# effectsize 0.8.3
+
+## Changes
+
+- `mahalanobis_d()` now defaults to one-sided CIs.
+
+## New features
+
+- `means_ratio()` for computing ratios of two means for ratio-scales outcomes (thanks to @arcaldwell49!)
+- `r_to_d()` family of functions gain arguments for specifying group size ( #534 )
+- `r2_semipartial` for semi-partial squared correlations of model terms / parameters.
+
+## Bug fixes
+
+- ANOVA effect sizes for `afex::mixed()` now return effect sizes for the Intercept where applicable.
+- Fixed error in `cohens_w()` for 2-by-X tables.
+- Solved integer overflow errors in `rank_biserial()` ( #476 )
+- Fixed issue in `effectsize()` for t-tests when input vectors has unequal amount of missing values.
+
+# effectsize 0.8.2
+
+## Breaking Changes
+
+- `omega_squared()` and `epsilon_squared()` (and `F_to_omega2()` and `F_to_epsilon2()`) always return non-negative estimates (previously estimates were negative when the observed effect size is very small).
+- `rank_eta_squared()` always returns a non-negative estimate (previously estimates were negative when the observed effect size is very small).
+
+# effectsize 0.8.1
+
+## Changes
+
+- `cohens_w()` has an exact upper bound when used as an effect size for goodness-of-fit.
+
+## Bug fixes
+
+- When using formula input to effect size function, `na.action` arguments are respected (#517)
+
+# effectsize 0.8.0
+
+## Breaking Changes
+
+- `{effectsize}` now requires *`R >= 3.6`*
+- `fei()`, `cohens_w()` and `pearsons_c()` always rescale the `p` input to sum-to-1.
+- The order of some function arguments have been rearranged to be more consistent across functions:
+(`phi()`, `cramers_v()`, `p_superiority()`, `cohens_u3()`, `p_overlap()`, `rank_biserial()`, `cohens_f/_squared()`, `chisq_to_phi()`, `chisq_to_cramers_v()`, `F/t_to_f/2()`, `.es_aov_*()`).
+- `normalized_chi()` has been renamed `fei()`.
+- `cles`, `d_to_cles` and `rb_to_cles` are deprecated in favor of their respective effect size functions.
+
+## Changes
+
+- `phi()` and `cramers_v()` (and `chisq_to_phi/cramers_v()`) now apply the small-sample bias correction by default. To restore previous behavior, set `adjust = FALSE`.
+
+## New features
+
+- Set `options(es.use_symbols = TRUE)` to print proper symbols instead of transliterated effect size names. (On Windows, requires `R >= 4.2.0`)
+- `effectsize()` supports `fisher.test()`.
+- New datasets used in examples and vignettes - see `data(package = "effectsize")`.
+- `tschuprows_t()` and `chisq_to_tschuprows_t()` for computing Tschuprow's *T* - a relative of Cramer's *V*.
+- `mahalanobis_d()` for multivariate standardized differences.
+- Rank based effect sizes now accept ordered (`ordered()`) outcomes.
+- `rank_eta_squared()` for one-way rank ANOVA.
+- For Common Language Effect Sizes:
+    - `wmw_odds()` and `rb_to_wmw_odds` for the Wilcoxon-Mann-Whitney odds (thanks @arcaldwell49! #479).
+    - `p_superiority()` now supports paired and one-sample cases.
+    - `vd_a()` and `rb_to_vda()` for Vargha and Delaney's *A* dominance effect size (aliases for `p_superiority(parametric = FALSE)` and `rb_to_p_superiority()`).
+    - `cohens_u1()`, `cohens_u2()`, `d_to_u1()`, and `d_to_u2()` added for Cohen's U1 and U2.
+
+## Bug fixes
+
+- Common-language effect sizes now respects `mu` argument for all effect sizes.
+- `mad_pooled()` not returns correct value (previously was inflated by a factor of 1.4826).
+- `pearsons_c()` and `chisq_to_pearsons_c()` lose the `adjust` argument which applied an irrelevant adjustment to the effect size.
+- Effect sizes for goodness-of-fit now work when passing a `p` that is a table.
+
+# effectsize 0.7.0.5
+
+## Breaking Changes
+
+`effectsize` now requires minimal *`R`* version of `3.5`.
+
+## Bug fixes
+
+- `cohens_d()` for paired / one sample now gives more accurate CIs (was off by a factor of `(N - 1) / N`; #457)
+- `kendalls_w()` now deals correctly with singular ties (#448).
+
 # effectsize 0.7.0
 
 ## Breaking Changes
 
-- **`standardize_parameters()`, `standardize_posteriors()`, & `standardize_info()` have been moved to the `parameters` package.**  
-- **`standardize()` (for models) has been moved to the `datawizard` package.**  
-- `phi()` only works for 2x2 tables.  
-- `cramers_v()` only works for 2D tables.  
+- **`standardize_parameters()`, `standardize_posteriors()`, & `standardize_info()` have been moved to the `parameters` package.**
+- **`standardize()` (for models) has been moved to the `datawizard` package.**
+- `phi()` only works for 2x2 tables.
+- `cramers_v()` only works for 2D tables.
 
 ## New features
 
@@ -15,8 +196,8 @@
 
 ## Bug fixes
 
-- `kendalls_w()` now deals with ties.  
-- `eta_squared()` works with `car::Manova()` that does not have an i-design. 
+- `kendalls_w()` now deals with ties.
+- `eta_squared()` works with `car::Manova()` that does not have an i-design.
 
 # effectsize 0.6.0.1
 
@@ -24,14 +205,14 @@
 
 ## Bug fixes
 
-- `interpret.performance_lavaan()` now works without attaching `effectsize` ( #410 ).  
+- `interpret.performance_lavaan()` now works without attaching `effectsize` ( #410 ).
 - `eta_squared()` now fully support multi-variate `car` ANOVAs (class `Anova.mlm`; #406 ).
 
 # effectsize 0.6.0
 
 ## Breaking Changes
 
-- `pearsons_c()` effect size column name changed to `Pearsons_c` for consistency. 
+- `pearsons_c()` effect size column name changed to `Pearsons_c` for consistency.
 
 ## New features
 
@@ -51,8 +232,8 @@ See [*Support functions for model extensions* vignette](https://easystats.github
 
 ## Bug fixes
 
-- `eta_squared()` for MLM return effect sizes in the correct order of the responses.  
-- `eta_squared()` family no longer fails when CIs fail due to non-finite *F*s / degrees of freedom.  
+- `eta_squared()` for MLM return effect sizes in the correct order of the responses.
+- `eta_squared()` family no longer fails when CIs fail due to non-finite *F*s / degrees of freedom.
 - `standardize()` for multivariate models standardizes the (multivariate) response.
 - `standardize()` for models with offsets standardizes offset variables according to `include_response` and `two_sd` ( #396 ).
 - `eta_squared()`: fixed a bug that caused `afex_aov` models with more than 2 within-subject factors to return incorrect effect sizes for the lower level factors ( #389 ).
@@ -61,7 +242,7 @@ See [*Support functions for model extensions* vignette](https://easystats.github
 
 ## Breaking Changes
 
-- `cramers_v()` correctly does not work with 1-dimentional tables (for goodness-of-fit tests).
+- `cramers_v()` correctly does not work with 1-dimensional tables (for goodness-of-fit tests).
 - `interpret_d()`, `interpret_g()`, and `interpret_delta()` are now `interpret_cohens_d()`, `interpret_hedges_g()`, and `interpret_glass_delta()`.
 - `interpret_parameters()` was removed. Use `interpret_r()` instead (with caution!).
 - Phi, Cohen's *w*, Cramer's *V*, ANOVA effect sizes, rank Epsilon squared, Kendall's *W* - CIs default to 95% one-sided CIs (`alternative = "greater"`). (To restore previous behavior, set `ci = .9, alternative = "two.sided"`.)
@@ -71,7 +252,7 @@ See [*Support functions for model extensions* vignette](https://easystats.github
 
 - `pearsons_c()` (and `chisq_to_pearsons_c()`) for estimating Pearson's contingency coefficient.
 - `interpret_vif()` for interpretation of *variance inflation factors*.
-- `oddsratio_to_riskratio()` can now convert OR coefficients to RR coefficients from a logistic GLM(M). 
+- `oddsratio_to_riskratio()` can now convert OR coefficients to RR coefficients from a logistic GLM(M).
 - All effect-size functions gain an `alternative` argument which can be used to make one- or two-sided CIs.
 - `interpret()` now accepts as input the results from `cohens_d()`, `eta_squared()`, `rank_biserial()`, etc.
 - `interpret_pd()` for the interpretation of the [*Probability of Direction*](https://easystats.github.io/bayestestR/reference/p_direction.html).
@@ -92,15 +273,15 @@ See [*Support functions for model extensions* vignette](https://easystats.github
 ## New features
 
 - `eta_squared()` family now indicate the type of sum-of-squares used.
-- `rank_biserial()` estimates CIs using the normal approximation (previously used bootstrapping).  
-- `hedges_g()` now used exact bias correction (thanks to @mdelacre for the suggestion!)  
+- `rank_biserial()` estimates CIs using the normal approximation (previously used bootstrapping).
+- `hedges_g()` now used exact bias correction (thanks to @mdelacre for the suggestion!)
 - `glass_delta()` now estimates CIs using the NCP method based on Algina et al (2006).
 
 ## Bug fixes
 
 - `eta_squared()` family returns correctly returns the type 2/3 effect sizes for mixed ANOVAs fit with `afex`.
 - `cohens_d()` family now correctly deals with missing factor levels ( #318 )
-- `cohens_d()` / `hedges_g()` minor fix for CI with unequal variances.  
+- `cohens_d()` / `hedges_g()` minor fix for CI with unequal variances.
 
 
 ## Changes
@@ -111,7 +292,7 @@ See [*Support functions for model extensions* vignette](https://easystats.github
 
 ## New features
 
-- `standardize_parameters()` + `eta_sqaured()` support `tidymodels` (when that the underlying model is supported; #311 ).
+- `standardize_parameters()` + `eta_squared()` support `tidymodels` (when that the underlying model is supported; #311 ).
 - `cohens_d()` family now supports `Pairs()` objects as input.
 - `standardize_parameters()` gains the `include_response` argument (default to `TRUE`) ( #309 ).
 
@@ -453,4 +634,3 @@ See [*Support functions for model extensions* vignette](https://easystats.github
 ## Bug fixes
 
 - Fix CRAN check issues.
-

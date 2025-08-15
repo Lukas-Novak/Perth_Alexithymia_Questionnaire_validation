@@ -1,6 +1,4 @@
-
-export(
-       .onAttach,
+export(.onAttach,
        ans,
        Args,
        bindData,
@@ -11,52 +9,42 @@ export(
        ConvertMedUnits,
        drop.levels,
        duplicated2,
-       elem,
        env,
        first,
-       'first<-',
+       "first<-",
        frameApply,
-       installXLSXsupport,
        interleave,
        is.what,
        keep,
        last,
-       'last<-',
+       "last<-",
        left,
        ll,
        ls.funs,
        lowerTriangle,
        "lowerTriangle<-",
        matchcols,
-       nobs,  # default method now provided by stats package
+       nobs, n_obs,
        nPairs,
        mv,
-       read.xls,
        rename.vars,
        remove.vars,
        reorder.factor,
        resample,
        right,
-       sheetCount,
-       sheetNames,
-       startsWith,
+       startsWith, starts_with,
        trim,
        trimSum,
        unmatrix,
        update.list,
-       #update.data.frame,
+       update.data.frame,
        upperTriangle,
        "upperTriangle<-",
        wideByFactor,
        write.fwf,
-       xls2csv,
-       xls2tab,
-       xls2tsv,
-       xls2sep,
-       xlsFormats,
 
        ## Object size stuff
-       object.size, as.object_sizes, is.object_sizes, humanReadable,
+       object_size, as.object_sizes, is.object_sizes, humanReadable, object.size,
 
        ## getDateTime stuff
        getYear, getMonth, getDay, getHour, getMin, getSec,
@@ -71,8 +59,8 @@ export(
 importFrom(stats, reorder)
 importFrom(stats, nobs)
 importFrom(gtools, mixedsort)
-importFrom(methods, is)
-importFrom(utils, data, download.file, head, read.csv, read.delim, read.table, tail, write.table)
+importFrom(methods, is, slot, slotNames)
+importFrom(utils, data, head, read.table, tail, write.table)
 
 S3method(reorder, factor)
 
@@ -132,7 +120,7 @@ S3method(sort, levelsMap)
 ## nobs stuff
 S3method(nobs, data.frame)
 S3method(nobs, default)
-S3method(nobs, lm)      # now provided by stats package
+S3method(nobs, lm)
 
 ## Object size stuff
 S3method(c,      object_sizes)
@@ -171,4 +159,4 @@ S3method(right, matrix)
 
 # update methods for list, data.frame
 S3method(update, list)
-#S3method(update, data.frame)
+S3method(update, data.frame)

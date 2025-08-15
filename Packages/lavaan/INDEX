@@ -12,6 +12,7 @@ PoliticalDemocracy      Industrialization And Political Democracy
                         Dataset
 bootstrapLavaan         Bootstrapping a Lavaan Model
 cfa                     Fit Confirmatory Factor Analysis Models
+efa                     Exploratory Factor Analysis
 estfun.lavaan           Extract Empirical Estimating Functions
 fitMeasures             Fit Measures for a Latent Variable Model
 getCov                  Utility Functions For Covariance Matrices
@@ -30,14 +31,20 @@ lavNames                lavaan Names
 lavOptions              lavaan Options
 lavPredict              Predict the values of latent variables (and
                         their indicators).
+lavPredictY             Predict the values of y-variables given the
+                        values of x-variables
+lavPredictY_cv          Determine an optimal lambda penalty value
+                        through cross-validation
 lavResiduals            Residuals
 lavTables               lavaan frequency tables
 lavTablesFitCp          Pairwise maximum likelihood fit statistics
+lavTest                 Test of exact fit
 lavTestLRT              LRT test
 lavTestScore            Score test
 lavTestWald             Wald test
 lav_constraints_parse   Utility Functions: Constraints
 lav_data_update         lavaan data functions
+lav_export_estimation   lav_export_estimation
 lav_func_gradient_complex
                         Utility Functions: Gradient and Jacobian
 lav_matrix_vec          Utility Functions: Matrices and Vectors
@@ -67,4 +74,5 @@ sam                     Fit Structural Equation Models using the SAM
 sem                     Fit Structural Equation Models
 simulateData            Simulate Data From a Lavaan Model Syntax
 standardizedSolution    Standardized Solution
+summary.efaList         Summarizing EFA Fits
 varTable                Variable Table

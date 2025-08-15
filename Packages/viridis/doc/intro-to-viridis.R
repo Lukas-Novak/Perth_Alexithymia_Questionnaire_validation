@@ -10,7 +10,7 @@ filled.contour(cos(r^2)*exp(-r/(2*pi)),
                color.palette=viridis,
                asp=1)
 
-## ---- tldr_ggplot, message=FALSE----------------------------------------------
+## ----tldr_ggplot, message=FALSE-----------------------------------------------
 library(ggplot2)
 ggplot(data.frame(x = rnorm(10000), y = rnorm(10000)), aes(x = x, y = y)) +
   geom_hex() + coord_fixed() +
@@ -92,19 +92,17 @@ img(desaturate(rev(viridis(n_col))), "viridis")
 img(desaturate(rev(magma(n_col))), "magma")
 
 ## ----tempmap, message=FALSE---------------------------------------------------
-library(rgdal)
-library(raster)
-library(rasterVis)
+library(terra)
 library(httr)
 par(mfrow=c(1,1), mar=rep(0.5, 4))
 temp_raster <- "http://ftp.cpc.ncep.noaa.gov/GIS/GRADS_GIS/GeoTIFF/TEMP/us_tmax/us.tmax_nohads_ll_20150219_float.tif"
 try(GET(temp_raster,
         write_disk("us.tmax_nohads_ll_20150219_float.tif")), silent=TRUE)
-us <- raster("us.tmax_nohads_ll_20150219_float.tif")
-us <- projectRaster(us, crs="+proj=aea +lat_1=29.5 +lat_2=45.5 +lat_0=37.5 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs")
+us <- rast("us.tmax_nohads_ll_20150219_float.tif")
+us <- project(us, y="+proj=aea +lat_1=29.5 +lat_2=45.5 +lat_0=37.5 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs")
 image(us, col=inferno(256), asp=1, axes=FALSE, xaxs="i", xaxt='n', yaxt='n', ann=FALSE)
 
-## ---- ggplot2-----------------------------------------------------------------
+## ----ggplot2------------------------------------------------------------------
 library(maps)
 library(mapproj)
 
@@ -121,7 +119,7 @@ choropleth <- merge(county_df, unemp, by = c("state", "county"))
 choropleth <- choropleth[order(choropleth$order), ]
 
 ggplot(choropleth, aes(long, lat, group = group)) +
-  geom_polygon(aes(fill = rate), colour = alpha("white", 1 / 2), size = 0.2) +
+  geom_polygon(aes(fill = rate), colour = alpha("white", 1 / 2), linewidth = 0.2) +
   geom_polygon(data = state_df, colour = "white", fill = NA) +
   coord_fixed() +
   theme_minimal() +

@@ -27,6 +27,10 @@ Pinv                    Compute the Moore-Penrose Pseudo Inverse of a
                         matrix
 Promax                  Perform Procustes,bifactor, promax or targeted
                         rotations and return the inter factor angles.
+RMSEA                   Root Mean Squared Error of Approximation from
+                        chisq, df, and n
+RV                      Three measures of the correlations between sets
+                        of variables
 SD                      Find the Standard deviation for a vector,
                         matrix, or data.frame - do not return error if
                         there are no cases
@@ -49,8 +53,8 @@ Yule                    From a two by two table, find the Yule
                         the Yule coefficient.
 alpha                   Find two estimates of reliability: Cronbach's
                         alpha and Guttman's Lambda 6.
-anova.psych             Model comparison for regression, mediation, and
-                        factor analysis
+anova.psych             Model comparison for regression, mediation,
+                        cluster and factor analysis
 bassAckward             The Bass-Ackward factoring algorithm discussed
                         by Goldberg
 bestScales              A bootstrap aggregation function for choosing
@@ -83,8 +87,6 @@ cohen.kappa             Find Cohen's kappa and weighted kappa
 comorbidity             Convert base rates of two diagnoses and their
                         comorbidity into phi, Yule, and tetrachorics
 congruence              Matrix and profile congruences and distances
-cor.plot                Create an image plot for a correlation or
-                        factor matrix
 cor.smooth              Smooth a non-positive definite correlation
                         matrix to make it positive definite
 cor.wt                  The sample size weighted correlation may be
@@ -97,7 +99,9 @@ corCi                   Bootstrapped and normal confidence intervals
 corFiml                 Find a Full Information Maximum Likelihood
                         (FIML) correlation or covariance matrix from a
                         data matrix with missing data
-corr.test               Find the correlations, sample sizes, and
+corPlot                 Create an image plot for a correlation or
+                        factor matrix
+corTest                 Find the correlations, sample sizes, and
                         probability values between elements of a matrix
                         or data.frame.
 correct.cor             Find dis-attenuated correlations given
@@ -173,8 +177,8 @@ factor2cluster          Extract cluster definitions from factor
                         loadings
 fisherz                 Transformations of r, d, and t including Fisher
                         r to z and z to r and confidence intervals
-fparse                  Parse and exten formula input from a model and
-                        return the DV, IV, and associated terms.
+fparse                  Parse and extend formula input from a model and
+                        return the DV(s), IV(s), and associated terms.
 geometric.mean          Find the geometric mean of a vector or columns
                         of a data.frame.
 glb.algebraic           Find the greatest lower bound to reliability.
@@ -198,6 +202,8 @@ irt.responses           Plot probability of multiple choice responses
                         as a function of a latent trait
 kaiser                  Apply the Kaiser normalization when rotating
                         factors
+lmCor                   Multiple Regression, Canonical and Set
+                        Correlation from matrix or raw input
 logistic                Logistic transform from x to p and logit
                         transform from p to x
 lowerUpper              Combine two square matrices to have a lower off
@@ -298,14 +304,13 @@ scoreWtd                Score items using regression or correlation
 scrub                   A utility for basic data cleaning and recoding.
                         Changes values outside of minimum and maximum
                         limits to NA.
-setCor                  Multiple Regression and Set Correlation from
-                        matrix or raw input
 sim                     Functions to simulate
                         psychological/psychometric data.
 sim.VSS                 create VSS like data
 sim.anova               Simulate a 3 way balanced ANOVA or linear
                         model, with or without repeated measures.
-sim.congeneric          Simulate a congeneric data set
+sim.congeneric          Simulate a congeneric data set with or without
+                        minor factors
 sim.hierarchical        Create a population or sample correlation
                         matrix, perhaps with hierarchical structure.
 sim.irt                 Functions to simulate
@@ -320,6 +325,8 @@ sim.structure           Create correlation matrices or data matrices
                         with a particular measurement and structural
                         model
 simulation.circ         Simulations of circumplex and simple structure
+small.msq               A small example data set taken from a larger
+                        data set
 smc                     Find the Squared Multiple Correlation (SMC) of
                         each variable with the remaining variables in a
                         matrix

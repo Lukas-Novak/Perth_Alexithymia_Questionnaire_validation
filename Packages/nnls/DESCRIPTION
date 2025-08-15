@@ -1,16 +1,30 @@
 Package: nnls
 Type: Package
-Title: The Lawson-Hanson algorithm for non-negative least squares
+Title: The Lawson-Hanson Algorithm for Non-Negative Least Squares
         (NNLS)
-Version: 1.4
-Author: Katharine M. Mullen and Ivo H. M. van Stokkum
+Version: 1.6
+Authors@R: c(person(given = c("Katharine", "M."),
+                      family = "Mullen",
+                      role = "aut"),
+               person(given = c("Ivo", "H.", "M."),
+                      family = "van Stokkum",
+                      role = "aut"),
+               person(given = "Katharine",
+                      family = "Mullen",
+                      role = "cre",
+                      email = "mullenkate@gmail.com"))
 Maintainer: Katharine Mullen <mullenkate@gmail.com>
+Suggests: bvls, quadprog
 Description: An R interface to the Lawson-Hanson implementation of an
         algorithm for non-negative least squares (NNLS).  Also allows
         the combination of non-negative and non-positive constraints.
 License: GPL (>= 2)
-Packaged: 2012-03-19 16:06:34 UTC; kmullen
+NeedsCompilation: yes
+Packaged: 2024-10-23 05:33:46 UTC; kmm
+Author: Katharine M. Mullen [aut],
+  Ivo H. M. van Stokkum [aut],
+  Katharine Mullen [cre]
 Repository: RSPM
-Date/Publication: 2012-03-19 16:28:59
+Date/Publication: 2024-10-23 06:30:02 UTC
 Encoding: UTF-8
-Built: R 4.2.0; x86_64-pc-linux-gnu; 2022-05-07 00:04:08 UTC; unix
+Built: R 4.4.0; x86_64-pc-linux-gnu; 2024-10-24 04:12:05 UTC; unix

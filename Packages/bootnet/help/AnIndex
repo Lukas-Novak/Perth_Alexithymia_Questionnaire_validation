@@ -1,5 +1,4 @@
-anRpackage-package	bootnet-package
-anRpackage	bootnet-package
+bootnet-package	bootnet-package
 binarize	binarize
 bootInclude	bootInclude
 bootnet	bootnet

@@ -138,6 +138,7 @@ expss_output_huxtable	expss.options
 expss_output_raw	expss.options
 expss_output_rnotebook	expss.options
 expss_output_viewer	expss.options
+expss_round_half_to_even	expss.options
 fctr	fctr
 fixed	criteria
 fre	fre
@@ -146,6 +147,7 @@ from_to	recode
 ge	criteria
 get_caption	set_caption
 get_expss_digits	expss.options
+get_expss_rounding	expss.options
 greater	criteria
 greater_or_equal	criteria
 gt	criteria

@@ -14,25 +14,25 @@ Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
-Imports: coin, docxtractr, dplyr, equaltestMI, insight, lavaan,
+Imports: docxtractr, effectsize, dplyr, equaltestMI, insight, lavaan,
         magrittr, rmarkdown, rstatix, stats, tidyr, expss, stringr,
-        tidyselect, vctrs, purrr, reshape2, janitor, broom, car,
-        bootnet
-Suggests: testthat (>= 3.0.0)
+        tidyselect, purrr, reshape2, janitor, broom, car, WRS2,
+        nortest, rlang, haven
+Suggests: bootnet, coin, testthat (>= 3.0.0), tibble
 Config/testthat/edition: 3
 Depends: R (>= 2.10)
 RemoteType: github
 RemoteHost: api.github.com
 RemoteRepo: psychtoolbox
 RemoteUsername: Lukas-Novak
-RemoteRef: HEAD
-RemoteSha: 8ba3af13379512e1e7643901163f0de0f97d3d8f
+RemoteRef: devel
+RemoteSha: 72cc7cbc57b1288eb028750ec1f007b4e78317ef
 GithubRepo: psychtoolbox
 GithubUsername: Lukas-Novak
-GithubRef: HEAD
-GithubSHA1: 8ba3af13379512e1e7643901163f0de0f97d3d8f
+GithubRef: devel
+GithubSHA1: 72cc7cbc57b1288eb028750ec1f007b4e78317ef
 NeedsCompilation: no
-Packaged: 2025-08-11 20:59:31 UTC; rstudio
+Packaged: 2025-08-14 19:25:18 UTC; rstudio
 Author: Lukas Novak [aut, cre] (<https://orcid.org/0000-0002-7582-2098>)
 Maintainer: Lukas Novak <lukasjirinovak@gmail.com>
-Built: R 4.2.1; ; 2025-08-11 20:59:31 UTC; unix
+Built: R 4.4.1; ; 2025-08-14 19:25:18 UTC; unix

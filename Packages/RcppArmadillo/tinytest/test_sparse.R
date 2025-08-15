@@ -1,6 +1,6 @@
 #!/usr/bin/r -t
 ##
-##  Copyright (C) 2014 - 2019  Dirk Eddelbuettel
+##  Copyright (C) 2014 - 2025  Dirk Eddelbuettel
 ##
 ##  This file is part of RcppArmadillo.
 ##
@@ -26,8 +26,7 @@ library(RcppArmadillo)
 Rcpp::sourceCpp("cpp/sparse.cpp")
 
 ## setting up an example matrix -- using the fact that the as<sp_mat>
-## converter prefers sparse matrix objects create by the Matrix package
-suppressMessages(require(Matrix))
+## converter prefers sparse matrix objects created by the Matrix package
 ## cf http://people.sc.fsu.edu/~jburkardt/data/st/st.html
 mtxt <- c("11   0   0  14   0  16",
           " 0  22   0   0  25  26",
@@ -69,10 +68,11 @@ expect_equal(sqrt(SM), sparseSqrt(SM))#, msg="sqrtSparse")
 #test.sparse.square <- function() {
 expect_equal(SM^2, sparseSquare(SM))#, msg="squareSparse")
 
+if (utils::packageVersion("Matrix") < "1.4-2") exit_file("Remainder needs Matrix 1.4-2 or later")
 #test.sparse.iterators <- function() {
 SM <- matrix(0, 5, 5)
 diag(SM) <- 1:5
-SM <- methods::as(SM, "dgCMatrix")
+SM <- methods::as(methods::as(SM, "generalMatrix"), "CsparseMatrix")
 spM <- sparseIterators(SM, -1.5)
 diag(SM) <- diag(SM) - 1.5
 expect_equal(SM, spM)#, msg="sparseIterators")
@@ -80,7 +80,7 @@ expect_equal(SM, spM)#, msg="sparseIterators")
 #test.sparse.list <- function() {
 SM <- matrix(0, 5, 5)
 diag(SM) <- 1:5
-SM <- methods::as(SM, "dgCMatrix")
+SM <- methods::as(methods::as(SM, "generalMatrix"), "CsparseMatrix")
 l  <- list(SM, SM)
 expect_equal(l, sparseList(l))#, msg="sparseList")
 
