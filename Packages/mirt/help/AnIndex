@@ -6,6 +6,8 @@ anova,MultipleGroupClass-method	anova-method
 anova,SingleGroupClass-method	anova-method
 anova-method	anova-method
 areainfo	areainfo
+ASVAB	ASVAB
+Attitude	Attitude
 averageMI	averageMI
 bfactor	bfactor
 Bock1997	Bock1997
@@ -20,6 +22,7 @@ coef-method	coef-method
 createGroup	createGroup
 createItem	createItem
 deAyala	deAyala
+DeltaMethod	DeltaMethod
 DIF	DIF
 DiscreteClass-class	DiscreteClass-class
 draw_parameters	draw_parameters
@@ -101,9 +104,11 @@ residuals,MixtureClass-method	residuals-method
 residuals,MultipleGroupClass-method	residuals-method
 residuals,SingleGroupClass-method	residuals-method
 residuals-method	residuals-method
+reverse.score	reverse.score
 RMSD_DIF	RMSD_DIF
 SAT12	SAT12
 Science	Science
+secondOrderTest	secondOrderTest
 show,DiscreteClass-method	show-method
 show,MixedClass-method	show-method
 show,MixtureClass-method	show-method
@@ -113,6 +118,7 @@ show-method	show-method
 SIBTEST	SIBTEST
 simdata	simdata
 SingleGroupClass-class	SingleGroupClass-class
+SLF	SLF
 summary,DiscreteClass-method	summary-method
 summary,MixedClass-method	summary-method
 summary,MixtureClass-method	summary-method

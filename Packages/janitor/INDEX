@@ -23,12 +23,16 @@ convert_to_date         Convert many date and datetime formats as may
 describe_class          Describe the class(es) of an object
 excel_numeric_to_date   Convert dates encoded as serial numbers to Date
                         class.
+find_header             Find the header row in a data.frame
 fisher.test             Apply stats::fisher.test to a two-way tabyl
 get_dupes               Get rows of a 'data.frame' with identical
                         values for the specified variables.
+get_one_to_one          Find the list of columns that have a 1:1
+                        mapping to each other
 janitor_deprecated      Deprecated Functions in Package janitor
 make_clean_names        Cleans a vector of text, typically containing
                         the names of an object.
+mu_to_u                 Constant to help map from mu to u
 remove_constant         Remove constant columns from a data.frame or
                         matrix.
 remove_empty            Remove empty rows and/or columns from a
@@ -41,9 +45,13 @@ round_to_fraction       Round to the nearest fraction of a specified
                         denominator.
 row_to_names            Elevate a row to be the column names of a
                         data.frame.
+sas_numeric_to_date     Convert a SAS date, time or date/time to an R
+                        object
 signif_half_up          Round a numeric vector to the specified number
                         of significant digits; halves will be rounded
                         up.
+single_value            Ensure that a vector has only a single value
+                        throughout.
 tabyl                   Generate a frequency table (1-, 2-, or 3-way).
 top_levels              Generate a frequency table of a factor grouped
                         into top-n, bottom-n, and all other levels.

@@ -1,4 +1,4 @@
-## ---- include = FALSE---------------------------------------------------------
+## ----include = FALSE----------------------------------------------------------
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -12,7 +12,7 @@ if (!requireNamespace("poorman", quietly = TRUE) ||
   library(gt)
 }
 
-## ---- warning=FALSE, message=FALSE--------------------------------------------
+## ----warning=FALSE, message=FALSE---------------------------------------------
 library(insight)
 
 df <- data.frame(
@@ -26,10 +26,10 @@ df <- data.frame(
 
 df
 
-## ---- eval=FALSE--------------------------------------------------------------
-#  knitr::kable(df, format = "markdown")
+## ----eval=FALSE---------------------------------------------------------------
+# knitr::kable(df, format = "markdown")
 
-## ---- results='asis'----------------------------------------------------------
+## ----results='asis'-----------------------------------------------------------
 knitr::kable(df, format = "html")
 
 ## -----------------------------------------------------------------------------
@@ -40,8 +40,25 @@ df %>%
   mutate(p = format_p(p, stars = TRUE)) %>%
   format_table()
 
+## ----eval=.Platform$OS.type == "windows"--------------------------------------
+x <- data.frame(
+  phi_adjusted = 0.3,
+  Glass_delta = 0.4,
+  Epsilon2 = 0.7,
+  R2 = 0.4
+)
+
+# standard output
+format_table(x)
+
+# column names of effect sizes as symbols
+format_table(x, use_symbols = TRUE)
+
+## ----eval=.Platform$OS.type == "windows"--------------------------------------
+export_table(format_table(x, use_symbols = TRUE))
+
 ## -----------------------------------------------------------------------------
-cat(export_table(df))
+export_table(df)
 
 ## -----------------------------------------------------------------------------
 export_table(df, format = "md")

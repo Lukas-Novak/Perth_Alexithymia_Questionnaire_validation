@@ -26,7 +26,7 @@ if (!requireNamespace("poorman", quietly = TRUE) ||
 
 ## The difference between a dataframe and its render
 
-Most of objects encountered throughout the **easystats** packages are "tables", i.e., a 2D matrix with columns and rows. In R, these objects are often, at their core, *data frames*. Let's create one to use as an example:
+Most of objects encountered throughout the {easystats} packages are "tables", i.e., a 2D matrix with columns and rows. In R, these objects are often, at their core, *data frames*. Let's create one to use as an example:
 
 ```{r, warning=FALSE, message=FALSE}
 library(insight)
@@ -43,7 +43,7 @@ df <- data.frame(
 df
 ```
 
-When I display in in the console (calling an object - e.g. `df` - is actually equivalent to calling `print(df)`), the output looks alright, but it could be improved. Some packages, such as **knitr**, have functions to create a nicer output. For instance, in markdown, so that it can be nicely rendered in markdown documents when copied:
+When I display in in the console (calling an object - e.g. `df` - is actually equivalent to calling `print(df)`), the output looks alright, but it could be improved. Some packages, such as {knitr}, have functions to create a nicer output. For instance, in markdown, so that it can be nicely rendered in markdown documents when copied:
 
 ```{r, eval=FALSE}
 knitr::kable(df, format = "markdown")
@@ -67,7 +67,7 @@ knitr::kable(df, format = "html")
 
 ## The *insight* workflow
 
-The **insight** package also contains function to improve the "printing", or rendering, of tables. Its design dissociates two separate and independent steps: *formatting* and *exporting*.
+The {insight} package also contains function to improve the "printing", or rendering, of tables. Its design dissociates two separate and independent steps: *formatting* and *exporting*.
 
 ### Formatting
 
@@ -86,18 +86,40 @@ df %>%
   format_table()
 ```
 
+## Using unicode symbols as effect size names
+
+With `use_symbols = TRUE`, it is possible to render certain effect size names as symbols, if these are used as column names. Note that this only works on OS X or Linux, or on Windows from R 4.2 or higher.
+
+```{r eval=.Platform$OS.type == "windows"}
+x <- data.frame(
+  phi_adjusted = 0.3,
+  Glass_delta = 0.4,
+  Epsilon2 = 0.7,
+  R2 = 0.4
+)
+
+# standard output
+format_table(x)
+
+# column names of effect sizes as symbols
+format_table(x, use_symbols = TRUE)
+```
+
+In combination with `export_table()` (see next section), this will give you nicely formatted tables.
+
+```{r eval=.Platform$OS.type == "windows"}
+export_table(format_table(x, use_symbols = TRUE))
+```
 
 ### Exporting
 
 The next step is *exporting*, which takes a data frame and renders it in a given format, so that it looks good in the console, or in markdown, HTML or latex.
 
-For console output, we need to `cat()` the returned result to get nicely printed code:
-
 ```{r}
-cat(export_table(df))
+export_table(df)
 ```
 
-For markdown or HTML, simply modify the `format` argument to markdown ("md")...
+For markdown or HTML, simply change the `format` argument to markdown ("md")...
 
 ```{r}
 export_table(df, format = "md")

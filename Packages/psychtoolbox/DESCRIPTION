@@ -1,6 +1,6 @@
 Package: psychtoolbox
-Title: Tools for psychology and psychometrics
-Version: 0.0.0.9000
+Title: Tools for psychology research and psychometrics
+Version: 0.0.1
 Authors@R: 
     person(given = "Lukas",
            family = "Novak",
@@ -13,16 +13,26 @@ URL: https://gitlab.com/lukas.novak/psychtoolbox
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.0
-Imports: coin, docxtractr, dplyr, equaltestMI, foreign, insight,
-        lavaan, magrittr, rmarkdown, rstatix, stats, stringr, tidyr
-Suggests: testthat (>= 3.0.0)
+RoxygenNote: 7.3.2
+Imports: docxtractr, effectsize, dplyr, equaltestMI, insight, lavaan,
+        magrittr, rmarkdown, rstatix, stats, tidyr, expss, stringr,
+        tidyselect, purrr, reshape2, janitor, broom, car, WRS2,
+        nortest, rlang, haven
+Suggests: bootnet, coin, testthat (>= 3.0.0), tibble
 Config/testthat/edition: 3
-RemoteType: local
-RemoteUrl: /home/rstudio/Packages/psychtoolbox.tar
+Depends: R (>= 2.10)
+RemoteType: github
+RemoteHost: api.github.com
+RemoteRepo: psychtoolbox
+RemoteUsername: Lukas-Novak
+RemoteRef: devel
+RemoteSha: 72cc7cbc57b1288eb028750ec1f007b4e78317ef
+GithubRepo: psychtoolbox
+GithubUsername: Lukas-Novak
+GithubRef: devel
+GithubSHA1: 72cc7cbc57b1288eb028750ec1f007b4e78317ef
 NeedsCompilation: no
-Packaged: 2022-07-25 06:57:42 UTC; rstudio
+Packaged: 2025-08-14 19:25:18 UTC; rstudio
 Author: Lukas Novak [aut, cre] (<https://orcid.org/0000-0002-7582-2098>)
 Maintainer: Lukas Novak <lukasjirinovak@gmail.com>
-Depends: R (>= 3.5.0)
-Built: R 4.2.1; ; 2022-07-25 06:57:42 UTC; unix
+Built: R 4.4.1; ; 2025-08-14 19:25:18 UTC; unix

@@ -6,12 +6,13 @@ FitDiff-class           Class For Representing A Template of Model Fit
                         Comparisons
 Net-class               Class For the Result of Nesting and Equivalence
                         Testing
+OLDlavaan.mi-class      Class for a lavaan Model Fitted to Multiple
+                        Imputations
 PAVranking              Parcel-Allocation Variability in Model Ranking
 SSpower                 Power for model parameters
 auxiliary               Implement Saturated Correlates with FIML
 bsBootMiss              Bollen-Stine Bootstrap with the Existence of
                         Missing Data
-calculate.D2            Calculate the "D2" statistic
 chisqSmallN             Small-_N_ correction for chi^2 test statistic
 clipboard               Copy or save the result of 'lavaan' or
                         'FitDiff' objects into a clipboard or a file
@@ -27,8 +28,6 @@ datCat                  Simulated Data set to Demonstrate Categorical
                         Measurement Invariance
 discriminantValidity    Calculate discriminant validity statistics
 efa.ekc                 Empirical Kaiser criterion
-efaUnrotate             Analyze Unrotated Exploratory Factor Analysis
-                        Model
 exLong                  Simulated Data set to Demonstrate Longitudinal
                         Measurement Invariance
 findRMSEApower          Find the statistical power based on population
@@ -41,6 +40,8 @@ findRMSEAsamplesizenested
                         Find sample size given a power in nested model
                         comparison
 fmi                     Fraction of Missing Information.
+goricaSEM               Wrapper for 'goric.lavaan()' from the
+                        'restriktor' package
 htmt                    Assessing Discriminant Validity using
                         Heterotrait-Monotrait Ratio
 imposeStart             Specify starting values from a lavaan output
@@ -50,11 +51,6 @@ indProd                 Make products of indicators using no centering,
 kd                      Generate data via the Kaiser-Dickman (1962)
                         algorithm.
 kurtosis                Finding excessive kurtosis
-lavTestLRT.mi           Likelihood Ratio Test for Multiple Imputations
-lavTestScore.mi         Score Test for Multiple Imputations
-lavTestWald.mi          Wald Test for Multiple Imputations
-lavaan.mi-class         Class for a lavaan Model Fitted to Multiple
-                        Imputations
 lavaan2emmeans          'emmeans' Support Functions for 'lavaan' Models
 loadingFromAlpha        Find standardized factor loading from
                         coefficient alpha
@@ -68,7 +64,6 @@ measEq.syntax-class     Class for Representing a
                         Measurement-Equivalence Model
 miPowerFit              Modification indices and their power approach
                         for model fit evaluation
-modindices.mi           Modification Indices for Multiple Imputations
 monteCarloCI            Monte Carlo Confidence Intervals to Test
                         Functions of Parameter Estimates
 moreFitIndices          Calculate more fit indices
@@ -76,7 +71,6 @@ mvrnonnorm              Generate Non-normal Data using Vale and
                         Maurelli (1983) method
 net                     Nesting and Equivalence Testing
 nullRMSEA               Calculate the RMSEA of the null model
-orthRotate              Implement orthogonal or oblique rotation
 parcelAllocation        Random Allocation of Items to Parcels in a
                         Structural Equation Model
 partialInvariance       Partial Measurement Invariance Testing Across
@@ -93,9 +87,9 @@ plotProbe               Plot a latent interaction
 plotRMSEAdist           Plot the sampling distributions of RMSEA
 plotRMSEApower          Plot power curves for RMSEA
 plotRMSEApowernested    Plot power of nested model RMSEA
-poolMAlloc              Pooled estimates and standard errors across M
-                        parcel-allocations: Combining sampling
-                        variability and parcel-allocation variability.
+poolMAlloc              Combine sampling variability with
+                        parcel-allocation variability by pooling
+                        results across M parcel-allocations
 probe2WayMC             Probing two-way interaction on the no-centered
                         or mean-centered latent interaction
 probe2WayRC             Probing two-way interaction on the
@@ -107,8 +101,6 @@ probe3WayRC             Probing three-way interaction on the
 quark                   Quark
 residualCovariate       Residual-center all target indicators by
                         covariates
-runMI                   Fit a lavaan Model to Multiple Imputed Data
-                        Sets
 semTools                semTools: Useful Tools for Structural Equation
                         Modeling
 simParcel               Simulated Data set to Demonstrate Random

@@ -1,0 +1,37 @@
+Package: dynamic
+Type: Package
+Title: DFI Cutoffs for Latent Variable Models
+Version: 1.1.0
+Authors@R: c(
+  person("Melissa", "G. Wolf", email = "missgord@gmail.com",
+  role = c("aut", "cre")),
+  person("Daniel", "McNeish", email = "dmcneish@asu.edu",
+  role = "aut"))
+Description: Returns dynamic fit index (DFI) cutoffs for latent variable models 
+    that are tailored to the user's model statement, model type, and sample size.  
+    This is the counterpart of the Shiny Application, <https://dynamicfit.app>.
+License: AGPL-3
+Language: en-US
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.2.3
+Depends: R (>= 4.0.0)
+URL: https://github.com/melissagwolf/dynamic
+BugReports: https://github.com/melissagwolf/dynamic/issues
+Imports: dplyr (>= 1.1.0), simstandard (>= 0.6.2), tidyr (>= 1.1.0),
+        lavaan (>= 0.6-7), ggplot2 (>= 3.3.0), magrittr (>= 1.5),
+        tibble (>= 3.0.0), patchwork (>= 1.1.1), semTools (>= 0.5.5),
+        stringr (>= 1.4.0), MASS (>= 7.3-30), rlang (>= 1.1.0), purrr
+        (>= 0.3.3), Bayesrel (>= 0.7.7), GenOrd (>= 1.3.0), mirt (>=
+        1.35)
+Suggests: knitr, rmarkdown
+VignetteBuilder: knitr
+RemoteType: local
+RemoteUrl:
+        /home/rstudio/perth_alexithymia_questionnaire_validation/Supplementary_materials/dynamic
+NeedsCompilation: no
+Packaged: 2025-08-12 16:11:13 UTC; rstudio
+Author: Melissa G. Wolf [aut, cre],
+  Daniel McNeish [aut]
+Maintainer: Melissa G. Wolf <missgord@gmail.com>
+Built: R 4.4.1; ; 2025-08-12 16:11:14 UTC; unix

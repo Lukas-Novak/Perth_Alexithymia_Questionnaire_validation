@@ -1,7 +1,7 @@
 Package: matrixStats
-Version: 0.62.0
-Depends: R (>= 2.12.0)
-Suggests: base64enc, ggplot2, knitr, markdown, microbenchmark,
+Version: 1.5.0
+Depends: R (>= 3.4.0)
+Suggests: utils, base64enc, ggplot2, knitr, markdown, microbenchmark,
         R.devices, R.rsp
 VignetteBuilder: R.rsp
 Title: Functions that Apply to Rows and Columns of Matrices (and to
@@ -44,9 +44,9 @@ NeedsCompilation: yes
 ByteCompile: TRUE
 URL: https://github.com/HenrikBengtsson/matrixStats
 BugReports: https://github.com/HenrikBengtsson/matrixStats/issues
-RoxygenNote: 7.1.2
-Packaged: 2022-04-18 21:37:10 UTC; hb
+RoxygenNote: 7.3.2
+Packaged: 2025-01-07 17:25:20 UTC; henrik
 Repository: RSPM
-Date/Publication: 2022-04-19 12:12:33 UTC
+Date/Publication: 2025-01-07 19:50:02 UTC
 Encoding: UTF-8
-Built: R 4.2.0; x86_64-pc-linux-gnu; 2022-04-22 20:07:21 UTC; unix
+Built: R 4.4.0; x86_64-pc-linux-gnu; 2025-01-08 11:48:48 UTC; unix

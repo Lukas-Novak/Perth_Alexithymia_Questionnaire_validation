@@ -15,16 +15,16 @@ bic_to_bf               Convert BIC indices to Bayes Factors via the
                         BIC-approximation method.
 check_prior             Check if Prior is Informative
 ci                      Confidence/Credible/Compatibility Interval (CI)
-contr.orthonorm         Orthonormal Contrast Matrices for Bayesian
-                        Estimation
+contr.equalprior        Contrast Matrices for Equal Marginal Priors in
+                        Bayesian Estimation
 convert_bayesian_as_frequentist
                         Convert (refit) a Bayesian model to frequentist
-cwi                     Curvewise Intervals (CWI)
 density_at              Density Probability at a Given Value
 describe_posterior      Describe Posterior Distributions
 describe_prior          Describe Priors
 diagnostic_draws        Diagnostic values for each iteration
 diagnostic_posterior    Posteriors Sampling Diagnostic
+disgust                 Moral Disgust Judgment
 distribution            Empirical Distributions
 effective_sample        Effective Sample Size (ESS)
 equivalence_test        Test for Practical Equivalence
@@ -43,6 +43,7 @@ p_map                   Bayesian p-value based on the density at the
                         Maximum A Posteriori (MAP)
 p_rope                  Probability of being in the ROPE
 p_significance          Practical Significance (ps)
+p_to_bf                 Convert p-values to (pseudo) Bayes Factors
 pd_to_p                 Convert between Probability of Direction (pd)
                         and p-value.
 point_estimate          Point-estimates of posterior distributions

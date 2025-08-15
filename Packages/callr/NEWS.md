@@ -1,3 +1,35 @@
+# callr 3.7.6
+
+* If the `CALLR_NO_TEMP_DLLS=true` env var is set then callr does not
+  copy the dll the client DLL files from, in the subprocess. By
+  default callr copies the DLL file that drives the callr subprocess into
+  a temporary directory and loads it from there (#273).
+
+# callr 3.7.5
+
+* No changes.
+
+# callr 3.7.4
+
+* The `r_session$get_running_time()` method now returns the correct
+  values, as documented (#241, @djnavarro).
+
+* callr now uses fully qualified function calls in the subprocess to
+  avoid interference with functions defined in the global environment.
+  I.e. `base::stderr()` instead of `stderr()`. Closes #246.
+
+# callr 3.7.3
+
+* Errors from callr now include the standard output (in `$stdout`) and
+  standard error (in `stderr`) again. The standard output and error are also
+  printed on error in non-interactive sessions, and a note is printed about
+  them in interactive sessions.
+
+# callr 3.7.2
+
+* New function `add_hook()` to hook into the callr process startup and
+  options. This is for experts and it is also currently experimental
+  (#203, @klmr).
 
 # callr 3.7.1
 
@@ -6,7 +38,7 @@
   cause R ignore that line (#205).
 
 * Serialization of objects passed between sessions now uses `compress=FALSE`
-  by default. The default can be changed by setting the 
+  by default. The default can be changed by setting the
   `callr.compress_transport` option (#223, @dfalbel).
 
 * We have revamped callr's error objects, with lots of improvements to the

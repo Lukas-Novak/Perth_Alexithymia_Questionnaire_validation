@@ -1,0 +1,35 @@
+DDDFI                   Direct Discrepancy Dynamic fit index (3DFI)
+                        cutoffs for arbitrary covariance structure
+                        models
+Example                 DFI Example Data
+Holzinger               Holzinger & Swineford (1939) Data
+RelRep                  Reliability Representativeness of Coefficient
+                        Alpha or Omega
+catHB                   Dynamic fit index (DFI) cutoffs for categorical
+                        multi-factor CFA models
+catOne                  Dynamic fit index (DFI) cutoffs for categorical
+                        one-factor CFA models
+cfaHB                   Dynamic fit index (DFI) cutoffs adapted from Hu
+                        & Bentler (1999) for multi-factor CFA models
+cfaOne                  Dynamic fit index (DFI) cutoffs for one-factor
+                        CFA models
+equivTest               Equivalence testing with adjusted fit indexes
+                        for structural equation modeling
+exactFit                DFI cutoffs for a Test of Exact Fit
+hier1HB                 Dynamic fit index (DFI) cutoffs adapted from Hu
+                        & Bentler (1999) for measurement
+                        misspecification in hierarchical factor models
+hier2                   Dynamic fit index (DFI) cutoffs for structural
+                        misspecification in hierarchical factor models
+likertHB                Dynamic fit index (DFI) cutoffs multi-factor
+                        CFA models with Likert-type items
+likertHB2               Dynamic fit index (DFI) cutoffs multi-factor
+                        CFA models with Likert-type items
+likertOne               Dynamic fit index (DFI) cutoffs one-factor CFA
+                        models with Likert-type items
+nnorHB                  Dynamic fit index (DFI) cutoffs for continuous,
+                        non-normal multi-factor CFA models with
+                        (possible) missing data
+nnorOne                 Dynamic fit index (DFI) cutoffs for continuous,
+                        non-normal one-factor CFA models with
+                        (possible) missing data

@@ -3,6 +3,9 @@ importFrom("stats", "rnorm")
 export(
    "GPFoblq",
    "GPForth")
+export(
+   "GPFRSoblq",
+   "GPFRSorth")
 
 export("Random.Start")
 
@@ -23,6 +26,8 @@ export("tandemI")
 export("tandemII")
 export("geominT")
 export("geominQ")
+export("bigeominT")
+export("bigeominQ")
 export("cfT")
 export("cfQ")
 export("infomaxT")
@@ -30,6 +35,14 @@ export("infomaxQ")
 export("mccammon")
 export("bifactorT")
 export("bifactorQ")
+export("equamax")
+export("parsimax")
+export("varimin")
+
+export("lpT")
+export("lpQ")
+export("GPForth.lp")
+export("GPFoblq.lp")
 
 export(
     "eiv",

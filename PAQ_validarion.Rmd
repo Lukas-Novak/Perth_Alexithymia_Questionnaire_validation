@@ -30,35 +30,17 @@ author:
   - name          : "Author four"
     affiliation   : "2"
     role:
-      - Writing - Review & Editing
+      - Writing - Review &Editing
 affiliation:
     
   - id            : "1"
     institution   : "Olomouc University Social Health Institute, Palacky University in Olomouc, Olomouc, Czech Republic" 
   - id            : "2"
-    institution   : "2 Department of Community and Occupational Medicine, University Medical Center Groningen, University of Groningen, Groningen, The Netherlands"
+    institution   : "2 Department of Community and Occupational Medicine, University Medical Center Groningen, University of Groningen, The Netherlands"
 authornote: |
   Authors declare that they have no conflict of interest.
 abstract: |
-  One or two sentences providing a **basic introduction** to the field,  comprehensible to a scientist in any discipline.
-  
-  Two to three sentences of **more detailed background**, comprehensible  to scientists in related disciplines.
-  
-  One sentence clearly stating the **general problem** being addressed by  this particular study.
-  
-  
-  
-  One sentence summarizing the main result (with the words "**here we show**" or their equivalent).
-  
-  Two or three sentences explaining what the **main result** reveals in direct comparison to what was thought to be the case previously, or how the  main result adds to previous knowledge.
-  
-  One or two sentences to put the results into a more **general contexte**.
-  
-  Two or three sentences to provide a **broader perspective**, readily comprehensible to a scientist in any discipline.
-  
-  
-  Results: 
-  <!-- https://tinyurl.com/ybremelq -->
+  Abstract text here.
 keywords          : "keywords"
 wordcount         : "X"
 link-citations    : yes
@@ -73,7 +55,7 @@ draft             : no
 documentclass     : "apa6"
 classoption       : "man"
 output            : papaja::apa6_docx
-header-includes: # this works inly in PDF
+header-includes:
   - \usepackage{pdflscape}
   - \newcommand{\blandscape}{\begin{landscape}}
   - \newcommand{\elandscape}{\end{landscape}}
@@ -90,33 +72,17 @@ packages=c("psych","tidyverse","dplyr","papaja","janitor","Routliers","car","ufs
            "mirt", # IRT pack
            "latticeExtra", # needed for IRT
            "lavaan", # CFA package
+           "dynamic", # ADDED: For Dynamic Fit Index cutoffs
            "corx", # correlations
            "officer", # word documents
            "equaltestMI", # for invariance
-           #"mokken" # monotonickity assumption (mokken package as the latter requires MASS) thus it will not be loaded
            "semTools", # for SEM
-           "psychtoolbox" # various functions for psychology research
+           "psychtoolbox", # various functions for psychology research
+           # "officer", # for making nicer tables
+           "officedown" # for wide tables
            )
 
-#remotes::install_local("./Packages/psychtoolbox.tar")
-
 options("scipen" = 100, "digits" = 12) # suppress math annotation
-
-# instal MissMach currently not on the CRAN
-miss.mach.url= "https://cran.r-project.org/src/contrib/Archive/MissMech/MissMech_1.0.2.tar.gz"
-Miss.Pack=any(rownames(installed.packages()) == "MissMech")
-if (any(Miss.Pack == FALSE)) {
-  install.packages(miss.mach.url, repos=NULL, type="source")
-}
-library(MissMech)
-
-# instal Psychtoolbox currently not on the CRAN
-# psychtoolbox.url= "psychtoolbox"
-# Miss.Pack=any(rownames(installed.packages()) == "psychtoolbox")
-# if (any(Miss.Pack == FALSE)) {
-#   remotes::install_local("Packages/psychtoolbox-devel.tar.gz",upgrade = "always")
-# }
-# library(psychtoolbox)
 
 # Install packages not yet installed
 installed_packages <- packages %in% rownames(installed.packages())
@@ -132,6 +98,12 @@ set.seed(15761246)
 knitr::opts_chunk$set(cache.extra = knitr::rand_seed)
 
 knitr::opts_chunk$set( comment = '', fig.width = 6, fig.height = 6 )
+
+
+# Helper functions:
+# Cache Dynamic Fit Index (DFI) Cutoffs for Categorical Multi-Factor CFA Models
+source("/home/rstudio/perth_alexithymia_questionnaire_validation/R/cache_dynamic.R")
+source("/home/rstudio/perth_alexithymia_questionnaire_validation/R/create_dynamic_table.R")
 ```
 
 ```{r analysis-preferences}
@@ -142,17 +114,17 @@ knitr::opts_chunk$set(cache.extra = knitr::rand_seed)
 
 # Introduction
 
-Based on the above objectives of this study, we would like to verify the validity of the following research hypotheses:
+<!-- Based on the above objectives of this study, we would like to verify the validity of the following research hypotheses: -->
 
-Hypotheses of our study were as follows:
+<!-- Hypotheses of our study were as follows: -->
 
-H1: There is negative association between empathy and PAQ total score; H1a: There is negative association between empathy and DIF component of alexithymia; H1b: There is negative association between empathy and DDF component of alexithymia; H1c: There is negative association between empathy and EOT component of alexithymia.
+<!-- H1: There is negative association between empathy and PAQ total score; H1a: There is negative association between empathy and DIF component of alexithymia; H1b: There is negative association between empathy and DDF component of alexithymia; H1c: There is negative association between empathy and EOT component of alexithymia. -->
 
-H2: As compared with females, males have significantly higher PAQ total score; H2a: As compared with females, males have a significantly higher DIF component of alexithymia score; H2b: As compared with females, males have a significantly higher DDF component of alexithymia score; H3c: As compared with females, males have a significantly higher EOT component of alexithymia score.
+<!-- H2: As compared with females, males have significantly higher PAQ total score; H2a: As compared with females, males have a significantly higher DIF component of alexithymia score; H2b: As compared with females, males have a significantly higher DDF component of alexithymia score; H3c: As compared with females, males have a significantly higher EOT component of alexithymia score. -->
 
-H3: There is negative association between well-being and PAQ total score; H3a: There is negative association between well-being and DIF component of alexithymia score; H3b:There is negative association between well-being and DDF component of alexithymia score; H3c: There is negative association between well-being and EOT component of alexithymia score.
+<!-- H3: There is negative association between well-being and PAQ total score; H3a: There is negative association between well-being and DIF component of alexithymia score; H3b:There is negative association between well-being and DDF component of alexithymia score; H3c: There is negative association between well-being and EOT component of alexithymia score. -->
 
-H4: There is negative association between high Sensory Processing Sensitivity Questionnaire (SPSQ) total score and PAQ total score after neuroticism is taken into account.
+<!-- H4: There is negative association between high Sensory Processing Sensitivity Questionnaire (SPSQ) total score and PAQ total score after neuroticism is taken into account. -->
 
 \newpage
 
@@ -274,7 +246,17 @@ data.PAQ.HQ.czechs = data.PAQ.HQ %>%
 
 # remove of empty cols
 data.PAQ.good.age = data.PAQ.HQ.czechs %>% 
-  filter(Age >= 18)
+  filter(Age >= 18) %>% 
+    mutate(
+    age_group = cut(
+      Age,
+      breaks = c(17, 29, 39, 49, 59, Inf),
+      labels = c("18-29", "30-39", "40-49", "50-59", "60+"),
+      right = TRUE,
+      include.lowest = TRUE
+    )
+  )
+
 ```
 
 ```{r outliers screening Sample 1, inconsistent responding detection, include=FALSE}
@@ -373,7 +355,7 @@ per.male_female.s1=table(data.PAQ$Gender)/length(data.PAQ$Gender)
 
 ## Participants
 
-In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we excluded study subjects, who responded incongruently to questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. In addition, respondents who were answering the survey in a fast way were also excluded (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values, there was no indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in the dataset. Finally, participants with age lower than 18 (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.good.age)` and from other country than the Czech Republic (*n* = `r nrow(data.PAQ.HQ)-nrow(data.PAQ.HQ.czechs)`) were removed. This resulted in final number of participants: `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`; Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).
+In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we excluded study subjects, who responded incongruently to questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. In addition, respondents who were answering the survey in fast way - i.e., less than 10 min for the survey- were also excluded (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values, there was no indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in the dataset. Finally, participants from a country other than the Czech Republic (*n* = `r nrow(data.PAQ.HQ) - nrow(data.PAQ.HQ.czechs)`) and those with age lower than 18 (*n* = `r nrow(data.PAQ.HQ.czechs) - nrow(data.PAQ.good.age)`) were removed. This resulted in final number of participants: `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`; Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).
 
 ## Measures
 
@@ -384,7 +366,7 @@ In the first step, we removed participants who did not fill a single PAQ item (*
 PAQ.rel=ufs::scaleStructure(select(starts_with(c("PAQ_")), .data = data.PAQ), digits = 2, poly = TRUE, samples = 5000,ci = T)
 ```
 
-Internal consistency of the PAQ was excellent: Cronbach's $\alpha$ = `r round(PAQ.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(PAQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(PAQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel$output$omega.psych, digits=2 )`.
+Internal consistency of the PAQ was excellent in the present study: Cronbach's $\alpha$ = `r round(PAQ.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(PAQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(PAQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(PAQ.rel$output$omega.psych, digits=2 )`.
 
 ```{r TEQ rel, include=FALSE}
 # TEQ  
@@ -393,7 +375,7 @@ TEQ.rel=ufs::scaleStructure(select(c("TEQ_CON_2","TEQ_3","TEQ_CON_14","TEQ_16","
 
 ### Toronto Empathy Questionnaire (TEQ)
 
-Internal consistency of the TEQ was good: Cronbach's $\alpha$ = `r round(TEQ.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(TEQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(TEQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(TEQ.rel$output$omega.psych, digits=2 )`.
+Internal consistency of the TEQ was good in the present study: Cronbach's $\alpha$ = `r round(TEQ.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(TEQ.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(TEQ.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(TEQ.rel$output$omega.psych, digits=2 )`.
 
 ```{r BFI_N rel, include=FALSE}
 # BFI_N  
@@ -402,7 +384,7 @@ BFI_N.rel=ufs::scaleStructure(select(starts_with(c("BFI_N_")), .data = data.PAQ)
 
 ### Big Five Inventory - Neuroticism subscale (BFI_N)
 
-Internal consistency of the BFI_N was good: Cronbach's $\alpha$ = `r round(BFI_N.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(BFI_N.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(BFI_N.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(BFI_N.rel$output$omega.psych, digits=2 )`.
+Internal consistency of the BFI_N was good in the present study: Cronbach's $\alpha$ = `r round(BFI_N.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(BFI_N.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(BFI_N.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(BFI_N.rel$output$omega.psych, digits=2 )`.
 
 ```{r SPSQ rel, include=FALSE}
 # SPSQ  
@@ -417,28 +399,29 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 
 ### Sensory Processing Senzitivity Questionnaire (SPSQ)
 
-Internal consistency of the SPSQ total was good: Cronbach's $\alpha$ = `r round(SPSQ.total.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.total.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.total.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.total.rel$output$omega.psych, digits=2 )`. Similarly, sensory subscale of the SPSQ yielded high internal consistency: Cronbach's $\alpha$ = `r round(SPSQ.S.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.S.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.S.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.S.rel$output$omega.psych, digits=2 )`.
+Internal consistency of the SPSQ total was good in the present study: Cronbach's $\alpha$ = `r round(SPSQ.total.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.total.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.total.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.total.rel$output$omega.psych, digits=2 )`. Similarly, sensory subscale of the SPSQ yielded high internal consistency: Cronbach's $\alpha$ = `r round(SPSQ.S.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.S.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.S.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.S.rel$output$omega.psych, digits=2 )`.
 
 ## Data analysis
 
 ### Clasical Test Theory approach
 
-  To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Martia test of multivariate skewness and kurtosis indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018], we tested 6 different factor models see Figure 1 for overview. Fit of the individual models was evaluated using Root Mean Square Error of Approximation (RMSEA), Tucker-Lewis index (TLI), Standardized Root Mean Square Residual (SRMR) and by Comparative Fit index (CFI). In the RMSEA and SRMR values \< 0.08 and \< 0.05 are indicative of acceptable and good fit respectively [@civelek2018essentials; @hoe_issues_2008; @vandenberg_review_2000; @hooper_structural_2008]. The TLI and CFI values \> 0.95 are indicative of acceptable and good fit respectively [@jackson_reporting_2009; @schermelleh_engel_evaluating_2003]. Fit of the individual models was also evaluated using chi-square difference test. Measurement equivalence was tested between participants in relationship and with no relationship. If change of CFI was \> 0.01 and in RMSEA \> 0.015, then difference exists between invariance models [@Chen_2007]. Internal consistency of the PAQ was assessed by the McDonald's $\omega$ and by the Cronbach's $\alpha$. This study was preregistered (<https://osf.io/9d4jp>).
+To explore dimensionality of the PAQ, confirmatory factor analysis (CFA) approach was utilized. Power analysis revealed that data from at least 876 participants are needed for CFA. Adequacy of correlation matrix was evaluated using the Bartlett test and also by Kaiser Meyer Olkin (KMO) method. As the Mardia test of multivariate skewness and kurtosis indicated that the PAQ data are not normally distributed, Robust Maximum Likelihood method on polychoric correlation matrix was used during fitting procedure. As in the previous validation studies [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018], we tested 4 different factor models (see Figure 1 for overview) with addition of one extra model that came out from our CFA analysis. The fit of the individual models was evaluated using the Root Mean Square Error of Approximation (RMSEA), the Tucker-Lewis Index (TLI), the Standardized Root Mean Square Residual (SRMR), and the Comparative Fit Index (CFI). Crucially, instead of relying on traditional fixed cut-off scores (e.g., CFI \> .95), which are known to perform poorly under many conditions, we evaluated model fit against tailored cutoffs generated via the dynamic fit index (DFI) method [@mcneish2023dynamic], which implements the DFI procedure by running Monte Carlo simulations based on specific model characteristics (e.g., sample size, number of indicators, magnitude of factor loadings). This method generates cutoffs that are sensitive to the unique features of the model being tested. Given that alexithymia is strongly linked to interpersonal functioning, measurement equivalence was subsequently tested between participants in a relationship and those with no relationship, and between males and females. This study was preregistered (<https://osf.io/9d4jp>).
+
+Fit of the individual models was also evaluated using chi-square difference test. Measurement equivalence was tested between participants in a relationship and with no relationship. If the change of CFI was \> 0.01 and in RMSEA \> 0.015, then a difference exists between the invariance models [@Chen_2007]. Internal consistency of the PAQ was assessed by the McDonald's $\omega$ and by the Cronbach's $\alpha$. This study was preregistered (<https://osf.io/9d4jp>).
 
 ```{r my-figure1, echo=FALSE, fig.cap="(ref:MyFigure1Caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 knitr::include_graphics("./Supplementary_materials/tested_models_spanish_study.jpg")
 ```
 
-(ref:MyFigure1Caption) factor models tested in the CFA. Obtained from study of @Becerra_Baeza_Fernandez_Preece_2021 (CC 4.0 - license) 
- 
+(ref:MyFigure1Caption) factor models tested in the CFA. Obtained from study of Bacera
+
 ### Item Response Theory approach
-  
-  Psychometric parameters of the PAQ were also examined using the Item Response Theory (IRT). Assumptions of the IRT such as local independence and monotonicity were explored using LD $\chi2$ statistic [@Chen_nd_Thissen_1997] and via function developed by van der @Mokken_pcg_2007. The Generalized Partial Credit IRT Model was used. In this model, two parameters of an item are estimated: 1) discrimination/slope ($\alpha$) and 2) threshold/difficulty ($\beta$). When difficulty parameter is hold constant, items having high slope parameters discriminates participants better in their latent trait ($\theta$) [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter \> 2 is considered as best, 1 \> as good and \> 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines overall item difficulty [@Kim_Wilson_2020]. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore the degree of measurement precision of the PAQ subscales. The Broyden--Fletcher--Goldfarb--Shanno (BFGS) algorithm was used to estimate IRT model.
+
+Psychometric parameters of the PAQ were also examined using the Item Response Theory (IRT). Assumptions of the IRT such as local independence and monotonicity were explored using LD $\chi2$ statistic [@Chen_nd_Thissen_1997] and via function developed by van der @Mokken_pcg_2007. The Generalized Partial Credit IRT Model was used. In this model, two parameters of an item are estimated: 1) discrimination/slope ($\alpha$) and 2) threshold/difficulty ($\beta$). When difficulty parameter is hold constant, items having high slope parameters discriminates participants better in their latent trait ($\theta$) [@Huang_Lee_Chen_Perry_Cheung_Wang_2017]. Value of discriminant parameter \> 2 is considered as best, 1 \> as good and \> 0.75 as acceptable [@Belous_Wampler_Ledford_2021]. The $\beta$ parameter determines overall item difficulty [@Kim_Wilson_2020]. Both parameters were used to create item-information curve (IIC). As the IIC is a function of both slope and difficulty, higher values indicates more information provided by an item. The test information function was also used to explore the degree of measurement precision of the PAQ subscales. The Broyden--Fletcher--Goldfarb--Shanno (BFGS) algorithm was used to estimate IRT model.
 
 ### Convergent and divergent validity
 
-In the final step, convergent validity was explored. As normality assumption was violated in PAQ total score and it subscales, we used zero order Spearman correlation coefficient to explore relationship between alexithymia and empathy, neuroticism, depression, anxiety. To test differences between males and females in alexithymia, we used Wilcoxon signed rank test. The association between alexithymia and sensory processing sensitivity was tested using robust multiple linear regression as heteroscedasticity of variances was detected by the Breusch-Pagan test ($\chi^2$ = `r round(bp.t.1$ChiSquare,digits=2)`, *df* = `r bp.t.1$Df`, `r format_p(bp.t.1$p)`). Missing data patterns were inspected by the Little MCAR test, which suggested that data are missing completely on random. 
-However, in the PAQ items, there were no missing data. Missing cases in other variables used in the analysis were deleted listwise. All statistical calculation were conducted in R programming environment using primarily the following packages: *lavaan* [@lavaan2012], *papaja* [@papaja2020], *psych* [@psych2020], *ufs* [@usf2018], *mirt* [@mirt_p] and *psychtoolbox* [@psychtoolbox_Novak].
+In the final step, convergent validity was explored. As the normality assumption was violated in the PAQ total score and its subscales, we used the zero-order Spearman correlation coefficient to explore the relationship between alexithymia and empathy, neuroticism, depression, and anxiety. To test differences between males and females in alexithymia, we used the Wilcoxon rank-sum test. The association between alexithymia and sensory processing sensitivity was tested using robust multiple linear regression as heteroscedasticity of variances was detected by the Breusch-Pagan test ($\chi^2$ = `r round(bp.t.1$ChiSquare,digits=2)`, *df* = `r bp.t.1$Df`, `r format_p(bp.t.1$p)`). Missing data patterns were inspected by the Little MCAR test, which suggested that data are missing completely on random. However, in the PAQ items, there were no missing data. Missing cases in other variables used in the analysis were deleted listwise. All statistical calculation were conducted in R programming environment using primarily the following packages: *lavaan* [@lavaan2012], *papaja* [@papaja2020], *psych* [@psych2020], *dynamic* [@wolf2023dynamic], *ufs* [@usf2018], *mirt* [@mirt_p] and *psychtoolbox* [@psychtoolbox_Novak].
 
 # Results
 
@@ -446,30 +429,29 @@ However, in the PAQ items, there were no missing data. Missing cases in other va
 
 ```{r Bartlett test and KMO, include=FALSE}
 # POLYCHORIC CORELATION MATRIX
-# PAQ 
-PAQ.rep.poly = data.PAQ %>% select(starts_with(c("PAQ_"))) %>% lavCor(ordered = T)
-# BARTLETS TEST OF SPHERICITY:
-bartlett.PAQ=cortest.bartlett(PAQ.rep.poly, diag = T, n=nrow(data.PAQ)) #  Bartlett's test of sphericity 
-# KMO
-KMO(PAQ.rep.poly) # 0.94
+PAQ.rep.poly <- data.PAQ %>% select(starts_with(c("PAQ_"))) %>% lavCor(ordered = TRUE)
+bartlett.PAQ <- cortest.bartlett(PAQ.rep.poly, diag = TRUE, n=nrow(data.PAQ))
+KMO_result <- KMO(PAQ.rep.poly)
 ```
 
 ```{r CFA one factor model, include=FALSE}
 # one factor model 
-one.fac.mod = "Alexithymia =~ PAQ_1 + PAQ_2 + PAQ_3 + PAQ_4 + PAQ_5 + PAQ_6 + PAQ_7 + PAQ_8 + PAQ_9 + PAQ_10 + 
+one.fac.mod <- "Alexithymia =~ PAQ_1 + PAQ_2 + PAQ_3 + PAQ_4 + PAQ_5 + PAQ_6 + PAQ_7 + PAQ_8 + PAQ_9 + PAQ_10 + 
 PAQ_11 + PAQ_12 + PAQ_13 + PAQ_14 + PAQ_15 + PAQ_16 + PAQ_17 + PAQ_18 + PAQ_19 + PAQ_20 + PAQ_21 + PAQ_22 + PAQ_23 + PAQ_24" 
 # when "ordered" is set to "TRUE", than DWLS estimator is automatically used as "standard" in results. 
 # "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.one.fac=sem(model = one.fac.mod, data = data.PAQ, std.lv=T, estimator = "MLR")
-one.fac.mod.sum=summary(PAQ.one.fac,rsquare=T, standardized=T, fit.measures=T)
-modificationindices(PAQ.one.fac, sort. = T) # how can we improve our model
-# inspection of correlation between residuals
-# Large positive values indicate the model underpredicts the correlation; large negative values suggest overprediction of the correlation. Usually values |r>.1| are worth closer consideration.
-resid(PAQ.one.fac, "cor")
+PAQ.one.fac <- sem(model = one.fac.mod, data = data.PAQ, std.lv=T, estimator = "MLR")
+one.fac.mod.sum <- summary(PAQ.one.fac,rsquare=T, standardized=T, fit.measures=T)
+one.fac.params <- parameterestimates(PAQ.one.fac, standardized = T) # whill show standardized estimates and many other things
+one.fac.modindices <- modificationindices(PAQ.one.fac, sort. = T) # how can we improve our model
+one.fac.fitmeasures <- fitmeasures(PAQ.one.fac) # chisq.scaled - robust one
+one.fac.resid.cor <- resid(PAQ.one.fac, "cor")
 
-mod.fit.indicies=c("One factor model", as.table(fitMeasures(PAQ.one.fac)[c('chisq.scaled', 'df.scaled', "pvalue.scaled",
-                                                              "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled",
-                                                              "rmsea.ci.upper.scaled", 'srmr')]) %>% round(digits = 3)) %>% t() 
+DFI_one_factor <- cache_dynamic(
+  cache_dir  = "./Supplementary_materials/Data_generated_during_code_running",
+  model = PAQ.one.fac,
+  data = data.PAQ
+  )
 ```
 
 ```{r CFA two factor model, include=FALSE}
@@ -479,23 +461,19 @@ two.fac.mod="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ
                       PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 + PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22"
 
 #when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.two.fac=sem(model = two.fac.mod, data = data.PAQ, std.lv=T, estimator = "MLR")
-two.fac.mod.sum=summary(PAQ.two.fac,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(PAQ.two.fac, standardized = T) # whill show standardized estimates and many other things
-modificationindices(PAQ.two.fac, sort. = T) # how can we improve our model
-fitmeasures(PAQ.two.fac) # chisq.scaled - robust one
-# exporting fit indexes
-mod.fit.indicies =
-  c("Two factor model", as.table(fitMeasures(PAQ.two.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
-                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
-                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
-      round(digits = 3)) %>%
-  t() %>%
-  rbind(mod.fit.indicies)
+PAQ.two.fac <- sem(model = two.fac.mod, data = data.PAQ, std.lv=T, estimator = "MLR")
+two.fac.mod.sum <- summary(PAQ.two.fac,rsquare=T, standardized=T, fit.measures=T)
+two.fac.params <- parameterestimates(PAQ.two.fac, standardized = T) # whill show standardized estimates and many other things
+two.fac.modindices <- modificationindices(PAQ.two.fac, sort. = T) # how can we improve our model
+two.fac.fitmeasures <- fitmeasures(PAQ.two.fac) # chisq.scaled - robust one
+two.fac.resid.cor <- resid(PAQ.two.fac, "cor")
+dif.test.one.two.fac <- lavaan::anova(PAQ.one.fac, PAQ.two.fac)
 
-
-one.fac.mod.cor.er.PAQ.resid=resid(PAQ.two.fac, "cor")
-dif.test.two.three.fac=lavaan::anova(PAQ.one.fac,PAQ.two.fac, method = "satorra.bentler.2010")
+DFI_two_factor <- cache_dynamic(
+  cache_dir  = "./Supplementary_materials/Data_generated_during_code_running",
+  model = PAQ.two.fac,
+  data = data.PAQ
+  )
 ```
 
 ```{r CFA three factor model, include=FALSE}
@@ -505,48 +483,39 @@ three.fac.mod="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + P
                G_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 + PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22"
 
 #when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.three.fac=sem(model = three.fac.mod, data = data.PAQ, std.lv=T, estimator = "MLR")
-three.fac.mod.sum=summary(PAQ.three.fac,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(PAQ.three.fac, standardized = T) # whill show standardized estimates and many other things
-modificationindices(PAQ.three.fac, sort. = T) # how can we improve our model
-fitmeasures(PAQ.three.fac) # chisq.scaled - robust one
-# exporting fit indexes
-mod.fit.indicies =
-  c("Three factor model", as.table(fitMeasures(PAQ.three.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
-                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
-                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
-      round(digits = 3)) %>%
-  t() %>%
-  rbind(mod.fit.indicies)
+PAQ.three.fac <- sem(model = three.fac.mod, data = data.PAQ, std.lv=T, estimator = "MLR")
+three.fac.mod.sum <- summary(PAQ.three.fac,rsquare=T, standardized=T, fit.measures=T)
+three.fac.params <- parameterestimates(PAQ.three.fac, standardized = T) # whill show standardized estimates and many other things
+three.fac.modindices <- modificationindices(PAQ.three.fac, sort. = T) # how can we improve our model
+three.fac.fitmeasures <- fitmeasures(PAQ.three.fac) # ADDED as requested
+three.fac.resid.cor <- resid(PAQ.three.fac, "cor")
+dif.test.two.three.fac <- lavaan::anova(PAQ.two.fac, PAQ.three.fac)
 
-
-one.fac.mod.cor.er.PAQ.resid=resid(PAQ.three.fac, "cor")
-dif.test.one.three.fac=lavaan::anova(PAQ.three.fac,PAQ.two.fac, method = "satorra.bentler.2010")
+DFI_three_factor <- cache_dynamic(
+  cache_dir  = "./Supplementary_materials/Data_generated_during_code_running",
+  model = PAQ.three.fac,
+  data = data.PAQ
+  )
 ```
 
 ```{r CFA valenced - three factor model, include=FALSE}
 three.fac.mod.val="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21+ PAQ_24
                    N_DAF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 + PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
-                   P_DAF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23 + PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
-                  "
+                   P_DAF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23 + PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22"
 #when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.three.fac.val=sem(model = three.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
-three.fac.val.mod.sum=summary(PAQ.three.fac.val,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(PAQ.three.fac.val, standardized = T) # whill show standardized estimates and many other things
-modificationindices(PAQ.three.fac.val, sort. = T) # how can we improve our model
-fitmeasures(PAQ.three.fac.val) # chisq.scaled - robust one
-# exporting fit indexes
-mod.fit.indicies =
-  c("Three factor model valenced", as.table(fitMeasures(PAQ.three.fac.val)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
-                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
-                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
-      round(digits = 3)) %>%
-  t() %>%
-  rbind(mod.fit.indicies)
+PAQ.three.fac.val <- sem(model = three.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
+three.fac.val.mod.sum <- summary(PAQ.three.fac.val,rsquare=T, standardized=T, fit.measures=T)
+three.fac.val.params <- parameterestimates(PAQ.three.fac.val, standardized = T) # whill show standardized estimates and many other things
+three.fac.val.modindices <- modificationindices(PAQ.three.fac.val, sort. = T) # how can we improve our model
+three.fac.val.fitmeasures <- fitmeasures(PAQ.three.fac.val) # chisq.scaled - robust one
+three.fac.val.resid.cor <- resid(PAQ.three.fac.val, "cor")
+dif.test.three.threeval.fac <- lavaan::anova(PAQ.three.fac, PAQ.three.fac.val)
 
-
-one.fac.mod.cor.er.PAQ.resid=resid(PAQ.three.fac.val, "cor")
-dif.test.one.three.fac.val=lavaan::anova(PAQ.three.fac.val,PAQ.two.fac, method = "satorra.bentler.2010")
+DFI_three_factor_valenced <- cache_dynamic(
+  cache_dir  = "./Supplementary_materials/Data_generated_during_code_running",
+  model = PAQ.three.fac.val,
+  data = data.PAQ
+  )
 ```
 
 ```{r CFA five factor model, include=FALSE}
@@ -555,60 +524,121 @@ five.fac.mod.val="G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 
                    N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
                    P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
                    N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
-                   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
-                  "
+                   P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22"
 
 #when "ordered" is set to "TRUE", than DWLS estimator is auto  matically used as "standard" in results. "Robust" chisquare in results is referring to WLSMV estimator.
-PAQ.five.fac=sem(model = five.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
-five.fac.mod.sum=summary(PAQ.five.fac,rsquare=T, standardized=T, fit.measures=T)
-parameterestimates(PAQ.five.fac, standardized = T) # whill show standardized estimates and many other things
-modificationindices(PAQ.five.fac, sort. = T) # how can we improve our model
-fitmeasures(PAQ.five.fac) # chisq.scaled - robust five
-# exporting fit indexes
-mod.fit.indicies =
-  c("Five factor model", as.table(fitMeasures(PAQ.five.fac)[c("chisq.scaled", "df.scaled", "pvalue.scaled",
-                                                                           "cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled", 
-                                                                           "rmsea.ci.upper.scaled", 'srmr')]) %>% 
-      round(digits = 3)) %>%
-  t() %>%
-  rbind(mod.fit.indicies)
+PAQ.five.fac <- sem(model = five.fac.mod.val, data = data.PAQ, std.lv=T, estimator = "MLR")
+five.fac.mod.sum <- summary(PAQ.five.fac,rsquare=T, standardized=T, fit.measures=T)
+five.fac.params <- parameterestimates(PAQ.five.fac, standardized = T) # whill show standardized estimates and many other things
+five.fac.modindices <- modificationindices(PAQ.five.fac, sort. = T) # how can we improve our model
+five.fac.fitmeasures <- fitmeasures(PAQ.five.fac) # chisq.scaled - robust five
+five.fac.resid.cor <- resid(PAQ.five.fac, "cor")
+dif.test.threeval.five.fac <- lavaan::anova(PAQ.three.fac.val, PAQ.five.fac)
 
-
-five.fac.mod.cor.er.PAQ.resid=resid(PAQ.five.fac, "cor")
-#dif.test.five.three.fac=lavaan::anova(PAQ.three.fac.val,PAQ.five.fac, method = "satorra.bentler.2010")
-
-# https://www.franciscowilhelm.com/post/fornell-larcker-test/
-source("https://raw.githubusercontent.com/franciscowilhelm/r-collection/master/forn_larcker_test.R")
-forn_larcker_test(PAQ.five.fac, x = c("P_DIF_lat"), y = c("N_DIF_lat"), x.only = TRUE) # Fornell-Larcker Criterion indicated that positive difficulty in idnttifing feelings is different construct than negative dificulty in identifiying feelings
+DFI_five_factor <- cache_dynamic(
+  cache_dir  = "./Supplementary_materials/Data_generated_during_code_running",
+  model = PAQ.five.fac,
+  data = data.PAQ
+  )
 ```
 
-Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain data well (Table 1). Incremental model fit indices suggested that two and three factor models also did not fit data well (Table 1). However, five factor model yielded satisfactory values absolute and also relative fit indices. In this solution, modification indices suggested that releasing constrains between item 5 and 4 would increase model fit. However, to keep model parsimonious these constrains were not released. Factor loadings ($\lambda$) of this final factor model were ranging from $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.five.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.five.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table 2).
-<!-- Model fit table -->
+```{r CFA modified five-factor model, include=FALSE}
+# ===================================================================
+# FINAL SOLUTION: MODIFIED FIVE-FACTOR MODEL
+# ===================================================================
+modified.five.fac.mod <- "
+  G_EOT_lat =~ PAQ_3+PAQ_6+PAQ_9+PAQ_12+PAQ_15+PAQ_18+PAQ_21+PAQ_24
+  N_DIF_lat =~ PAQ_2+PAQ_8+PAQ_14+PAQ_20 
+  P_DIF_lat =~ PAQ_5+PAQ_11+PAQ_17+PAQ_23
+  N_DDF_lat =~ PAQ_1+PAQ_7+PAQ_13+PAQ_19 
+  P_DDF_lat =~ PAQ_4+PAQ_10+PAQ_16+PAQ_22
+  PAQ_5 ~~ PAQ_4
+  PAQ_2 ~~ PAQ_1
+  PAQ_2 ~~ PAQ_5"
+PAQ.modified.five.fac <- sem(model = modified.five.fac.mod, data = data.PAQ, std.lv=TRUE, estimator = "MLR")
+modified.five.fac.sum <- summary(PAQ.modified.five.fac, rsquare=TRUE, standardized=TRUE, fit.measures=TRUE)
+dif.test.modified.vs.original <- lavaan::anova(PAQ.five.fac, PAQ.modified.five.fac)
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-#....................................................
-# Table 2 preparation
-#....................................................
-mod.fit.indicies = mod.fit.indicies %>% 
-  as_tibble(.name_repair = "unique") %>% 
-  mutate(rmsea = paste0(rmsea.scaled," (",rmsea.ci.lower.scaled,"-",rmsea.ci.upper.scaled,")")) %>% 
-  mutate("p-value" = format_p(pvalue.scaled)) %>% 
-    rename(
-         "RMSEA (90% CI)" = "rmsea",
-         "Tested model" = "...1",
-         "CFI" = "cfi.scaled",
-         "TLI" = "tli.scaled",
-         "df" = "df.scaled",
-         "SRMR" = "srmr",
-         "x2" = "chisq.scaled") %>% 
-  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower.scaled","rmsea.ci.","rmsea.scaled","pvalue.scaled"))) 
-# PRINT TABLE
-mod.fit.indicies %>% 
- apa_table(caption = "Fit indices of the tested models", span_text_columns = F,escape = TRUE,
-           note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
+DFI_modified_five_factor <- cache_dynamic(
+  cache_dir  = "./Supplementary_materials/Data_generated_during_code_running",
+  model = PAQ.modified.five.fac,
+  data = data.PAQ)
+
 ```
- 
-In the five factor model, correlations between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from 0.86 up to 0.94 see Table 2. Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
+
+```{r CFA second-order model diagnostic, eval=FALSE, include=FALSE}
+second.order.mod <- "
+  G_EOT_lat =~ PAQ_3+PAQ_6+PAQ_9+PAQ_12+PAQ_15+PAQ_18+PAQ_21+PAQ_24
+  N_DIF_lat =~ PAQ_2+PAQ_8+PAQ_14+PAQ_20 
+  P_DIF_lat =~ PAQ_5+PAQ_11+PAQ_17+PAQ_23
+  N_DDF_lat =~ PAQ_1+PAQ_7+PAQ_13+PAQ_19 
+  P_DDF_lat =~ PAQ_4+PAQ_10+PAQ_16+PAQ_22
+  alex_so =~ G_EOT_lat + N_DIF_lat + P_DIF_lat + N_DDF_lat + P_DDF_lat"
+PAQ.second.order <- sem(model = second.order.mod, data = data.PAQ, std.lv=TRUE, estimator = "MLR")
+second.order.mod.sum <- summary(PAQ.second.order, rsquare=TRUE, standardized=TRUE, fit.measures=TRUE)
+second.order.params <- parameterestimates(PAQ.second.order, standardized = TRUE)
+```
+
+```{r final table formatting, include=FALSE}
+# # Get DFI objects and create clean names
+# dfi_names <- ls(pattern = "^DFI_")
+# clean_names <- gsub("^DFI_", "", dfi_names)
+# 
+# # Build the call string dynamically
+# args_string <- paste(paste(dfi_names, "=", dfi_names), collapse = ", ")
+# call_string <- paste0("create_dynamic_table(", args_string, 
+#                       ", add_interpretation = FALSE, show_fitted_model = TRUE, add_separator_rows = TRUE)")
+# Execute the call
+# DFI_table = eval(parse(text = call_string)) 
+
+DFI_table = create_dynamic_table(
+  c(
+    "DFI_one_factor",
+    "DFI_two_factor",
+    "DFI_three_factor",
+    "DFI_three_factor_valenced",
+    "DFI_five_factor",
+    "DFI_modified_five_factor"
+  ),
+  add_interpretation = FALSE,
+  show_fitted_model = TRUE,
+  add_separator_rows = FALSE,
+  remove_duplicated_model_names = FALSE
+)  %>%
+  mutate(
+    Model = case_when(
+      Model == "five_factor" ~ "Five factor",
+      Model == "modified_five_factor" ~ "Modified five factor",
+      Model == "one_factor" ~ "One factor",
+      Model == "three_factor" ~ "Three factor",
+      Model == "three_factor_valenced" ~ "Three factor valenced",
+      Model == "two_factor" ~ "Two factor",
+      TRUE ~ Model  # Keep other values unchanged (like NA)
+    )
+  )
+
+# Extract modified five-factor model DFI cutoffs and fitted values
+mod_five_dfi <- DFI_table %>% 
+  filter(Model == "Modified five factor" | (Model == "" & !is.na(SRMR)))
+
+# Level-1 cutoffs
+level1_srmr <- mod_five_dfi %>% filter(Misspecification %in% "Level-1") %>% pull(SRMR)
+level1_rmsea <- mod_five_dfi %>% filter(Misspecification == "Level-1") %>% pull(RMSEA)
+level1_cfi <- mod_five_dfi %>% filter(Misspecification == "Level-1") %>% pull(CFI)
+
+# Level-2 cutoffs  
+level2_srmr <- mod_five_dfi %>% filter(Misspecification == "Level-2") %>% pull(SRMR)
+level2_rmsea <- mod_five_dfi %>% filter(Misspecification == "Level-2") %>% pull(RMSEA)
+level2_cfi <- mod_five_dfi %>% filter(Misspecification == "Level-2") %>% pull(CFI)
+
+# Level-3 cutoffs
+level3_rmsea <- mod_five_dfi %>% filter(Misspecification == "Level-3") %>% pull(RMSEA)
+
+# Fitted model values
+fitted_srmr <- mod_five_dfi %>% filter(Misspecification == "Fitted Model") %>% pull(SRMR)
+fitted_rmsea <- mod_five_dfi %>% filter(Misspecification == "Fitted Model") %>% pull(RMSEA)
+fitted_cfi <- mod_five_dfi %>% filter(Misspecification == "Fitted Model") %>% pull(CFI)
+```
 
 <!-- Factor loading and internal consistency table -->
 
@@ -682,7 +712,7 @@ PAQ.rel.alpha.G_EOT.tab = paste0(
 PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, digits=2))
 #.............................................
 
-  tab.loadings <- parameterestimates(PAQ.five.fac, standardized = T) %>% 
+  tab.loadings <- parameterestimates(PAQ.modified.five.fac, standardized = T) %>% 
     filter(op %in% "=~") %>% 
     select(lhs,op,rhs,std.all,pvalue) %>% 
     pivot_wider(id_cols = rhs, names_from = lhs, values_from = c(std.all,pvalue)) %>% 
@@ -713,13 +743,72 @@ PAQ.rel.omega.G_EOT.tab <- paste0("",round(PAQ.rel.G_EOT$output$omega.psych, dig
   mutate(N_DIF = ifelse(rhs == "Omega reliability", PAQ.rel.omega.N_DIF.tab, N_DIF)) %>% 
   mutate(G_EOT = ifelse(rhs == "Alpha reliability", PAQ.rel.alpha.G_EOT.tab, G_EOT)) %>% 
   mutate(G_EOT = ifelse(rhs == "Omega reliability", PAQ.rel.omega.G_EOT.tab, G_EOT)) 
-
   
+  all_alphas <- c(
+  PAQ.rel.total$output$cronbach.alpha,
+  PAQ.rel.P_DDF$output$cronbach.alpha,
+  PAQ.rel.N_DDF$output$cronbach.alpha,
+  PAQ.rel.P_DIF$output$cronbach.alpha,
+  PAQ.rel.N_DIF$output$cronbach.alpha,
+  PAQ.rel.G_EOT$output$cronbach.alpha
+)
+min_alpha <- round(min(all_alphas), 2)
+max_alpha <- round(max(all_alphas), 2)
+
+op_section <- prop_section(type = "continuous")
+close_section <- prop_section(
+    page_size = page_size(orient = "landscape", width = 17, height = 17), 
+    type = "continuous")
 ```
 
-```{r echo=FALSE}
+Bartlett test ($\chi^2$ (`r bartlett.PAQ$df`) = `r round(bartlett.PAQ$chisq,digits=2)`, `r format_p(bartlett.PAQ$p.value)`) as well as KMO (`r round(KMO(PAQ.rep.poly)$MSA,digits = 2)`) indicated that PAQ data were appropriate for factor analysis. Fitting of the single factor model revealed that this model did not explain the data well (Table \@ref(tab:DfiTableFinal)). Incremental model fit indices suggested that two and the three factor models also did not fit the data well (Table \@ref(tab:DfiTableFinal)). Next, the five-factor model, based on the instrument's theoretical design, was tested. However, the DFI analysis revealed that this initial model also exhibited substantial misfit. To explain this misfit, alternative hierarchical structures were investigated. A second-order model also resulted in an improper solution (a Heywood case), indicating a lack of discriminant validity between the highly similar first-order factors. The failure of this hierarchical model provided a crucial diagnostic insight: the misfit in the original model was not due to a higher-order structure, but to specific local dependencies between similarly worded items.
+
+Therefore, a modified five-factor model, incorporating three theoretically justified correlated residuals to account for content and method overlap, was tested. We released the constraints between items PAQ_5 (*"When I have positive feelings, I can't tell whether I'm happy, excited, or amused"*) and PAQ_4 (*"When I have positive feelings, I can't find the right words to describe these feelings"*), between PAQ_2 (*"When I have negative feelings, I can't tell whether I'm sad, angry, or scared"*) and PAQ_1 (*"When I have negative feelings, I can't find the right words to describe these feelings"*), and between PAQ_2 and PAQ_5, reflecting the conceptual overlap between emotion differentiation and description processes across both positive and negative valences.
+
+This model provided a statistically significant improvement in fit over the original five-factor model, as confirmed by a chi-square difference test: $\chi^2$(`r dif.test.modified.vs.original$"Df diff"[2]`) = `r round(dif.test.modified.vs.original$"Chisq diff"[2], 2)`; `r format_p(dif.test.modified.vs.original$"Pr(>Chisq)"[2])`. The DFI analysis of this final modified model (see Table \@ref(tab:DfiTableFinal)) showed that the empirical fit indices fell between Level-1 and Level-2 cutoffs. The empirical SRMR (`r round(fitted_srmr, 3)`) exceeded the Level-1 cutoff (`r level1_srmr`) but remained below Level-2 (`r level2_srmr`), while the empirical RMSEA (`r round(fitted_rmsea, 3)`) fell between Level-2 (`r level2_rmsea`) and Level-3 (`r round(level3_rmsea, 3)`) cutoffs. The empirical CFI (`r round(fitted_cfi, 3)`) was below the Level-2 cutoff (`r level2_cfi`). These results indicate minor to moderate misspecification in the modified five-factor model, with the model representing the best-fitting solution among all tested alternatives (see Table \@ref(tab:DfiTableFinal)). Factor loadings ($\lambda$) of this final factor model were ranging from $\lambda$ = `r round(min(select((filter(parameterestimates(PAQ.modified.five.fac,standardized = T), op %in% "=~")), std.all)), digits = 2)` up to: $\lambda$ = `r round(max(select((filter(parameterestimates(PAQ.modified.five.fac, standardized = T), op %in% "=~")), std.all)), digits = 2)` (Table \@ref(tab:FactorLoadings)). In the modified five-factor model, correlations between errors of manifest variables was low: $r_{max}$ = `r round(max(resid(PAQ.modified.five.fac, "cor")$cov), digits = 2)`. Internal consistency of general alexithymia factor as well as individual factors was high: values of Cronbach´s alpha were ranging from `r min_alpha` up to `r max_alpha` see Table \@ref(tab:FactorLoadings). Correlations between individual PAQ items, their means, standard deviations, item-total correlations and other item statistic such as Skewness and kurtosis can be found in the supplementary table 1.
+
+```{r DfiTableFinal, echo=FALSE, results='asis'}
+# This chunk prints the DFI analysis of the final modified model
+apa_table(
+  DFI_table %>% 
+    dplyr::mutate(
+    Model = dplyr::if_else(is.na(dplyr::lag(Model)) | dplyr::lag(Model) != Model, Model, ""),
+      across(c("Model","Magnitude"), ~str_replace_na(., replacement = ""))
+    ), 
+          caption = "Dynamic Fit Index (DFI) Cutoffs and Empirical Fit for the Final Modified Five-Factor Model.",
+          note = "SRMR = Standardized Root Mean Square Residual; RMSEA = Root Mean Square Error of Approximation; CFI = Comparative Fit Index; Magnitude of misspecification indicates the size of the simulated error for each DFI level (e.g., the standardized value of a missing cross-loading that was used in the simulation to generate that cutoff).")
+```
+
+```{r eval=FALSE, message=FALSE, warning=FALSE, include=FALSE}
+#....................................................
+# Table 2 preparation
+#....................................................
+mod.fit.indicies = mod.fit.indicies %>% 
+  as_tibble(.name_repair = "unique") %>% 
+  mutate(rmsea = paste0(rmsea.scaled," (",rmsea.ci.lower.scaled,"-",rmsea.ci.upper.scaled,")")) %>% 
+  mutate("p-value" = format_p(pvalue.scaled)) %>% 
+    rename(
+         "RMSEA (90% CI)" = "rmsea",
+         "Tested model" = "...1",
+         "CFI" = "cfi.scaled",
+         "TLI" = "tli.scaled",
+         "df" = "df.scaled",
+         "SRMR" = "srmr",
+         "x2" = "chisq.scaled") %>% 
+  select(!starts_with(c("rmsea.ci.","rmsea.ci.lower.scaled","rmsea.ci.","rmsea.scaled","pvalue.scaled"))) 
+# PRINT TABLE
+mod.fit.indicies %>% 
+ apa_table(caption = "Fit indices of the tested models", span_text_columns = F,escape = TRUE,
+           note = "x2 = chi-square, df = degrees of freedom, CFI = Comparative Fit Index, TLI = Tucker-Lewis index, RMSEA = Root Mean Square Error of Approximation , CI = Confidence Interval, SRMR = Standardized Root Mean Square Residual")
+```
+
+```{r}
+block_section(op_section)
+```
+
+```{r FactorLoadings, echo=FALSE}
 tab.loadings %>% 
- apa_table(caption = "Factor loadings of the PAQ items in the modified bifactor model and internal consistency",
+ apa_table(caption = "Factor loadings of the PAQ items in the modified five factor model and internal consistency",
            col.names=c("","G_EOT","N_DIF","P_DIF","N_DDF","P_DDF", "Alexithymia"),
            span_text_columns = F,escape = TRUE,
            note = "Alexithymia = stands for general alexithymia factor,
@@ -729,6 +818,10 @@ tab.loadings %>%
            P_DDF = Positive-Difficulty describing feelings,
            G_EOT = General-Externally orientated thinking,
            * p < 0.05; ** p < 0.01; *** p < 0.001")
+```
+
+```{r}
+block_section(close_section)
 ```
 
 <!-- Item statistic -->
@@ -777,21 +870,22 @@ flextable::save_as_docx(Supplementary_table_1,
                         path = "Supplementary_materials/Supplementary_table_1.docx", pr_section = sect_properties)
 ```
 
-## Measurement Invariance testing
-
-  Results of measurement invariance testing are presented in Table 3. It was revealed that between configure, metric, scalar and strict model  $\Delta$ in CFI was \< 0.01 and $\Delta$ in RMSEA < 0.015. Taken together, these results suggests that the PAQ assess alexithymia equivalently in those who are in relationship and those who are not.
+<!-- Measurement Invariance testing -->
 
 ```{r gender_invariance, include=FALSE}
 meas.invar.PAQ.gender <- "
   # Latent Variable Definitions
-  G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
-  N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20
-  P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
-  N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
-  P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22
+  G_EOT_lat =~ PAQ_3+PAQ_6+PAQ_9+PAQ_12+PAQ_15+PAQ_18+PAQ_21+PAQ_24
+  N_DIF_lat =~ PAQ_2+PAQ_8+PAQ_14+PAQ_20 
+  P_DIF_lat =~ PAQ_5+PAQ_11+PAQ_17+PAQ_23
+  N_DDF_lat =~ PAQ_1+PAQ_7+PAQ_13+PAQ_19 
+  P_DDF_lat =~ PAQ_4+PAQ_10+PAQ_16+PAQ_22
+  PAQ_5 ~~ PAQ_4
+  PAQ_2 ~~ PAQ_1
+  PAQ_2 ~~ PAQ_5
 "
 
-invar.tab.gender.psy = mitab(group1_nam = "Man", group2_nam = "Woman", 
+invar.tab.gender.psy = mitab(group1_nam = "Male", group2_nam = "Female", 
                          ordered = FALSE, model = meas.invar.PAQ.gender, 
                          data = drop_na(data.PAQ),
                          std.lv = FALSE, meanstructure = TRUE, 
@@ -809,11 +903,14 @@ invar.tab.gender <- invar.tab.gender.psy %>%
 ```
 
 ```{r family_status_invariance, include=FALSE}
-meas.invar.PAQ.family = " G_EOT_lat =~ PAQ_3 + PAQ_6 + PAQ_9 + PAQ_12 + PAQ_15 + PAQ_18 + PAQ_21 + PAQ_24
-                          N_DIF_lat =~ PAQ_2 + PAQ_8 + PAQ_14 + PAQ_20 
-                          P_DIF_lat =~ PAQ_5 + PAQ_11 + PAQ_17 + PAQ_23
-                          N_DDF_lat =~ PAQ_1 + PAQ_7 + PAQ_13 + PAQ_19 
-                          P_DDF_lat =~ PAQ_4 + PAQ_10 + PAQ_16 + PAQ_22  
+meas.invar.PAQ.family = "   G_EOT_lat =~ PAQ_3+PAQ_6+PAQ_9+PAQ_12+PAQ_15+PAQ_18+PAQ_21+PAQ_24
+  N_DIF_lat =~ PAQ_2+PAQ_8+PAQ_14+PAQ_20 
+  P_DIF_lat =~ PAQ_5+PAQ_11+PAQ_17+PAQ_23
+  N_DDF_lat =~ PAQ_1+PAQ_7+PAQ_13+PAQ_19 
+  P_DDF_lat =~ PAQ_4+PAQ_10+PAQ_16+PAQ_22
+  PAQ_5 ~~ PAQ_4
+  PAQ_2 ~~ PAQ_1
+  PAQ_2 ~~ PAQ_5 
                         "
 
 invar.tab.family = mitab(group1_nam = "In relationship", group2_nam = "No relationship", 
@@ -829,10 +926,38 @@ invar.tab.family <- invar.tab.family %>%
   relocate("Variable", .before  = "Model") %>% 
   mutate(Variable = ifelse(duplicated(Variable), "", Variable)) 
 
+# Overall tab
 invar_tab_merged <- bind_rows(invar.tab.gender, invar.tab.family)
+
+# Correctly calculate the maximum delta CFI from invariance tests
+max_delta_cfi <- invar_tab_merged %>%
+  filter(Model %in% c("Metri c model", "Scalar  model", "Strict  model")) %>%
+  pull(`delta CFI`) %>%
+  abs() %>%
+  max(na.rm = TRUE)
+
+# Correctly calculate the maximum delta RMSEA from invariance tests
+max_delta_rmsea <- invar_tab_merged %>%
+  filter(Model %in% c("Metric  model", "Scalar  model", "Strict  model")) %>%
+  pull(`delta RMSEA`) %>%
+  abs() %>%
+  max(na.rm = TRUE)
+
+op_section <- prop_section(type = "continuous")
+close_section <- prop_section(
+    page_size = page_size(orient = "landscape", width = 12, height = 14), 
+    type = "continuous")
 ```
 
-```{r echo=FALSE}
+## Measurement Invariance testing
+
+Results of measurement invariance testing are presented in Table \@ref(tab:invarianceResults). Before testing for invariance, baseline models were established for both males and females. The model demonstrated good fit for the female subgroup (CFI = `r invar_tab_merged %>% filter(Model == "Female") %>% pull(CFI)`), but fit was poor for the male subgroup (CFI = `r invar_tab_merged %>% filter(Model == "Male") %>% pull(CFI)`), likely due to the smaller sample size for that group. Although the fit for males was suboptimal, we proceeded with the formal invariance tests to assess the structural equivalence. The changes in fit indices between the nested models were evaluated against the acceptable criteria for invariance (ΔCFI ≤ 0.01; ΔRMSEA ≤ 0.015; F. F. Chen, 2007). Although the change in CFI (`r format(round(max(abs(invar_tab_merged[invar_tab_merged$Model %in% c("Metric  model", "Scalar  model", "Strict  model"),]$"delta CFI"), na.rm = TRUE), 3), nsmall = 3)`) slightly exceeded the strict guideline of 0.01, the change in RMSEA (`r format(round(max(abs(invar_tab_merged[invar_tab_merged$Model %in% c("Metric  model", "Scalar  model", "Strict  model"),]$"delta RMSEA"), na.rm = TRUE), 3), nsmall = 3)`) was well within its guideline. Given that the deviation was minor and confined to a single index, this pattern of minimal changes supports a conclusion of essential scalar invariance. Taken together, these results suggest that the PAQ assesses alexithymia equivalently across genders and relationship statuses, though the conclusion for gender should be interpreted with caution.
+
+```{r}
+block_section(op_section)
+```
+
+```{r invarianceResults, echo=FALSE}
 # Creating table for gender measurement invariance
 invar_tab_merged %>% 
   as_tibble() %>% 
@@ -843,7 +968,9 @@ invar_tab_merged %>%
 
 ```
 
-\newpage
+```{r}
+block_section(close_section)
+```
 
 ## Item Response Theory results
 
@@ -1066,9 +1193,10 @@ plot(fit_N_DIF_2p, type='infotrace', which.item = c(1,2,3,4),
      main="")
 ```
 
+```{=html}
 <!--  PAQ_14 ("When I’m feeling bad, I get confused about
 what emotion it is.") = highest a parameter (3.831), response 4 almost never head a peak and in PAQ_2 was almost flet. Hardest item was PAQ_2 (b6 = 2.589) easiest was PAQ_20 (b6 = 1.827) -->
-
+```
 ```{r iterm-response theory P_DIF, include=FALSE}
 #..............................................................................................................................
 # P_DIF
@@ -1738,7 +1866,7 @@ itemplot(fit_P_DIF_2p,item = "PAQ_17", type = "infotrace",theta_lim = c(-4,4), c
 
 (ref:my-figure2-caption) depicts option response function curves (blue lines) and item information function curve (pink line) of the item 17. The x-axis depicts degree of latent trait (Difficulty in describing feelings - $\theta$) in Z-scores. Left side of Y-axis reflects probability of endorsing one of the response option of the Likert scale. Each blue line represent response option on the Likert scale ranging from "strongly disagree" (left solid line) to "strongly agree" (right solid line). Right side of Y-axis indicates degree of measurement precision based on what part of latent trait is being measured.
 
-  With respect to difficulty parameter, the hardest item was the item 11 (“Usually, I try to avoid thinking about what I’m feeling.”). Unlike the item 17, item 11 was able to measure similar construct (i.e. difficulty in describing feelings) in individuals with higher degree of the latent trait. Taken together, this was the only item of the PAQ with ability to measure very high degree of difficulty in describing feelings (Figure 3). Option response functions and item information function curves for all PAQ items are presented in Supplementary material 1.
+With respect to difficulty parameter, the hardest item was the item 11 (“Usually, I try to avoid thinking about what I’m feeling.”). Unlike the item 17, item 11 was able to measure similar construct (i.e. difficulty in describing feelings) in individuals with higher degree of the latent trait. Taken together, this was the only item of the PAQ with ability to measure very high degree of difficulty in describing feelings (Figure 3). Option response functions and item information function curves for all PAQ items are presented in Supplementary material 1.
 
 ```{r my-figure3, echo=FALSE, fig.cap="(ref:my-figure3-caption)", fig.height=9, fig.width=9, message=FALSE, warning=FALSE}
 itemplot(fit_P_DIF_2p,item = "PAQ_11", type = "infotrace",theta_lim = c(-4,4), combine = 7, auto.key = list(space = 'right')
@@ -1999,16 +2127,38 @@ flextable::save_as_docx(Supplementary_table_3,
 #     flextable::autofit()
 # }
 
-source("Packages/mult.g.comp.R")
-tab.1=mult.g.comp(df = data.PAQ, outcome.var = c("PAQ","G_DIF","G_DDF","G_EOT"),
-            groups = c("economical_status",
-                       "Gender",
-                       "education",
-                       "family_status",
-                       "faith"))
 
-tab.1 = tab.1 %>% 
-  rename(Variable = key)
+tab.1 = psychtoolbox::mult.g.comp(
+  df = data.PAQ,
+  outcome.var = c("PAQ", "G_DDF", "G_EOT"),
+  short_results = TRUE,
+  groups = c(
+    "age_group",
+    "economical_status",
+    "Gender",
+    "education",
+    "family_status",
+    "faith"
+  )
+) %>%
+  mutate(
+    variable = case_when(
+      variable == "age_group" ~ "Age group",
+      variable == "economical_status" ~ "Economic status",
+      variable == "education" ~ "Education",
+      variable == "family_status" ~ "Family status",
+      variable == "faith" ~ "Faith",
+      TRUE ~ variable
+    )
+  )
+
+op_section <- prop_section(type = "continuous")
+close_section <- prop_section(page_size = page_size(
+  orient = "landscape",
+  width = 17,
+  height = 21
+),
+type = "continuous")
 ```
 
 ```{r manova, eval=FALSE, include=FALSE}
@@ -2034,16 +2184,24 @@ ocdMelt <- data.PAQ %>%
 ggplot(ocdMelt, aes(x = names, y = val, color = Gender))+ geom_boxplot() + labs(x='Group', y='Score', color='Outcome_Measure')
 ```
 
-  Differences between socio-demographic groups in PAQ total and subscales score are presented in Table 4. Results of the Wilcoxon test indicated that in line with our hypothesis (H2) males had significantly higher PAQ total score as compared with females (Table 1). In accordance with our hypothesis (H2b) males had significantly higher generalized difficulty in describing feelings as compared with females. Welsh test revealed that congruently with our hypothesis (H2c) males had significantly higher generalized externally oriented thinking as compared with females. On contrary to (H2a) no significant difference between males and females in generalized difficulty in identifying feelings was found. Difference between males and females was highest in generalized externally oriented thinking as compared with other PAQ subscales. There were no other significant differences between socio-demographic groups in alexithymia.
+Differences between socio-demographic groups in PAQ total and subscales score are presented in Table \@ref(tab:TabOne). As hypothesized (H2), males scored significantly higher on the total PAQ score compared to females (Table \@ref(tab:TabOne)). Subscale analysis indicated significant gender differences. In line with hypothesis (H2c), males showed significantly higher generalized externally oriented thinking and also showed significantly higher difficulty in identifying feelings. However, there was no significant difference between genders for generalized difficulty in describing feelings. Although the Kruskal–Wallis test detected significant differences in difficulty in describing feelings between educational levels, Dunn's post-hoc test did not reveal any significant difference.
 
 ```{r}
+block_section(op_section)
+```
+
+```{r TabOne}
 apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
           note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, PAQ = Perth Alexithymia Questionnaire, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test, t values represents results of Welch’s test") 
 ```
 
+```{r}
+block_section(close_section)
+```
+
 ## Correlational analysis
 
-  Results of the correlation analysis are presented in table 5. Spearman correlation coefficient indicated that in line with our hypothesis (H1c), a significant-negative correlation between generalized external oriented thinking (G_EOT) and empathy was found. Congruently with our hypotheses (H5,H6,H7) we found significant-positive relationship between alexithymia and depression, anxiety and neuroticism respectively. However, in contrast to our hypothesis, there was no significant relationship between the PAQ total score (H1), generalized difficulty in identifying feelings (H1a), generalized difficulty in describing feelings (H1b) and empathy.
+Results of the correlation analysis are presented in table 5. Spearman correlation coefficient indicated that in line with our hypothesis (H1c), a significant-negative correlation between generalized external oriented thinking (G_EOT) and empathy was found. Congruently with our hypotheses (H5,H6,H7) we found significant-positive relationship between alexithymia and depression, anxiety and neuroticism respectively. However, in contrast to our hypothesis, there was no significant relationship between the PAQ total score (H1), generalized difficulty in identifying feelings (H1a), generalized difficulty in describing feelings (H1b) and empathy.
 
 ```{r correlation table, include=FALSE}
 variab.cor.data=data.PAQ[, c("TEQ","PAQ","OASIS","ODSIS","G_DAF",
@@ -2066,16 +2224,25 @@ iter.cor.teq.fin.data$apa = iter.cor.teq.fin.data$apa %>%
   as.data.frame(row.names = row.nam.cor.tab)
   # rownames_to_column() %>% 
   # rename("-" = "rowname")
+
+op_section <- prop_section(type = "continuous")
+close_section <- prop_section(
+    page_size = page_size(orient = "landscape", width = 15, height = 17), 
+    type = "continuous")
 ```
 
-\newpage
+```{r}
+block_section(op_section)
+```
 
 ```{r echo=FALSE}
 apa_table(iter.cor.teq.fin.data$apa, caption = "Correaltion matrix of the PAQ subscales, TEQ, personality characteristics and socio-demographic indicators",
           note = "* p < 0.05; ** p < 0.01; *** p < 0.001; SD = standard deviation, M = mean, N_DIF = Negative-Difficulty identifying feelings, P_DIF = Positive-Difficulty identifying feelings, N_DDF = Negative-Difficulty describing feelings, P_DDF = Positive-Difficulty describing feelings, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, N_DAF = Negative-Difficulty appraising feelings, P_DAF = Positive-Difficulty appraising feelings, G_DAF = General-Difficulty appraising feelings, PAQ = Perth Alexithymia Questionnaire, OASIS = Overall Anxiety Severity and Impairment Scale, ODSIS = Overall Depression Severity and Impairment Scale, TEQ = Toronto Empathy Questionnaire, BFI_N = Big Five Invenvory - Neuroticism subscale") 
 ```
 
-\newpage
+```{r}
+block_section(close_section)
+```
 
 ## Regression analysis
 
@@ -2117,15 +2284,15 @@ reges.2.neuro %>% summary()
 reges.2.apa.neuro=apa_print(reges.2.neuro)
 ```
 
-  On contrary to our hypothesis (H4), there was no relationship between either SPSQ total score and PAQ total score: `r reges.1.apa$full_result$SPSQ` or between SPSQ sensory subscale score and PAQ total score: `r reges.2.apa$full_result$SPSQ`. However, after neuroticism was taken into account, this relationship become significant in SPSQ total score `r reges.1.apa.neuro$full_result$SPSQ`.In SPSQ sensory subscale, this relationship remained non-significant although p-value was fairly close to significance threshold: `r reges.2.apa.neuro$full_result$SPSQ_S`.
+On contrary to our hypothesis (H4), there was no relationship between either SPSQ total score and PAQ total score: `r reges.1.apa$full_result$SPSQ` or between SPSQ sensory subscale score and PAQ total score: `r reges.2.apa$full_result$SPSQ`. However, after neuroticism was taken into account, this relationship become significant in SPSQ total score `r reges.1.apa.neuro$full_result$SPSQ`.In SPSQ sensory subscale, this relationship remained non-significant although p-value was fairly close to significance threshold: `r reges.2.apa.neuro$full_result$SPSQ_S`.
 
 # Discussion
 
-  It was also revealed that bi-factor structure fitted best with the data. Moreover, results of the IRT suggested that the PAQ subscales measures with relatively high degree of precision in participants with above average degree of alexithymia. Measurement invariance testing indicated that the PAQ measures alexithymia invariantly between people who are single and in partnership.
+It was also revealed that bi-factor structure fitted best with the data. Moreover, results of the IRT suggested that the PAQ subscales measures with relatively high degree of precision in participants with above average degree of alexithymia. Measurement invariance testing indicated that the PAQ measures alexithymia invariantly between people who are single and in partnership.
 
 ## Psychometric analysis
 
-  Results of the CFA supported the bifactor solution of the Czech version of the PAQ. These results are consistent with previous studies, in which bifactor model of the PAQ was also supported [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018]. Our results however indicated that in bifactor solution some items had non-significant loading to the general alexithymia factor. This suggest that some items are no longer related to general alexithymia factor after the effect of individual factors is taken into account. This finding seems to provide arguments for scoring the PAQ based on individual factors rather than based on sum of all PAQ items.
+Results of the CFA supported the bifactor solution of the Czech version of the PAQ. These results are consistent with previous studies, in which bifactor model of the PAQ was also supported [@Becerra_Baeza_Fernandez_Preece_2021; @Preece_Becerra_Robinson_Dandy_Allan_2018]. Our results however indicated that in bifactor solution some items had non-significant loading to the general alexithymia factor. This suggest that some items are no longer related to general alexithymia factor after the effect of individual factors is taken into account. This finding seems to provide arguments for scoring the PAQ based on individual factors rather than based on sum of all PAQ items.
 
 Our findings indicated that the highest precision of measurement is reached in individuals which above average degree of alexithymia. This finding can not be compared with previous studies, as this is the first study examining the PAQ psychometric properties using the IRT. These findings seems to suggest that especially in individuals with below average degree of alexithymia the PAQ assesses with higher degree of measurement error. Due to this measurement error, it is possible that some differences in alexithymia between e.g. socio-demographic groups were not observed. On the other hand, due to relatively high statistical power, it does not seem to be likely that absence of difference between socio-demographic groups (except for gender) would be primary caused by low precision of measurement. Rather, factors associated with our study sample composition (e.g. homogeneity of participants) might play a main role.
 

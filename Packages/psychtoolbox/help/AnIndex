@@ -1,9 +1,15 @@
 psychtoolbox-package	psychtoolbox-package
 %>%	pipe
 clin_sig_chang	clin_sig_chang
-dat	dat
+edge_weight_summary	edge_weight_summary
+lasy.lin.reg	lasy.lin.reg
+lasy.log.reg	lasy.log.reg
 mitab	mitab
+mult.g.comp	mult.g.comp
+node_predictability_summary	node_predictability_summary
+paq.validation.study	paq.validation.study
 psychtoolbox	psychtoolbox-package
 RCI	RCI
+small_boot_table	small_boot_table
 two.g.comp	two.g.comp
 word2pdf	word2pdf

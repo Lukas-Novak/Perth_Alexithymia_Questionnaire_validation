@@ -1,7 +1,10 @@
+ASVAB                   Description of ASVAB data
+Attitude                Description of Attitude data
 Bock1997                Description of Bock 1997 data
 DIF                     Differential item functioning statistics
 DRF                     Differential Response Functioning statistics
 DTF                     Differential test functioning statistics
+DeltaMethod             Numerical derivative version of delta method
 DiscreteClass-class     Class "DiscreteClass"
 LSAT6                   Description of LSAT6 data
 LSAT7                   Description of LSAT7 data
@@ -18,7 +21,9 @@ RCI                     Model-based Reliable Change Index
 RMSD_DIF                RMSD effect size statistic to quantify
                         category-level DIF
 SAT12                   Description of SAT12 data
-SIBTEST                 Simultaneous Item Bias Test (SIBTEST)
+SIBTEST                 (Generalized) Simultaneous Item Bias Test
+                        (SIBTEST)
+SLF                     Social Life Feelings Data
 Science                 Description of Science data
 SingleGroupClass-class
                         Class "SingleGroupClass"
@@ -107,6 +112,9 @@ read.mirt               Translate mirt parameters into suitable
 remap.distance          Remap item categories to have integer distances
                         of 1
 residuals-method        Compute model residuals
+reverse.score           Reverse score one or more items from a response
+                        matrix
+secondOrderTest         Second-order test of convergence
 show-method             Show model object
 simdata                 Simulate response patterns
 summary-method          Summary of model object

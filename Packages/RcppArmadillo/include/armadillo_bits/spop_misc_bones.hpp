@@ -64,6 +64,17 @@ class spop_sqrt
 
 
 
+class spop_cbrt
+  : public traits_op_passthru
+  {
+  public:
+  
+  template<typename T1>
+  inline static void apply(SpMat<typename T1::elem_type>& out, const SpOp<T1, spop_cbrt>& in);
+  };
+
+
+
 class spop_abs
   : public traits_op_passthru
   {
@@ -229,17 +240,6 @@ class spop_sign
 
 
 
-class spop_diagvec
-  : public traits_op_col
-  {
-  public:
-  
-  template<typename T1>
-  inline static void apply(SpMat<typename T1::elem_type>& out, const SpOp<T1, spop_diagvec>& in);
-  };
-
-
-
 class spop_flipud
   : public traits_op_passthru
   {
@@ -258,6 +258,17 @@ class spop_fliplr
   
   template<typename T1>
   inline static void apply(SpMat<typename T1::elem_type>& out, const SpOp<T1, spop_fliplr>& in);
+  };
+
+
+
+class spop_replace
+  : public traits_op_passthru
+  {
+  public:
+  
+  template<typename eT, typename T1>
+  inline static void apply(SpMat<eT>& out, const mtSpOp<eT, T1, spop_replace>& in);
   };
 
 

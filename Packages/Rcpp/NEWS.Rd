@@ -3,7 +3,247 @@
 \newcommand{\ghpr}{\href{https://github.com/RcppCore/Rcpp/pull/#1}{##1}}
 \newcommand{\ghit}{\href{https://github.com/RcppCore/Rcpp/issues/#1}{##1}}
 
-\section{Changes in Rcpp hotfix release version 1.0.9 (2022-07-02)}{
+\section{Changes in Rcpp release version 1.1.0 (2025-07-01)}{
+  \itemize{
+    \item Changes in Rcpp API:
+    \itemize{
+      \item C++11 is now the required minimal C++ standard
+      \item The \code{std::string_view} type is now covered by \code{wrap()}
+      (Lev Kandel in \ghpr{1356} as discussed in \ghit{1357})
+      \item A last remaining \code{DATAPTR} use has been converted to
+      \code{DATAPTR_RO} (Dirk in \ghpr{1359})
+      \item Under R 4.5.0 or later, \code{R_ClosureEnv} is used instead of
+      \code{CLOENV} (Dirk in \ghpr{1361} fixing \ghpr{1360})
+      \item Use of \code{lsInternal} switched to \code{lsInternal3} (Dirk in
+      #1362)
+      \item Removed compiler detection macro in a header cleanup setting
+      C++11 as the minunum (Dirk in \ghpr{1364} closing \ghit{1363})
+      \item Variadic templates are now used onconditionally given C++11 (Dirk
+      in \ghpr{1367} closing \ghit{1366})
+      \item Remove \code{RCPP_USING_CXX11} as a \code{#define} as C++11 is
+      now a given (Dirk in \ghpr{1369})
+      \item Additional cleanup for \code{__cplusplus} checks (Iñaki in
+      \ghpr{1371} fixing \ghit{1370})
+      \item Unordered set construction no longer needs a macro for the
+      pre-C++11 case (Iñaki in \ghpr{1372})
+      \item Lambdas are supported in a Rcpp Sugar functions (Iñaki in \ghpr{1373})
+      \item The Date(time)Vector classes now have default ctor (Dirk in
+      \ghpr{1385} closing \ghpr{1384})
+      \item Fixed an issue where Rcpp::Language would duplicate its arguments
+      (Kevin in \ghpr{1388}, fixing \ghit{1386})
+    }
+    \item Changes in Rcpp Attributes:
+    \itemize{
+      \item The C++26 standard now has plugin support (Dirk in \ghpr{1381}
+      closing \ghit{1380})
+    }
+    \item Changes in Rcpp Documentation:
+    \itemize{
+      \item Several typos were correct in the NEWS file (Ben Bolker in
+      \ghpr{1354})
+      \item The Rcpp Libraries vignette mentions \code{PACKAGE_types.h} to
+      declare types used in \code{RcppExports.cpp} (Dirk in \ghpr{1355})
+      \item The vignettes bibliography file was updated to current package
+      versions, and now uses doi references (Dirk in \ghpr{1389})
+    }
+    \item Changes in Rcpp Deployment:
+    \itemize{
+      \item \code{Rcpp.package.skeleton()} creates \sQuote{URL} and
+      \sQuote{BugReports} if given a GitHub username (Dirk in \ghpr{1358})
+      \item R 4.4.* has been added to the CI matrix (Dirk in \ghpr{1376})
+      \item Tests involving NA propagation are skipped under linux-arm64 as
+      they are under macos-arm (Dirk in \ghpr{1379} closing \ghit{1378})
+    }
+  }
+}
+
+\section{Changes in Rcpp release version 1.0.14 (2025-01-11)}{
+  \itemize{
+    \item Changes in Rcpp API:
+    \itemize{
+      \item Support for user-defined databases has been removed (Kevin in
+      \ghpr{1314} fixing \ghit{1313})
+      \item The \code{SET_TYPEOF} function and macro is no longer used (Kevin
+      in \ghpr{1315} fixing \ghit{1312})
+      \item An erroneous cast to \code{int} affecting large return object
+      has been removed (Dirk in \ghpr{1335} fixing \ghpr{1334})
+      \item Compilation on DragonFlyBSD is now supported (Gábor Csárdi in
+      \ghpr{1338})
+      \item Use read-only \code{VECTOR_PTR} and \code{STRING_PTR} only
+      with R 4.5.0 or later (Kevin in \ghpr{1342} fixing \ghit{1341})
+    }
+    \item Changes in Rcpp Attributes:
+    \itemize{
+      \item The \code{sourceCpp()} function can now handle input files with
+      read-only modes (Simon Guest in \ghpr{1346} fixing \ghit{1345})
+    }
+    \item Changes in Rcpp Deployment:
+    \itemize{
+      \item One unit tests for arm64 macOS has been adjusted; a macOS
+      continuous integration runner was added (Dirk in \ghpr{1324})
+      \item Authors@R is now used in DESCRIPTION as mandated by CRAN, the
+      \code{Rcpp.package.skeleton()} function also creates it (Dirk in
+      \ghpr{1325} and \ghpr{1327})
+      \item A single datetime format test has been adjusted to match a change
+      in R-devel (Dirk in \ghpr{1348} fixing \ghit{1347})
+    }
+    \item Changes in Rcpp Documentation:
+    \itemize{
+      \item The Rcpp Modules vignette was extended slightly following
+      \ghit{1322} (Dirk)
+      \item Pdf vignettes have been regenerated under Ghostscript 10.03.1 to
+      avoid a false positive by a Windows virus scanner (Iñaki in
+      \ghpr{1331})
+      \item A (large) number of (old) typos have been corrected in the
+      vignettes (Marco Colombo in \ghpr{1344})
+    }
+  }
+}
+
+\section{Changes in Rcpp 'hot-fix' release version 1.0.13-1 (2024-11-01)}{
+  \itemize{
+    \item Changes in Rcpp API:
+    \itemize{
+      \item Use read-only \code{VECTOR_PTR} and \code{STRING_PTR} only with
+      with R 4.5.0 or later (Kevin in \ghpr{1342} fixing \ghit{1341})
+    }
+    \item Changes in Rcpp Deployment:
+    \itemize{
+      \item Authors@R is now used in DESCRIPTION as mandated by CRAN
+    }
+  }
+}
+
+\section{Changes in Rcpp release version 1.0.13 (2024-07-11)}{
+  \itemize{
+    \item Changes in Rcpp API:
+    \itemize{
+      \item Set R_NO_REMAP if not already defined (Dirk in \ghpr{1296})
+      \item Add variadic templates to be used instead of generated code
+      (Andrew Johnson in \ghpr{1303})
+      \item Count variables were switches to \code{size_t} to avoid warnings
+      about conversion-narrowing (Dirk in \ghpr{1307})
+      \item Rcpp now avoids the usage of the (non-API) DATAPTR function when
+      accessing the contents of Rcpp Vector objects where possible. (Kevin in
+      \ghpr{1310})
+      \item Rcpp now emits an R warning on out-of-bounds Vector accesses. This
+      may become an error in a future Rcpp release. (Kevin in \ghpr{1310})
+      \item Switch \code{VECTOR_PTR} and \code{STRING_PTR} to new API-compliant
+      \code{RO} variants (Kevin in \ghpr{1317} fixing \ghit{1316})
+    }
+    \item Changes in Rcpp Deployment:
+    \itemize{
+      \item Small updates to the CI test containers have been made (\ghpr{1304})
+    }
+  }
+}
+
+\section{Changes in Rcpp release version 1.0.12 (2024-01-08)}{
+  \itemize{
+    \item Changes in Rcpp API:
+    \itemize{
+      \item Missing header includes as spotted by some recent tools were
+      added in two places (Michael Chirico in \ghpr{1272} closing
+      \ghit{1271}).
+      \item Casts to avoid integer overflow in matrix row/col selections
+      have been added (Aaron Lun \ghpr{1281}).
+      \item Three print format correction uncovered by R-devel were
+      applied with thanks to Tomas Kalibera (Dirk in \ghpr{1285}).
+      \item Correct a print format correction in the RcppExports glue code
+      (Dirk in \ghpr{1288} fixing \ghit{1287}).
+      \item The upcoming \code{OBJSXP} addition to R 4.4.0 is supported in
+      the \code{type2name} mapper (Dirk and Iñaki in \ghpr{1293}).
+    }
+    \item Changes in Rcpp Attributes:
+    \itemize{
+      \item Generated interface code from base R that fails under LTO is now
+      corrected (Iñaki in \ghpr{1274} fixing a StackOverflow issue).
+    }
+    \item Changes in Rcpp Documentation:
+    \itemize{
+      \item The caption for third figure in the introductory vignette has
+      been corrected (Dirk in \ghpr{1277} fixing \ghit{1276}).
+      \item A small formatting issue was correct in an Rd file as
+      noticed by R-devel (Dirk in \ghpr{1282}).
+      \item The Rcpp FAQ vignette has been updated (Dirk in \ghpr{1284}).
+      \item The \code{Rcpp.bib} file has been refreshed to current package
+      versions.
+    }
+    \item Changes in Rcpp Deployment:
+    \itemize{
+      \item The RcppExports file for an included test package has been
+      updated (Dirk in \ghpr{1289}).
+    }
+  }
+}
+
+\section{Changes in Rcpp release version 1.0.11 (2023-07-03)}{
+  \itemize{
+    \item Changes in Rcpp API:
+    \itemize{
+      \item \code{Rcpp:::CxxFlags()} now quotes only non-standard include path
+      on linux (Lukasz in \ghpr{1243} closing \ghit{1242}).
+      \item Two unit tests no longer accidentally bark on stdout (Dirk and
+      Iñaki in \ghpr{1245}).
+      \item Compilation under C++20 using \pkg{clang++} and its standard
+      library is enabled (Dirk in \ghpr{1248} closing \ghit{1244}).
+      \item Use backticks in a generated \code{.Call()} statement in
+      \code{RcppExports.R} (Dirk \ghpr{1256} closing \ghit{1255}).
+      \item Switch to \code{system2()} to capture standard error messages in
+      error cases (Iñaki in \ghpr{1259} and \ghpr{1261} fixing \ghit{1257}).
+    }
+    \item Changes in Rcpp Documentation:
+    \itemize{
+      \item The CITATION file format has been updated (Dirk in \ghpr{1250}
+      fixing \ghit{1249}).
+    }
+    \item Changes in Rcpp Deployment:
+    \itemize{
+      \item A test for \code{qnorm} now uses the more accurate value from R
+      4.3.0 (Dirk in \ghpr{1252} and \ghpr{1260} fixing \ghit{1251}).
+      \item Skip tests with path issues on Windows (Iñaki in \ghpr{1258}).
+      \item Container deployment in continuous integrations was
+      improved. (Iñaki and Dirk in \ghpr{1264}, Dirk in \ghpr{1269}).
+      \item Several files receives minor edits to please \code{R CMD check}
+      from r-devel (Dirk in \ghpr{1267}).
+    }
+  }
+}
+
+\section{Changes in Rcpp release version 1.0.10 (2023-01-12)}{
+  \itemize{
+    \item Changes in Rcpp API:
+    \itemize{
+      \item Unwind protection is enabled by default (Iñaki in \ghpr{1225}).
+      It can be disabled by defining \code{RCPP_NO_UNWIND_PROTECT} before
+      including \code{Rcpp.h}. \code{RCPP_USE_UNWIND_PROTECT} is not checked
+      anymore and has no effect. The associated plugin \code{unwindProtect}
+      is therefore deprecated and will be removed in a future release.
+      \item The 'finalize' method for Rcpp Modules is now eagerly materialized,
+      fixing an issue where errors can occur when Module finalizers are run
+      (Kevin in \ghpr{1231} closing \ghit{1230}).
+      \item Zero-row \code{data.frame} objects can receive \code{push_back}
+      or \code{push_front} (Dirk in \ghpr{1233} fixing \ghit{1232}).
+      \item One remaining \code{sprintf} has been replaced by
+      \code{snprintf} (Dirk and Kevin in \ghpr{1236} and \ghpr{1237}).
+      \item Several conversion warnings found by \code{clang++} have been
+      addressed (Dirk in \ghpr{1240} and \ghpr{1241}).
+    }
+    \item Changes in Rcpp Attributes:
+    \itemize{
+      \item The C++20, C++2b (experimental) and C++23 standards now have
+      plugin support like the other C++ standards (Dirk in \ghpr{1228}).
+      \item The source path for attributes received one more protection
+      from spaces (Dirk in \ghpr{1235} addressing \ghit{1234}).
+    }
+    \item Changes in Rcpp Deployment:
+    \itemize{
+      \item Several GitHub Actions have been updated.
+    }
+  }
+}
+
+\section{Changes in Rcpp release version 1.0.9 (2022-07-02)}{
   \itemize{
     \item Changes in Rcpp API:
     \itemize{
@@ -1690,8 +1930,7 @@
     }
     \item Changes in Rcpp sugar:
     \itemize{
-      \item New function \code{na_omit} based on the StackOverflow thread
-      \url{http://stackoverflow.com/questions/15953768/}
+      \item New function \code{na_omit} based on a StackOverflow thread
       \item New function \code{is_finite} and \code{is_infinite} that
       reproduces the behavior of R's \code{is.finite} and
       \code{is.infinite} functions

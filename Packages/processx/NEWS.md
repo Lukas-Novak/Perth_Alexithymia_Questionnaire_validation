@@ -1,3 +1,46 @@
+# processx 3.8.6
+
+* `processx::process` objects are cloneable again, temporarily,
+  to avoid warning-like messages from R6 2.6.0 and later.
+
+* processx now does not change the state of the RNG (#390).
+
+# processx 3.8.5
+
+* No changes.
+
+# processx 3.8.4
+
+* No changes.
+
+# processx 3.8.3
+
+* `*printf()` format strings are now safer (#379).
+
+# processx 3.8.2
+
+* The client library, used by callr, now ignores `SIGPIPE` when writing
+  to a file descriptor, on unix. This avoid possible freezes when a
+  `callr::r_session` subprocess is trying to report its result after the
+  main process was terminated. In particular, this happened with parallel
+  testthat: https://github.com/r-lib/testthat/issues/1819
+
+# processx 3.8.1
+
+* On Unixes, R processes created by callr now feature a `SIGTERM`
+  cleanup handler that cleans up the temporary directory before
+  shutting down. To enable it, set the `PROCESSX_R_SIGTERM_CLEANUP`
+  envvar to a non-empty value.
+
+# processx 3.8.0
+
+* processx error stacks are better now. They have ANSI hyperlinks for
+  function calls to their manual pages, and they also print operators
+  better.
+
+* processx now does not mark standard streams as close-on-exec on Unix,
+  as this causes problems when calling `system()` from an R subprocess
+  (https://github.com/r-lib/callr/issues/236).
 
 # processx 3.7.0
 
