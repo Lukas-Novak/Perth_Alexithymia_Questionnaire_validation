@@ -2,63 +2,33 @@ FROM rocker/tidyverse:4.2.1
 
 MAINTAINER Lukas Novak <lukasjirinovak@gmail.com>
 
-# before step (in gitlab)
-# - update, and set for maximum cpu use
-# - make a renv folder and install renv
-RUN apt-get update
-#COPY . /
+# Install system dependencies
+# cmake is required for nloptr (dependency of many stats packages)
+RUN apt-get update && apt-get install -y \
+    cmake \
+    git \
+    && rm -rf /var/lib/apt/lists/*
 
-# this works as it should be, except files are no visible in Rstudio server
-#....................
+# Install R packages
+# 1. Downgrade MatrixModels to 0.5-1 to avoid R 4.4.0 requirement
+RUN R -e "install.packages('remotes')" \
+    && R -e "remotes::install_version('MatrixModels', version = '0.5-1', repos = 'http://cran.us.r-project.org')"
+
+# 2. Install CRAN packages
+# We install all packages listed in the Rmd setup chunk + dependencies we found missing (MissMech, mokken, Bayesrel)
+# We also explicitly install dplyr and officer to ensure we have recent versions
+RUN R -e "install.packages(c( \
+    'psych', 'janitor', 'Routliers', 'car', 'ufs', 'GPArotation', 'gt', \
+    'markdown', 'broom', 'rstatix', 'insight', 'flextable', 'mirt', \
+    'latticeExtra', 'lavaan', 'corx', 'officer', 'equaltestMI', 'semTools', \
+    'officedown', 'MissMech', 'mokken', 'Bayesrel', 'papaja', 'dplyr', 'stargazer', 'texreg' \
+    ), repos = 'http://cran.us.r-project.org')"
+
+# 3. Install GitHub packages
+RUN R -e "remotes::install_github('melissagwolf/dynamic')" \
+    && R -e "remotes::install_github('Lukas-Novak/psychtoolbox')"
+
+# Copy project files
 COPY . /home/rstudio
-#COPY . /Home/
-#....................
-
-#WORKDIR /home/rstudio
-
-RUN apt-get install -y git
-
-#.....Download repo inside image if needed
-# RUN apt-get install -y git
-# RUN git clone https://oauth2:glpat-9AxiZCutuwyt5sxf3VRX@gitlab.com/lukas.novak/pokus2.git
-#..........................................
-#RUN echo "setwd(\"/home/pokus2/\")" > ~/../home/rstudio/.Rprofile #set up working diretory
-#COPY .Rprofile /home/rstudio/
-#COPY .Rprofile /home/
-
-
-# Change file ownership
-#RUN chown -R rstudio:rstudio /home/rstudio/
-
-ARG RSTUDIO_PATH=/home/rstudio
-
-# WORKDIR ${RSTUDIO_PATH}}
-# For mounting
-#RUN chmod a+rwx -R ${RSTUDIO_PATH}
-#CMD ["/init"]
-
-
-#COPY .gitconfig /~/
-
-#RUN mkdir files
-#COPY files/ /files/
-#RUN ls -la /files/*
-
-#COPY home ./
-#COPY . home/   # adds "test" to `WORKDIR`/relativeDir/
-#RUN ls -la /home/*
-#COPY pokus_doc.Rmd /home/pokus_doc.Rmd
-#RUN echo "options(Ncpus = $(nproc --all))" >> /usr/local/lib/R/etc/Rprofile.site
-#RUN mkdir -p ~/.local/share/renv
-#RUN R -e 'install.packages("renv")'
-# user settings
-# - install the systems libraries
-# - copy script and lock file
-#RUN apt-get install -y --no-install-recommends libcurl4-openssl-dev libssl-dev libxt6
-# COPY run_job.R run_job.R
-# I found that renv::restore does not use the super fast
-#   rstudio package manager, and so by pre instaling rtweet and ggplot2
-#   and all their dependencies we get way faster building speed
-# RUN R -e 'renv::restore()'
-# on running of the container this is called:
-# CMD Rscript run_job.R
+RUN chown -R rstudio:rstudio /home/rstudio
+WORKDIR /home/rstudio

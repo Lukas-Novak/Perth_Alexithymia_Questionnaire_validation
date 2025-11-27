@@ -70,6 +70,8 @@ packages=c("psych","tidyverse","dplyr","papaja","janitor","Routliers","car","ufs
            "broom","rstatix","insight", # multi.group.com functio
            "flextable", # formating table in multi.group.com function
            "mirt", # IRT pack
+           #"tidyr", 
+           #"car",
            "latticeExtra", # needed for IRT
            "lavaan", # CFA package
            "dynamic", # ADDED: For Dynamic Fit Index cutoffs
@@ -102,8 +104,8 @@ knitr::opts_chunk$set( comment = '', fig.width = 6, fig.height = 6 )
 
 # Helper functions:
 # Cache Dynamic Fit Index (DFI) Cutoffs for Categorical Multi-Factor CFA Models
-source("/home/rstudio/perth_alexithymia_questionnaire_validation/R/cache_dynamic.R")
-source("/home/rstudio/perth_alexithymia_questionnaire_validation/R/create_dynamic_table.R")
+source("R/cache_dynamic.R")
+source("R/create_dynamic_table.R")
 ```
 
 ```{r analysis-preferences}
@@ -355,7 +357,7 @@ per.male_female.s1=table(data.PAQ$Gender)/length(data.PAQ$Gender)
 
 ## Participants
 
-In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we excluded study subjects, who responded incongruently to questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. In addition, respondents who were answering the survey in fast way - i.e., less than 10 min for the survey- were also excluded (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values, there was no indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in the dataset. Finally, participants from a country other than the Czech Republic (*n* = `r nrow(data.PAQ.HQ) - nrow(data.PAQ.HQ.czechs)`) and those with age lower than 18 (*n* = `r nrow(data.PAQ.HQ.czechs) - nrow(data.PAQ.good.age)`) were removed. This resulted in final number of participants: `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`; Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).
+In the first step, we removed participants who did not fill a single PAQ item (*n* = `r nrow(filter(data.paq.raw.total, if_all(starts_with(("PAQ_")), ~ is.na(.))))`). This resulted in `r nrow(data.PAQ.complete)` participants. In the second step we excluded study subjects, who responded incongruently to questionnaire items concerning weight, height and age beyond tolerance: weight = 2 kilograms, height = 2 centimeters, age = 1 year. In addition, respondents who were answering the survey in fast way - i.e., less than 10 min for the survey- were also excluded (*n* = `r nrow(data.PAQ.complete)-nrow(data.PAQ.HQ)`) resulting in `r nrow(data.PAQ.HQ)` subjects. After outlier screening it was detected that in `r (length(out_MAD.1.dat.PAQ$outliers)+length(out_MAD.1.dat.TEQ$outliers)+length(out_MAD.1.dat.BFI_N$outliers)+length(out_MAD.1.dat.SPSQ$outliers))` participants, outlying values were present. However, after screening of these outlying values, there was no indication of uniform responding, that is, responding to items across questionnaires in the same way. For this reason, participants with outlying values were kept in the dataset. Finally, `r nrow(data.PAQ.HQ) - nrow(data.PAQ.good.age)` participants were removed: participants from a country other than the Czech Republic (*n* = `r nrow(data.PAQ.HQ) - nrow(data.PAQ.HQ.czechs)`) and those with age lower than 18 (*n* = `r nrow(data.PAQ.HQ.czechs) - nrow(data.PAQ.good.age)`). This resulted in final number of participants: `r nrow(data.PAQ)` (Age: *M* = `r mean(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`, range `r paste0(min(data.PAQ$Age,na.rm = T),"-",max(data.PAQ$Age,na.rm = T))`, *SD* = `r sd(data.PAQ$Age, na.rm = T) %>% round(digits = 2)`; Females: `r round(per.male_female.s1[["Female"]]*100,digits = 2)`%).
 
 ## Measures
 
@@ -400,6 +402,25 @@ SPSQ.S.rel=ufs::scaleStructure(select(c("SPSQ_1_S", "SPSQ_2_S", "SPSQ_3_S", "SPS
 ### Sensory Processing Senzitivity Questionnaire (SPSQ)
 
 Internal consistency of the SPSQ total was good in the present study: Cronbach's $\alpha$ = `r round(SPSQ.total.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.total.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.total.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.total.rel$output$omega.psych, digits=2 )`. Similarly, sensory subscale of the SPSQ yielded high internal consistency: Cronbach's $\alpha$ = `r round(SPSQ.S.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(SPSQ.S.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(SPSQ.S.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(SPSQ.S.rel$output$omega.psych, digits=2 )`.
+
+```{r OASIS_rel, include=FALSE}
+# OASIS  
+OASIS.rel=ufs::scaleStructure(select(c("OASIS_1","OASIS_2","OASIS_3","OASIS_4","OASIS_5"), .data = filter(data.PAQ, !is.na(OASIS))), digits = 2, poly = TRUE, samples = 5000,ci = T)
+```
+
+### Overall Anxiety Severity and Impairment Scale (OASIS)
+
+Internal consistency of the OASIS was good in the present study: Cronbach's $\alpha$ = `r round(OASIS.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(OASIS.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(OASIS.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(OASIS.rel$output$omega.psych, digits=2 )`.
+
+```{r ODSIS_rel, include=FALSE}
+# ODSIS  
+ODSIS.rel=ufs::scaleStructure(select(c("ODSIS_1","ODSIS_2","ODSIS_3","ODSIS_4","ODSIS_5"), .data = filter(data.PAQ, !is.na(ODSIS))), digits = 2, poly = TRUE, samples = 5000,ci = T)
+```
+
+### Overall Depression Severity and Impairment Scale (ODSIS)
+
+Internal consistency of the ODSIS was good in the present study: Cronbach's $\alpha$ = `r round(ODSIS.rel$output$cronbach.alpha,digits=2)` 95% CI[`r round(ODSIS.rel$intermediate$alpha$feldt$lower.ci$raw_alpha,digits=2)` - `r round(ODSIS.rel$intermediate$alpha$feldt$upper.ci$raw_alpha,digits=2)`] and McDonald's $\omega_t$ = `r round(ODSIS.rel$output$omega.psych, digits=2 )`.
+
 
 ## Data analysis
 
@@ -838,7 +859,7 @@ Skewness=round(skew.kurt.PAQ$skew,digits = 2)
 # selecting kurtosis
 kurtosis=round(skew.kurt.PAQ$kurtosis, digits = 2)
 
-iter.cor.teq.fin.data=corx(select(data.PAQ,(starts_with(c("PAQ_")))), 
+iter.cor.teq.fin.data=corx(as.matrix(select(data.PAQ, starts_with(c("PAQ_")))), 
                            method = "spearman", triangle = "lower", describe = c(M = mean, SD = sd),
                            stars = c(0.05, 0.01, 0.001),note = "M = mean, SD = standard devation")
 
@@ -1022,7 +1043,7 @@ block_section(close_section)
 # Harmsen, R., Helms-Lorenz, M., Maulana, R., van Veen, K., & van Veldhoven, M. (2019). Measuring general and specific stress causes and stress responses among beginning secondary school teachers in the Netherlands. International Journal of Research & Method in Education, 42(1), 91-108.
 ```
 
-```{r iterm-response theory N_DIF, include=FALSE}
+```{r iterm_response_theory_N_DIF, include=FALSE}
 #[§§§§§§§§§§§§§§§§§§§§§§§§§§§§
 # Technical info    
 #[§§§§§§§§§§§§§§§§§§§§§§§§§§§§
@@ -1197,7 +1218,7 @@ plot(fit_N_DIF_2p, type='infotrace', which.item = c(1,2,3,4),
 <!--  PAQ_14 ("When I’m feeling bad, I get confused about
 what emotion it is.") = highest a parameter (3.831), response 4 almost never head a peak and in PAQ_2 was almost flet. Hardest item was PAQ_2 (b6 = 2.589) easiest was PAQ_20 (b6 = 1.827) -->
 ```
-```{r iterm-response theory P_DIF, include=FALSE}
+```{r iterm_response_theory_P_DIF, include=FALSE}
 #..............................................................................................................................
 # P_DIF
 #..............................................................................................................................
@@ -1321,7 +1342,7 @@ dev.off()
 
 <!--  PAQ_17 = highest a parameter (4.841), response 4 almost never head a peak. Hardest item was PAQ_11 (b6 = 2.957), easiest was PAQ_5 (b6 = 2.221) -->
 
-```{r iterm-response theory N_DDF, include=FALSE}
+```{r iterm_response_theory_N_DDF, include=FALSE}
 #..............................................................................................................................
 # N_DDF
 #..............................................................................................................................
@@ -1444,7 +1465,7 @@ dev.off()
 
 <!--  PAQ_19 = highest a parameter (4.096), response 4 functioned in this subscale well - it always had a peak. Hardest item was PAQ_19 (b6 = 1.632), easiest was PAQ_7 (b6 = 1.542) -->
 
-```{r iterm-response theory P_DDF, include=FALSE}
+```{r iterm_response_theory_P_DDF, include=FALSE}
 #..............................................................................................................................
 # P_DDF
 #..............................................................................................................................
@@ -1567,7 +1588,7 @@ dev.off()
 
 <!--  PAQ_16 = highest a parameter (4.488), response 4 almost never head a peak. Hardest item was PAQ_10 (b6 = 2.156), easiest was PAQ_4 (b6 = 1.920) -->
 
-```{r iterm-response theory G_EOT, include=FALSE}
+```{r iterm_response_theory_G_EOT, include=FALSE}
 #..............................................................................................................................
 # G_EOT
 #..............................................................................................................................
@@ -1687,7 +1708,7 @@ dev.off()
 
 <!--  PAQ_18 = highest a parameter (2.867), response 4 almost almost never head a peak. Hardest item was PAQ_21 (b6 = 2.913), easiest was PAQ_15 (b6 = 2.240) -->
 
-```{r iterm-response theory PAQ_TOTAL, eval=FALSE, include=FALSE}
+```{r iterm_response_theory_PAQ_TOTAL, eval=FALSE, include=FALSE}
 #..............................................................................................................................
 # PAQ_TOTAL
 #..............................................................................................................................
@@ -2113,53 +2134,6 @@ flextable::save_as_docx(Supplementary_table_3,
 
 ## Socio-demographic results and group differences between males and females in alexithymia
 
-```{r include=FALSE}
-# apa_theme <- function (ft)  {
-#   ft %>%
-#     flextable::font(fontname = "Times New Roman", part = "all") %>% 
-#     flextable::fontsize(size = 12, part = "all") %>% 
-#     flextable::align(align = "left", part = "all") %>% 
-#     flextable::align(align = "left", part = "header") %>% 
-#     flextable::rotate(rotation = "lrtb", align = "top", part = "body") %>% 
-#     flextable::border_remove() %>% 
-#     flextable::hline_top(border = officer::fp_border(width = 1), part = "all") %>% 
-#     flextable::hline_bottom(border = officer::fp_border(width = 1), part = "all") %>% 
-#     flextable::autofit()
-# }
-
-
-tab.1 = psychtoolbox::mult.g.comp(
-  df = data.PAQ,
-  outcome.var = c("PAQ", "G_DDF", "G_EOT"),
-  short_results = TRUE,
-  groups = c(
-    "age_group",
-    "economical_status",
-    "Gender",
-    "education",
-    "family_status",
-    "faith"
-  )
-) %>%
-  mutate(
-    variable = case_when(
-      variable == "age_group" ~ "Age group",
-      variable == "economical_status" ~ "Economic status",
-      variable == "education" ~ "Education",
-      variable == "family_status" ~ "Family status",
-      variable == "faith" ~ "Faith",
-      TRUE ~ variable
-    )
-  )
-
-op_section <- prop_section(type = "continuous")
-close_section <- prop_section(page_size = page_size(
-  orient = "landscape",
-  width = 17,
-  height = 21
-),
-type = "continuous")
-```
 
 ```{r manova, eval=FALSE, include=FALSE}
 # there does not seems that there would be a large difference between PAQ subscales with respect to gender differences 
@@ -2190,11 +2164,6 @@ Differences between socio-demographic groups in PAQ total and subscales score ar
 block_section(op_section)
 ```
 
-```{r TabOne}
-apa_table(tab.1, caption = "Socio-demographic comparisson and group differences",
-          note = "* p < 0.05; ** p < 0.01; *** p < 0.001; values in brackets refers to mean and standard deviation, G_EOT = General-Externally orientated thinking, G_DIF = General-Difficulty identifying feelings, G_DDF = General-Difficulty describing feelings, PAQ = Perth Alexithymia Questionnaire, Spearman´s correlations were utilised, W values idicates results of the Wilcoxon test, t values represents results of Welch’s test") 
-```
-
 ```{r}
 block_section(close_section)
 ```
@@ -2212,7 +2181,7 @@ variab.cor.data=data.PAQ[, c("TEQ","PAQ","OASIS","ODSIS","G_DAF",
 variab.cor.data = variab.cor.data %>% 
   mutate_all(as.numeric)
 
-iter.cor.teq.fin.data=corx(variab.cor.data, method = "spearman", triangle = "lower", describe = c(M = mean, SD = sd), stars = c(0.05, 0.01, 0.001),note = "M = mean, SD = standard devation")
+iter.cor.teq.fin.data=corx(as.matrix(variab.cor.data), method = "spearman", triangle = "lower", describe = c(M = mean, SD = sd), stars = c(0.05, 0.01, 0.001),note = "M = mean, SD = standard devation")
 
 # create vector of rownames
 row.nam.cor.tab=rownames(iter.cor.teq.fin.data$apa)

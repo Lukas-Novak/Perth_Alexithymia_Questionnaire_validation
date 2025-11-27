@@ -14,11 +14,11 @@ system("git config --global user.email \"lukasjirinovak@gmail.com\"")
 system("git config --global user.name \"lukas.novak\"")
 
 if(!file.exists("Packages")) {
-  .libPaths(new = "Packages")
+  # .libPaths(new = "Packages")
 } else {
   print("Package file exists")
 }
-.libPaths(new = "Packages")
+# .libPaths(new = "Packages")
 
 #source("renv/activate.R")
  
